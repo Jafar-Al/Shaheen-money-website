@@ -1,0 +1,128 @@
+---
+// In the browser: src/scripts/home/close.ts (loaded once by the homepage).
+import Chapter from '../ui/Chapter.astro';
+import Emph from '../ui/Emph.astro';
+import DownloadButton from '../site/DownloadButton.astro';
+import Device from '../app/Device.astro';
+import FalconFold from './FalconFold.astro';
+import FeatherField from '../art/FeatherField.astro';
+import { home } from '../../copy/home';
+import type { Locale } from '../../i18n/config';
+
+/**
+ * 06 — Download: the close, and the bookend to the first screen. The page
+ * returns to Night, the falcon comes back and folds into its resting mark.
+ * Three steps and the one download button, the same as the hero: it goes
+ * straight to the right store for the phone it is pressed on. Beside it, the
+ * app's own falcon: the button at the foot of the home screen, pressed, with
+ * its three options (Get paid, Send, Scan to pay), from the team's recording
+ * of the app (src/components/app/Device.astro, stamped Illustrative).
+ * id="download" keeps old /#download links working.
+ */
+interface Props {
+  locale: Locale;
+  n: number;
+}
+const { locale, n } = Astro.props;
+const t = home[locale].final;
+---
+
+<section id="download" class="close t-night grain cv-auto" data-temp="night" aria-labelledby="final-title" data-close>
+  <div class="close-field" aria-hidden="true">
+    <FeatherField seed="download" variant="strip" follow />
+  </div>
+  <div class="page rhythm-airy close-grid">
+    <div class="close-copy">
+      <FalconFold />
+      <Chapter n={n} label={t.label} />
+      <h2 id="final-title" class="text-display-xl font-display close-title"><Emph text={t.title} /></h2>
+      <p class="lead">{t.lead}</p>
+      <ol class="close-steps" aria-label={t.stepsLabel}>
+        {
+          t.steps.map((step, i) => (
+            <li class="close-step">
+              <span class="num close-step-n">{String(i + 1).padStart(2, '0')}</span>
+              <span>{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <DownloadButton locale={locale} label={home[locale].hero.cta} />
+    </div>
+
+    <Device locale={locale} front="pay" class="close-device" />
+  </div>
+</section>
+
+<style>
+  .close {
+    position: relative;
+    overflow: clip;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+  .close-field {
+    position: absolute;
+    inset: auto 0 0;
+    block-size: 60%;
+    opacity: 0.5;
+    color: var(--fg);
+    pointer-events: none;
+  }
+  .close-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 4rem;
+    align-items: center;
+  }
+  .close-copy {
+    grid-column: 1 / span 7;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.75rem;
+  }
+  .close-title {
+    font-size: min(8vw, 8rem);
+    line-height: var(--lh-display-xl);
+  }
+  :global(:lang(ar)) .close-title {
+    font-size: min(7vw, 7rem);
+  }
+  /* Download, create the account, receive: three steps on one hairline. */
+  .close-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--line);
+    color: var(--fg-2);
+  }
+  .close-step {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .close-step-n {
+    font-size: var(--text-label);
+    color: var(--accent);
+  }
+
+  .close-grid :global(.close-device) {
+    grid-column: 8 / -1;
+  }
+  @media (width < 64rem) {
+    .close-copy,
+    .close-grid :global(.close-device) {
+      grid-column: 1 / -1;
+    }
+    .close-title {
+      font-size: 13vw;
+    }
+    :global(:lang(ar)) .close-title {
+      font-size: 11vw;
+    }
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import stellar from '../../assets/partners/stellar.png';
+import owlpay from '../../assets/partners/owlpay.png';
+import moneygram from '../../assets/partners/moneygram.png';
+import moneygramMark from '../../assets/partners/moneygram-mark.png';
+
+/**
+ * A partner's logo, exactly as the partner draws it: never recoloured,
+ * redrawn or locked up with the Shaheen mark beyond the MoneyGram handover.
+ * Self-hosted (the CSP allows images from 'self' only).
+ *
+ * All three are the partners' official logos (src/assets/partners/SOURCE.md):
+ * MoneyGram's official file (red mark, black wordmark, for a light
+ * ground: on Night it sits on a paper plate or a white disc), Stellar's from
+ * its 2026 press kit, OwlPay's official lockup (the two owls over
+ * the name). Their backgrounds were made transparent; nothing else changed.
+ *
+ * `height` is the rendered height in CSS pixels; the width follows the file.
+ */
+const logos = {
+  stellar: { src: stellar, alt: 'Stellar' },
+  owlpay: { src: owlpay, alt: 'OwlPay' },
+  moneygram: { src: moneygram, alt: 'MoneyGram' },
+  'moneygram-mark': { src: moneygramMark, alt: 'MoneyGram' },
+} as const;
+
+interface Props {
+  name: keyof typeof logos;
+  height?: number;
+  /** Decorative when the partner's name is already written beside it. */
+  decorative?: boolean;
+  class?: string;
+}
+const { name, height = 28, decorative = false, class: className } = Astro.props;
+const logo = logos[name];
+const width = Math.round((logo.src.width / logo.src.height) * height);
+---
+
+{/* Decorative copies keep their alt and are hidden from assistive tech
+     instead: Astro writes an empty alt as a bare `alt`, which
+     scripts/check-dist.mjs (rightly strict) does not accept. */}
+<Image
+  src={logo.src}
+  alt={logo.alt}
+  aria-hidden={decorative ? 'true' : undefined}
+  width={width}
+  height={height}
+  densities={[1, 2]}
+  loading="lazy"
+  decoding="async"
+  class:list={['partner-logo', className]}
+/>
+
+<style>
+  .partner-logo {
+    display: block;
+    inline-size: auto;
+    flex: none;
+  }
+</style>

@@ -1,0 +1,800 @@
+---
+import Emph from '../ui/Emph.astro';
+import Stamp from '../ui/Stamp.astro';
+import PartnerLogo from '../ui/PartnerLogo.astro';
+import Device from '../app/Device.astro';
+import { home } from '../../copy/home';
+import { feather } from '../../lib/feather';
+import type { Pt } from '../../lib/feather';
+import type { Locale } from '../../i18n/config';
+
+/**
+ * Cash pickup with MoneyGram, at the end of "How it works" (Night).
+ *
+ * The reference design in the Feather Line:
+ * a head (badge, headline with its one italic word, lead) over the three
+ * steps, beside step 01 as the app shows it: Withdraw, Cash pickup with
+ * MoneyGram, then the amount and Continue to MoneyGram (two stills from the
+ * team's recording of the app, src/components/app/Device.astro). Then a panel that walks one example pickup from the balance to the
+ * counter: the Shaheen card, the MoneyGram card, and between them one
+ * feather line (a hairline shaft with a few engraved barbs, from
+ * src/lib/feather.ts) that draws stage by stage and is run by one signal
+ * dash. A rail of five stages sits under the panel. The panel is an
+ * example and is stamped Illustrative.
+ *
+ * No JavaScript: the whole block renders in its final "Ready" state. The
+ * script (src/scripts/home/pickup.ts) only moves `data-stage` (1 to 5); every
+ * visual is CSS keyed on it. The route is drawn twice, once sideways for
+ * wide screens and once downward for phones; only one is displayed.
+ */
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+const { locale, class: className } = Astro.props;
+const t = home[locale].pickup;
+const p = t.panel;
+
+const stages = p.stages;
+const last = stages.length - 1;
+
+// The withdrawal code, one reel per digit; spaces stay spaces.
+const code = [...p.code].map((ch) => (/\d/.test(ch) ? { digit: ch } : { digit: null }));
+const reel = ['dot', ...'0123456789'];
+
+/** A feather line: the shaft, a few barbs, and the chevron at its end. */
+function route(from: Pt, to: Pt, bow: number, width: [number, number], barbs: number, seed: string) {
+  const f = feather({ from, to, bow, width, barbs, angle: 34, curl: 0.2, seed });
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  const len = Math.hypot(dx, dy);
+  const cx = from[0] + dx / 2 - (dy / len) * bow * len;
+  const cy = from[1] + dy / 2 + (dx / len) * bow * len;
+  const angle = (Math.atan2(to[1] - cy, to[0] - cx) * 180) / Math.PI;
+  return {
+    rachis: f.rachis,
+    barbs: f.barbs + f.accent,
+    head: `translate(${to[0]} ${to[1]}) rotate(${angle.toFixed(1)})`,
+  };
+}
+const across = route([4, 100], [394, 100], -0.4, [9, 17], 15, 'pickup-across');
+const down = route([60, 4], [60, 158], 0.24, [7, 12], 11, 'pickup-down');
+---
+
+<div class:list={['pickup', className]} role="group" aria-labelledby="pickup-title">
+  <div class="pk-head">
+    <div class="pk-intro">
+      <p class="pk-badge label">
+        <PartnerLogo name="moneygram-mark" height={24} decorative class="pk-badge-mark" />
+        <span>{t.badge}</span>
+      </p>
+      <h3 id="pickup-title" class="pk-title text-display-m font-display"><Emph text={t.title} /></h3>
+      <p class="lead">{t.lead}</p>
+    </div>
+
+    <ol class="pk-steps" data-reveal>
+      {
+        t.steps.map((step, i) => (
+          <li class="pk-steprow" data-reveal-child>
+            <span class="pk-n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <p class="pk-steptext"><strong>{step.title}</strong> {step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <Device locale={locale} flow={['withdraw', 'cash-pickup']} class="pk-device" />
+  </div>
+
+  <figure class="pk" data-pickup data-stage={stages.length} data-reveal aria-labelledby="pickup-caption">
+    <div class="pk-panel">
+      <div class="pk-cap">
+        <p id="pickup-caption" class="pk-caption label">{p.label}</p>
+        <Stamp locale={locale} kind="illustrative" />
+      </div>
+
+      <div class="pk-stage">
+        <div class="pk-card pk-from">
+          <div class="pk-brandrow">
+            <span class="pk-brand">
+              <svg class="pk-falcon" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><use href="#falcon-mark"></use></svg>
+              <span class="pk-brandname">{p.brand}</span>
+            </span>
+            <span class="pk-chip label">{p.account}</span>
+          </div>
+          <p class="pk-avail">{p.available}</p>
+          <p class="pk-money">
+            <span class="pk-slot" aria-hidden="true"></span>
+            <span class="pk-amount num"><bdi>{p.amount}</bdi></span>
+          </p>
+        </div>
+
+        <div class="pk-link" aria-hidden="true">
+          <svg class="pk-route pk-route-across" viewBox="0 0 400 200" focusable="false" data-art>
+            <defs>
+              <mask id="pk-mask-across" maskUnits="userSpaceOnUse" x="-20" y="-60" width="440" height="320">
+                <path class="pk-d pk-maskpath" d={across.rachis} pathLength="1" fill="none"></path>
+              </mask>
+            </defs>
+            <path class="pk-ghost" d={across.rachis} fill="none"></path>
+            <path class="pk-barbs" d={across.barbs} fill="none" mask="url(#pk-mask-across)"></path>
+            <path class="pk-d pk-line" d={across.rachis} pathLength="1" fill="none"></path>
+            <path class="pk-packet" d={across.rachis} pathLength="1" fill="none"></path>
+            <path class="pk-head" d="M-7 -5L0 0L-7 5" transform={across.head} fill="none"></path>
+          </svg>
+          <svg class="pk-route pk-route-down" viewBox="0 0 120 160" focusable="false" data-art>
+            <defs>
+              <mask id="pk-mask-down" maskUnits="userSpaceOnUse" x="-40" y="-20" width="200" height="200">
+                <path class="pk-d pk-maskpath" d={down.rachis} pathLength="1" fill="none"></path>
+              </mask>
+            </defs>
+            <path class="pk-ghost" d={down.rachis} fill="none"></path>
+            <path class="pk-barbs" d={down.barbs} fill="none" mask="url(#pk-mask-down)"></path>
+            <path class="pk-d pk-line" d={down.rachis} pathLength="1" fill="none"></path>
+            <path class="pk-packet" d={down.rachis} pathLength="1" fill="none"></path>
+            <path class="pk-head" d="M-7 -5L0 0L-7 5" transform={down.head} fill="none"></path>
+          </svg>
+        </div>
+
+        <div class="pk-card pk-to">
+          <div class="pk-plate"><PartnerLogo name="moneygram" height={30} /></div>
+          <p class="pk-loc">{p.location}</p>
+          <div class="pk-well">
+            <p class="pk-welllabel">{p.codeLabel}</p>
+            <p class="pk-code num" lang="en" dir="ltr">
+              <span class="sr-only">{p.code}</span>
+              <span class="pk-codeview" aria-hidden="true">
+                {
+                  code.map((c) =>
+                    c.digit === null ? (
+                      <span class="pk-gap"></span>
+                    ) : (
+                      <span class="pk-digit" data-n={c.digit}>
+                        <span class="pk-reel">
+                          {reel.map((cell) => (cell === 'dot' ? <span class="pk-cell pk-cell-dot"></span> : <span class="pk-cell">{cell}</span>))}
+                        </span>
+                      </span>
+                    ),
+                  )
+                }
+              </span>
+            </p>
+          </div>
+          <p class="pk-status">
+            <span class="pk-st pk-st-wait">
+              <svg class="pk-shape" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="pk-ring" cx="8" cy="8" r="5.5"></circle></svg>
+              {p.waiting}
+            </span>
+            <span class="pk-st pk-st-ready">
+              <svg class="pk-shape" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <circle class="pk-disc" cx="8" cy="8" r="7.5"></circle>
+                <path class="pk-tick" d="M4.6 8.3l2.3 2.3 4.5-4.9"></path>
+              </svg>
+              {p.ready}
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <ol class="pk-rail">
+      {
+        stages.map((name, i) => (
+          <li class="pk-step" data-pickup-step data-state={i === last ? 'current' : 'done'} aria-current={i === last ? 'step' : undefined}>
+            <span class="label">{name}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </figure>
+</div>
+
+<style>
+  .pickup {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 3.75rem);
+    margin-block-start: clamp(1rem, 3vw, 3rem);
+    padding-block-start: clamp(2.5rem, 5vw, 4rem);
+    border-block-start: 1px solid var(--line);
+  }
+
+  /* ── Head: badge, headline and lead; the three steps ─────────────────── */
+  .pk-head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 2.5rem;
+    align-items: start;
+  }
+  .pk-intro {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .pk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding-block: 0.3rem;
+    padding-inline: 0.3rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+    color: var(--fg-2);
+  }
+  /* MoneyGram's mark is drawn for a light ground: a white disc on Night. */
+  .pk-badge :global(.pk-badge-mark) {
+    padding: 3px;
+    background-color: var(--color-white);
+    border-radius: var(--radius-full);
+  }
+  .pk-title {
+    max-inline-size: 20ch;
+  }
+  .pk-steps {
+    grid-column: 1 / span 6;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    border-block-start: 1px solid var(--line);
+  }
+  .pk-steprow {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1.125rem;
+    border-block-end: 1px solid var(--line);
+  }
+  .pk-n {
+    font-size: var(--text-label);
+    color: var(--accent);
+  }
+  .pk-steptext {
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    color: var(--fg-2);
+  }
+  .pk-steptext strong {
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  /* Step 01 in the app, beside the words: two phones, in the flow's order. */
+  .pk-head :global(.pk-device) {
+    grid-column: 8 / -1;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  /* ── The panel: a Night surface, one hairline frame ──────────────────── */
+  .pk {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .pk-panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg);
+  }
+  .pk-cap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 0.875rem 1.25rem;
+    border-block-end: 1px solid var(--line);
+  }
+  .pk-caption {
+    color: var(--fg-2);
+  }
+  .pk-stage {
+    display: grid;
+    grid-template-columns: clamp(15.5rem, 20vw, 17.5rem) minmax(8rem, 32rem) clamp(15.5rem, 20vw, 17.5rem);
+    justify-content: center;
+    align-items: center;
+    padding: clamp(2rem, 5vw, 4.25rem) clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .pk-card {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background-color: var(--raised);
+  }
+
+  /* The Shaheen card */
+  .pk-brandrow {
+    inline-size: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+  }
+  .pk-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--fg);
+  }
+  .pk-falcon {
+    flex: none;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    fill: currentColor;
+  }
+  .pk-brandname {
+    font-size: var(--text-body);
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  .pk-chip {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-full);
+    color: var(--fg-2);
+  }
+  .pk-avail {
+    margin-block-end: -0.5rem;
+    font-size: var(--text-body-s);
+    color: var(--fg-2);
+  }
+  .pk-money {
+    position: relative;
+    display: inline-block;
+  }
+  .pk-amount {
+    display: inline-block;
+    font-size: clamp(2.25rem, 3.4vw, 2.75rem);
+    line-height: 1.1;
+    color: var(--fg);
+    text-decoration-line: underline;
+    text-decoration-color: var(--cash);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.18em;
+  }
+  /* The outline the amount leaves behind when it lifts off the card. */
+  .pk-slot {
+    position: absolute;
+    inset: -0.05em -0.25em -0.1em;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-sm);
+    opacity: 0;
+  }
+
+  /* The MoneyGram card */
+  .pk-plate {
+    inline-size: 100%;
+    display: grid;
+    place-items: center;
+    padding: 0.875rem 1rem;
+    background-color: var(--color-paper-50);
+    border-radius: var(--radius-sm);
+  }
+  .pk-loc {
+    font-size: var(--text-body-s);
+    color: var(--fg-2);
+  }
+  .pk-well {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.75rem 1rem 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg);
+  }
+  .pk-welllabel {
+    font-size: var(--text-body-s);
+    color: var(--fg-2);
+  }
+  .pk-code {
+    position: relative;
+    font-size: clamp(1.75rem, 2.6vw, 2.125rem);
+    line-height: 1;
+    color: var(--fg);
+  }
+  .pk-codeview {
+    display: inline-flex;
+    gap: 0.14em;
+  }
+  .pk-gap {
+    inline-size: 0.5em;
+  }
+  .pk-digit {
+    display: inline-block;
+    inline-size: 0.6em;
+    block-size: 1em;
+    overflow: clip;
+  }
+  .pk-reel {
+    display: flex;
+    flex-direction: column;
+    --pos: calc(var(--n, 0) + 1);
+    translate: 0 calc(var(--pos) * -1em);
+  }
+  .pk-cell {
+    display: grid;
+    place-items: center;
+    block-size: 1em;
+    line-height: 1;
+  }
+  .pk-cell-dot::before {
+    content: '';
+    inline-size: 0.3em;
+    block-size: 0.3em;
+    border-radius: var(--radius-full);
+    background-color: var(--fg-3);
+  }
+  .pk-digit[data-n='0'] { --n: 0; }
+  .pk-digit[data-n='1'] { --n: 1; }
+  .pk-digit[data-n='2'] { --n: 2; }
+  .pk-digit[data-n='3'] { --n: 3; }
+  .pk-digit[data-n='4'] { --n: 4; }
+  .pk-digit[data-n='5'] { --n: 5; }
+  .pk-digit[data-n='6'] { --n: 6; }
+  .pk-digit[data-n='7'] { --n: 7; }
+  .pk-digit[data-n='8'] { --n: 8; }
+  .pk-digit[data-n='9'] { --n: 9; }
+
+  .pk-status {
+    display: inline-grid;
+    padding-block: 0.4rem;
+    padding-inline: 0.7rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+    font-size: var(--text-body-s);
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  .pk-st {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .pk-st-wait {
+    visibility: hidden;
+    opacity: 0;
+    color: var(--fg-2);
+  }
+  .pk-st-ready {
+    color: var(--fg);
+  }
+  .pk-shape {
+    flex: none;
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+  }
+  .pk-ring {
+    fill: none;
+    stroke: var(--fg-3);
+    stroke-width: 1.6;
+  }
+  .pk-disc {
+    fill: var(--accent);
+  }
+  .pk-tick {
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ── The feather line ────────────────────────────────────────────────── */
+  .pk-link {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    /* The line points the way the page reads: it mirrors in Arabic. */
+    scale: var(--dir) 1;
+  }
+  .pk-route {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+  .pk-route-down {
+    display: none;
+  }
+  .pk-ghost,
+  .pk-line,
+  .pk-packet,
+  .pk-head,
+  .pk-barbs,
+  .pk-maskpath {
+    fill: none;
+    stroke-linecap: butt;
+    stroke-linejoin: round;
+  }
+  .pk-ghost {
+    stroke: var(--line);
+    stroke-width: 1.1;
+  }
+  .pk-line {
+    stroke: var(--accent);
+    stroke-width: 1.3;
+  }
+  .pk-barbs {
+    stroke: var(--accent);
+    stroke-opacity: 0.55;
+    stroke-width: 0.8;
+  }
+  .pk-maskpath {
+    stroke: var(--color-white);
+    stroke-width: 80;
+  }
+  .pk-packet {
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 0.05 3;
+    stroke-dashoffset: -0.95;
+    opacity: 0;
+  }
+  .pk-head {
+    stroke: var(--accent);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+  /* Drawn: --draw is how much of the shaft is inked (0 to 1). */
+  .pk-d {
+    --draw: 1;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--draw));
+  }
+
+  /* ── The rail: five hairline segments ────────────────────────────────── */
+  .pk-rail {
+    display: flex;
+    gap: clamp(0.5rem, 1.6vw, 1.5rem);
+  }
+  .pk-step {
+    position: relative;
+    flex: 1 1 auto;
+    padding-block-start: 0.875rem;
+    color: var(--fg-3);
+    white-space: nowrap;
+  }
+  .pk-step::before,
+  .pk-step::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+  }
+  .pk-step::before {
+    block-size: 1px;
+    background-color: var(--line-strong);
+    opacity: 0.6;
+  }
+  .pk-step::after {
+    block-size: 2px;
+    background-color: var(--fg-3);
+    transform-origin: calc(50% - 50% * var(--dir)) 50%;
+    scale: 0 1;
+  }
+  .pk-step[data-state='done'] {
+    color: var(--fg-2);
+  }
+  .pk-step[data-state='done']::after {
+    scale: 1 1;
+  }
+  .pk-step[data-state='current'] {
+    color: var(--fg);
+  }
+  .pk-step[data-state='current']::after {
+    scale: 1 1;
+    background-color: var(--accent);
+  }
+
+  /* ── Stages: everything below is keyed on data-stage (1 to 5) ──────────
+     Without the script the figure is at stage 5, Ready, and every rule
+     under "default" is what the visitor sees. */
+
+  /* The active card carries the accent hairline. */
+  .pk-from,
+  .pk-to {
+    border-color: var(--line);
+  }
+  .pk[data-stage='1'] .pk-from,
+  .pk[data-stage='2'] .pk-from,
+  .pk[data-stage='3'] .pk-from,
+  .pk[data-stage='4'] .pk-to,
+  .pk[data-stage='5'] .pk-to {
+    border-color: var(--accent);
+  }
+
+  /* Waiting, until Ready. */
+  .pk[data-stage='1'] .pk-st-wait,
+  .pk[data-stage='2'] .pk-st-wait,
+  .pk[data-stage='3'] .pk-st-wait,
+  .pk[data-stage='4'] .pk-st-wait {
+    visibility: visible;
+    opacity: 1;
+  }
+  .pk[data-stage='1'] .pk-st-ready,
+  .pk[data-stage='2'] .pk-st-ready,
+  .pk[data-stage='3'] .pk-st-ready,
+  .pk[data-stage='4'] .pk-st-ready {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  /* The code stays masked until Ready, then each reel rolls to its digit. */
+  .pk[data-stage='1'] .pk-reel,
+  .pk[data-stage='2'] .pk-reel,
+  .pk[data-stage='3'] .pk-reel,
+  .pk[data-stage='4'] .pk-reel {
+    --pos: 0;
+  }
+
+  /* Withdraw: the amount lifts off the card. */
+  .pk[data-stage='2'] .pk-amount {
+    translate: 0 -0.7rem;
+  }
+  .pk[data-stage='2'] .pk-slot {
+    opacity: 1;
+  }
+
+  /* The shaft: laid out in two stages. */
+  .pk[data-stage='1'] .pk-d {
+    --draw: 0;
+  }
+  .pk[data-stage='2'] .pk-d {
+    --draw: 0.38;
+  }
+  .pk[data-stage='1'] .pk-head,
+  .pk[data-stage='2'] .pk-head {
+    opacity: 0;
+  }
+
+  /* Only the script turns motion on. */
+  .pk[data-live] .pk-card {
+    transition: border-color var(--motion-standard) var(--ease-out);
+  }
+  .pk[data-live] .pk-amount {
+    transition: translate 600ms var(--ease-out);
+  }
+  .pk[data-live] .pk-slot,
+  .pk[data-live] .pk-st {
+    transition:
+      opacity var(--motion-standard) var(--ease-out),
+      visibility 0s linear;
+  }
+  .pk[data-live] .pk-d {
+    transition: stroke-dashoffset 1000ms var(--ease-out);
+  }
+  .pk[data-live][data-stage='3'] .pk-d {
+    transition-duration: 1200ms;
+    transition-timing-function: var(--ease-in-out);
+  }
+  .pk[data-live] .pk-head {
+    transition: opacity 240ms var(--ease-out);
+  }
+  .pk[data-live][data-stage='3'] .pk-head {
+    transition-delay: 1000ms;
+  }
+  /* Transfer: one signal dash leads the shaft's end along the route. */
+  .pk[data-live][data-stage='3'] .pk-packet {
+    animation:
+      pk-run 1200ms var(--ease-in-out) both,
+      pk-fade 260ms linear 1200ms both;
+  }
+  @keyframes pk-run {
+    from {
+      stroke-dashoffset: -0.33;
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: -0.95;
+      opacity: 1;
+    }
+  }
+  @keyframes pk-fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  .pk[data-live] .pk-reel {
+    transition: translate 900ms var(--ease-out);
+  }
+  .pk[data-live] .pk-digit:nth-child(2) .pk-reel { transition-delay: 130ms; }
+  .pk[data-live] .pk-digit:nth-child(3) .pk-reel { transition-delay: 260ms; }
+  .pk[data-live] .pk-digit:nth-child(4) .pk-reel { transition-delay: 390ms; }
+  .pk[data-live] .pk-digit:nth-child(5) .pk-reel { transition-delay: 520ms; }
+  .pk[data-live] .pk-digit:nth-child(6) .pk-reel { transition-delay: 650ms; }
+  .pk[data-live] .pk-digit:nth-child(7) .pk-reel { transition-delay: 780ms; }
+  .pk[data-live] .pk-step {
+    transition: color var(--motion-standard) var(--ease-out);
+  }
+  .pk[data-live] .pk-step::after {
+    transition: background-color var(--motion-standard) var(--ease-out);
+  }
+  .pk[data-live] .pk-step[data-state='current']::after {
+    animation: pk-fill 1600ms linear both;
+  }
+  @keyframes pk-fill {
+    from {
+      scale: 0 1;
+    }
+  }
+  /* Looping back: a quick retract, never a hard cut. */
+  .pk[data-reset] :is(.pk-card, .pk-amount, .pk-slot, .pk-st, .pk-d, .pk-head, .pk-reel, .pk-step, .pk-step::after) {
+    transition-duration: 320ms !important;
+    transition-delay: 0s !important;
+  }
+  .pk[data-reset] .pk-step[data-state='current']::after {
+    animation: none;
+  }
+
+  /* ── Phones and tablets: the cards stack, the line runs downward ────── */
+  @media (width < 64rem) {
+    .pk-intro,
+    .pk-steps,
+    .pk-head :global(.pk-device) {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .pk-stage {
+      grid-template-columns: minmax(0, 24rem);
+      padding-block: 1.75rem 2rem;
+    }
+    .pk-link {
+      block-size: 9.5rem;
+    }
+    .pk-route-across {
+      display: none;
+    }
+    .pk-route-down {
+      display: block;
+      inline-size: 7.125rem;
+      block-size: 9.5rem;
+    }
+    .pk-maskpath {
+      stroke-width: 60;
+    }
+  }
+  @media (width < 30rem) {
+    .pk-stage {
+      padding-inline: 1rem;
+    }
+    .pk-card {
+      padding: 1rem;
+    }
+    .pk-rail {
+      gap: 0.5rem;
+    }
+    .pk-step .label {
+      font-size: 0.625rem;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pk-card,
+    .pk-panel,
+    .pk-well,
+    .pk-status {
+      border-color: CanvasText;
+    }
+  }
+</style>

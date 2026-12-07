@@ -1,0 +1,674 @@
+---
+import Chapter from '../ui/Chapter.astro';
+import Emph from '../ui/Emph.astro';
+import Ledger from '../ui/Ledger.astro';
+import Slip from '../ui/Slip.astro';
+import Stamp from '../ui/Stamp.astro';
+import Gap from '../ui/Gap.astro';
+import SourceNote from '../ui/SourceNote.astro';
+import PartnerLogo from '../ui/PartnerLogo.astro';
+import MoneyGramShop from '../art/MoneyGramShop.astro';
+import { home } from '../../copy/home';
+import { common } from '../../copy/common';
+import { facts } from '../../data/facts';
+import { formatUsd } from '../../lib/format';
+import { figureHTML } from '../../lib/figure';
+import type { Locale } from '../../i18n/config';
+
+/**
+ * 02 — Cash out: digital money becoming physical, on Paper.
+ *
+ * The page turns from Night to Paper here, at a plain edge. Three zones on a
+ * desktop (the text and the MoneyGram seal; the shopfront with the slip the
+ * Connector works from and the "cash collected" toast; the three steps),
+ * one under the other on a phone. A single hairline comes down from the top
+ * of the section into the shop's sign (src/scripts/home/cashout.ts measures
+ * it); the slip is an example and says so (stamped Illustrative).
+ *
+ * One reveal drives the art (the Land verb on the stage, the Draw verb on
+ * the shop and the hairline), then, in order: the slip lands, its code's
+ * digits settle one by one, the "Collect your cash" stamp prints, the toast
+ * lands. Nothing is hidden without the reveal engine, and reduced motion
+ * shows every final frame.
+ */
+interface Props {
+  locale: Locale;
+  n: number;
+}
+const { locale, n } = Astro.props;
+const t = home[locale].cashOut;
+const app = home[locale].app.collect;
+const ui = common[locale].ui;
+const minimum = facts.pricing.minCashOutUsd;
+
+// "482 719" → two groups of digit cells, each a counter wheel (aria-hidden;
+// the real text stays in the DOM beside it). The wheel carries 0–9 twice, so
+// every digit has somewhere to roll from.
+const wheel = Array.from({ length: 20 }, (_, i) => i % 10).join('\n');
+const groups = app.code.split(/\s+/).map((g) => [...g]);
+let cellNo = 0;
+const cells = groups.map((g) => g.map((digit) => ({ digit, k: cellNo++ })));
+
+// The toast's detail is "$200.00 · Amman, Jordan": the amount is a figure.
+const [toastAmount, ...toastRest] = app.toastDetail.split(' · ');
+
+// A decorative barcode: seeded, so every build draws the same one.
+let seed = 11;
+const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+const bars: Array<{ x: number; w: number }> = [];
+for (let x = 0; x < 118; ) {
+  const w = [1, 1, 2, 3][Math.floor(rnd() * 4)]!;
+  bars.push({ x, w });
+  x += w + [1, 1, 2][Math.floor(rnd() * 3)]!;
+}
+---
+
+<section id="cash-out" class="co t-paper grain cv-auto" data-temp="paper" aria-labelledby="cash-out-title">
+  <div class="page rhythm co-grid">
+    <header class="co-head">
+      <Chapter n={n} label={t.label} />
+      <h2 id="cash-out-title" class="co-title text-display-m font-display"><Emph text={t.title} /></h2>
+      <p class="lead">{t.lead}</p>
+      <div class="co-rule" aria-hidden="true"></div>
+      <p class="co-powered" data-reveal>
+        <span class="co-seal" role="img" aria-label={t.handover}>
+          <span class="co-seal-line" aria-hidden="true"></span>
+          <span class="co-disc co-disc-shaheen" aria-hidden="true">
+            <svg viewBox="0 0 240 240" focusable="false"><use href="#falcon-mark"></use></svg>
+          </span>
+          <span class="co-disc co-disc-mg" aria-hidden="true">
+            <PartnerLogo name="moneygram-mark" height={40} decorative class="co-mg-mark" />
+          </span>
+        </span>
+        <span class="co-powered-text">{t.powered}</span>
+      </p>
+    </header>
+
+    <div class="co-art" data-co-art data-reveal>
+      <!-- The hairline from the top of the section into the shop's sign. -->
+      <svg class="co-wire" data-co-wire data-art aria-hidden="true" focusable="false">
+        <path class="co-wire-line" pathLength="1" data-draw d=""></path>
+        <circle class="co-dot" r="3.5" cx="0" cy="0"></circle>
+      </svg>
+
+      <div class="co-stage">
+        <div class="co-shop"><MoneyGramShop /></div>
+
+        <Slip class="co-slip" paperClass="co-slip-paper">
+          <div class="co-slip-head">
+            <span class="co-brand">
+              <svg class="co-falcon" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><use href="#falcon-mark"></use></svg>
+              <span class="co-brand-name">{app.brand}</span>
+            </span>
+            <span class="co-slip-title">{app.title}</span>
+          </div>
+          <p class="co-amount"><span class="num"><bdi set:html={figureHTML(app.amount)} /></span></p>
+          <p class="co-at">{app.at}</p>
+          <p class="co-code-label label">{app.codeLabel}</p>
+          <div class="co-code-row">
+            <p class="co-code num" lang="en" dir="ltr">
+              <span class="sr-only">{app.code}</span>
+              <span class="co-counter" aria-hidden="true">
+                {
+                  cells.map((group) => (
+                    <span class="co-group">
+                      {group.map((cell) => (
+                        <span class={`co-cell co-dg${cell.digit} co-k${cell.k}`}>
+                          <span class="co-strip">{wheel}</span>
+                        </span>
+                      ))}
+                    </span>
+                  ))
+                }
+              </span>
+            </p>
+          </div>
+          <div class="co-bars">
+            <svg class="co-barcode" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              {bars.map((bar) => <rect x={bar.x} y="0" width={bar.w} height="22"></rect>)}
+            </svg>
+            <Stamp locale={locale} kind="illustrative" text={app.stamp} tilt={-3} class="co-stamp" />
+          </div>
+          <p class="co-note">{app.note}</p>
+        </Slip>
+
+        <div class="co-toast t-night">
+          <svg class="co-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle class="co-ring" cx="12" cy="12" r="11" fill="none" stroke-width="1.4"></circle>
+            <path class="co-tick" d="M7.2 12.4l3.1 3.1 6.5-6.7" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="co-toast-text">
+            <span class="co-toast-title">{app.toastTitle}</span>
+            <span class="co-toast-detail"><span class="num"><bdi set:html={figureHTML(toastAmount ?? '')} /></span>{toastRest.length ? ` · ${toastRest.join(' · ')}` : ''}</span>
+          </span>
+        </div>
+      </div>
+
+      <p class="co-hint">
+        <Stamp locale={locale} kind="illustrative" tilt={-2} />
+        <span class="label">{ui.illustrativeHint}</span>
+      </p>
+    </div>
+
+    <div class="co-steps">
+      <Ledger items={t.steps} titleFace="sans" />
+      {
+        minimum ? (
+          <div class="co-minimum">
+            <p class="co-minimum-text font-display">{t.minimum(formatUsd(minimum.value, locale))}</p>
+            <SourceNote source={minimum.source} locale={locale} />
+          </div>
+        ) : (
+          <Gap need="Minimum cash-out amount in USD, with the date it applies from." />
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .co {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  /* ── Frame: three zones, then one column ───────────────────────────── */
+  .co-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    row-gap: clamp(3rem, 7vw, 4.5rem);
+    align-items: center;
+    padding-block: var(--section);
+  }
+  .co-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .co-title :global(.emph:not(:lang(ar))) {
+    color: var(--accent);
+  }
+  .co-rule {
+    align-self: stretch;
+    margin-block-start: 0.5rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .co-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .co-minimum-text {
+    font-size: var(--text-h3);
+  }
+
+  /* ── The handover seal: Shaheen and MoneyGram, interlocked ─────────── */
+  .co-powered {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--fg-2);
+    font-size: var(--text-body-s);
+    line-height: var(--lh-body-s);
+  }
+  .co-seal {
+    --disc: 2.5rem;
+    --lap: calc(var(--disc) / 3);
+    position: relative;
+    flex: none;
+    inline-size: calc(var(--disc) * 2 - var(--lap));
+    block-size: var(--disc);
+  }
+  .co-disc {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: var(--disc);
+    block-size: var(--disc);
+    border-radius: var(--radius-full);
+  }
+  .co-disc-shaheen {
+    inset-inline-start: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    background-color: var(--raised);
+    border: 1px solid var(--line-strong);
+    color: var(--fg);
+  }
+  .co-disc-shaheen svg {
+    inline-size: 56%;
+    block-size: 56%;
+    fill: currentColor;
+  }
+  /* MoneyGram's mark as it comes, on a white disc (the way the app shows
+     it), on top, ringed in paper so the two read as interlocked rather than
+     merged. */
+  .co-disc-mg {
+    inset-inline-start: calc(var(--disc) - var(--lap));
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    background-color: var(--color-white);
+    border: 1px solid var(--line-strong);
+    outline: 2px solid var(--bg);
+  }
+  .co-disc-mg :global(.co-mg-mark) {
+    inline-size: 62%;
+    block-size: 62%;
+    object-fit: contain;
+  }
+  /* The short feather hairline that joins them while they are apart; the
+     discs cover it once they are together. */
+  .co-seal-line {
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
+    inset-block-start: 50%;
+    inline-size: 1.0625rem;
+    block-size: 1px;
+    background-color: var(--accent);
+  }
+  .co-powered[data-revealed] .co-disc-shaheen {
+    animation: co-slide-in 1000ms var(--ease-in-out) 500ms both;
+    --from: calc(var(--dir, 1) * -13px);
+  }
+  .co-powered[data-revealed] .co-disc-mg {
+    animation: co-slide-in 1000ms var(--ease-in-out) 500ms both;
+    --from: calc(var(--dir, 1) * 13px);
+  }
+  @keyframes co-slide-in {
+    from {
+      translate: var(--from) 0;
+    }
+  }
+
+  /* ── The art: shopfront, slip and toast on one stage ────────────────── */
+  .co-art {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-inline-size: 0;
+  }
+  .co-wire {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .co-wire-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+  }
+  /* The dot is placed by the script: without it there is no line and no dot. */
+  .co-dot {
+    fill: var(--accent);
+    opacity: 0;
+  }
+  .co-wire[data-ready] .co-dot {
+    opacity: 1;
+  }
+  /* It arrives when the line has: after the shop's outlines. */
+  .co-art[data-reveal-pending] .co-wire[data-ready] .co-dot {
+    opacity: 0;
+  }
+  .co-art[data-revealed] .co-wire[data-ready] .co-dot {
+    transition: opacity 240ms var(--ease-out) 1250ms;
+  }
+  .co-art[data-revealed] .co-wire-line {
+    transition-delay: 350ms;
+    transition-duration: 1200ms;
+  }
+
+  /* Every size is a share of the stage's width, so the composition scales as
+     one drawing from a 320px phone to a wide desktop. */
+  .co-stage {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: 100%;
+    max-inline-size: 30rem;
+    margin-inline: auto;
+  }
+  .co-stage > * {
+    grid-area: 1 / 1;
+  }
+  /* (A phone adds a second row for the toast: see the container query.) */
+  .co-shop {
+    justify-self: start;
+    align-self: start;
+    inline-size: 66cqw;
+    margin-inline-start: 3cqw;
+  }
+  .co-stage :global(.co-slip) {
+    justify-self: end;
+    align-self: start;
+    inline-size: 52cqw;
+    margin-block-start: 15cqw;
+    rotate: calc(-4deg * var(--dir, 1));
+    z-index: 2;
+  }
+  .co-stage :global(.co-slip .slip-paper) {
+    padding: 5cqw 6cqw 7cqw;
+  }
+
+  /* The slip: header row, the amount, the code, the note. */
+  .co-slip-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2cqw;
+    padding-block-end: 3cqw;
+    margin-block-end: 4cqw;
+    border-block-end: 1px dashed var(--line-strong);
+  }
+  .co-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.6cqw;
+    min-inline-size: 0;
+  }
+  .co-falcon {
+    flex: none;
+    inline-size: clamp(1.125rem, 5.4cqw, 1.5rem);
+    block-size: clamp(1.125rem, 5.4cqw, 1.5rem);
+    fill: currentColor;
+    color: var(--fg);
+  }
+  .co-brand-name {
+    font-size: clamp(0.8125rem, 4.2cqw, 1rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .co-slip-title {
+    font-size: clamp(0.6875rem, 3cqw, 0.8125rem);
+    line-height: 1.25;
+    color: var(--fg-2);
+    text-align: end;
+  }
+  .co-amount {
+    font-size: clamp(1.5rem, 8.6cqw, 2.5rem);
+    line-height: 1.1;
+    text-decoration-line: underline;
+    text-decoration-color: var(--cash);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  .co-at {
+    margin-block-start: 1.5cqw;
+    padding-block-end: 4cqw;
+    margin-block-end: 4cqw;
+    border-block-end: 1px dashed var(--line-strong);
+    font-size: clamp(0.75rem, 3.4cqw, 0.9375rem);
+    line-height: 1.3;
+    color: var(--fg-2);
+  }
+  .co-code-label {
+    color: var(--fg-2);
+    font-size: clamp(0.625rem, 2.9cqw, 0.75rem);
+  }
+  /* The code is left to right data; its row follows the page, so in Arabic
+     it sits under its label on the right. */
+  .co-code-row {
+    display: flex;
+    margin-block-start: 1cqw;
+  }
+  .co-code {
+    font-size: clamp(1.375rem, 8.4cqw, 2.375rem);
+    line-height: 1;
+  }
+  .co-bars {
+    position: relative;
+    margin-block-start: 3.5cqw;
+  }
+  .co-barcode {
+    display: block;
+    inline-size: 100%;
+    block-size: clamp(1.25rem, 6.2cqw, 1.75rem);
+    fill: var(--fg);
+    opacity: 0.85;
+  }
+  .co-note {
+    margin-block-start: 6cqw;
+    font-size: clamp(0.6875rem, 3cqw, 0.8125rem);
+    line-height: 1.45;
+    color: var(--fg-2);
+  }
+
+  /* Digits as a counter: each a clipped cell holding a wheel that rolls. */
+  .co-counter {
+    display: inline-flex;
+    gap: 0.5em;
+    user-select: none;
+  }
+  .co-group {
+    display: inline-flex;
+  }
+  .co-cell {
+    display: block;
+    inline-size: 1ch;
+    block-size: 1em;
+    overflow: hidden;
+  }
+  .co-strip {
+    display: block;
+    white-space: pre;
+    text-align: center;
+    line-height: 1;
+    /* At rest the wheel shows its digit, second pass: ten lines down plus d. */
+    translate: 0 calc((var(--d) + 10) * -1em);
+  }
+  .co-dg0 { --d: 0; }
+  .co-dg1 { --d: 1; }
+  .co-dg2 { --d: 2; }
+  .co-dg3 { --d: 3; }
+  .co-dg4 { --d: 4; }
+  .co-dg5 { --d: 5; }
+  .co-dg6 { --d: 6; }
+  .co-dg7 { --d: 7; }
+  .co-dg8 { --d: 8; }
+  .co-dg9 { --d: 9; }
+  .co-k0 { --k: 0; }
+  .co-k1 { --k: 1; }
+  .co-k2 { --k: 2; }
+  .co-k3 { --k: 3; }
+  .co-k4 { --k: 4; }
+  .co-k5 { --k: 5; }
+  .co-art[data-revealed] .co-strip {
+    animation: co-roll 950ms var(--ease-out) calc(1000ms + var(--k) * 140ms) both;
+  }
+  @keyframes co-roll {
+    from {
+      translate: 0 0;
+    }
+  }
+
+  /* The stamp: its own ink, a little off square, over the barcode's end. */
+  .co-stage :global(.co-slip .co-stamp) {
+    position: absolute;
+    inset-inline-end: -1cqw;
+    inset-block-end: 0.5cqw;
+    max-inline-size: 26cqw;
+    justify-content: center;
+    padding: 0.5em 0.7em 0.45em;
+    font-size: clamp(0.5625rem, 2.7cqw, 0.75rem);
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    text-wrap: balance;
+    rotate: calc(-9deg * var(--dir, 1));
+    background-color: color-mix(in srgb, var(--color-paper-50) 92%, transparent);
+  }
+
+  /* The toast: a small Night object lying on the Paper. */
+  .co-toast {
+    justify-self: start;
+    align-self: start;
+    inline-size: 50cqw;
+    margin-block-start: 60cqw;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 2.6cqw;
+    padding: 3cqw 3.4cqw;
+    background-color: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--fg);
+  }
+  .co-check {
+    flex: none;
+    inline-size: clamp(1.5rem, 8cqw, 2rem);
+    block-size: clamp(1.5rem, 8cqw, 2rem);
+    color: var(--cash);
+  }
+  .co-ring {
+    stroke: currentColor;
+  }
+  .co-tick {
+    stroke: var(--fg);
+  }
+  .co-toast-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15em;
+    min-inline-size: 0;
+  }
+  .co-toast-title {
+    font-size: clamp(0.8125rem, 3.7cqw, 0.9375rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .co-toast-detail {
+    font-size: clamp(0.6875rem, 2.8cqw, 0.8125rem);
+    line-height: 1.3;
+    color: var(--fg-2);
+  }
+  .co-toast-detail .num {
+    color: inherit;
+  }
+
+  /* Choreography, from the art's reveal: the slip lands, the digits settle,
+     the stamp prints, the toast lands. */
+  .co-art[data-revealed] :global(.co-slip) {
+    animation: co-slip-in 700ms var(--ease-out) 450ms both;
+  }
+  @keyframes co-slip-in {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+  .co-art[data-revealed] :global(.co-stamp) {
+    /* Print: it lands in one step, ink a little heavy, then evens out. */
+    animation: co-print 220ms steps(1, end) 2350ms both;
+  }
+  @keyframes co-print {
+    0% {
+      opacity: 0;
+    }
+    45% {
+      opacity: 0.6;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  .co-art[data-revealed] .co-toast {
+    animation: co-toast-in var(--motion-standard) var(--ease-out) 2800ms both;
+  }
+  @keyframes co-toast-in {
+    from {
+      opacity: 0;
+      translate: 0 0.875rem;
+    }
+  }
+
+  /* The honest line under the art. */
+  .co-hint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.875rem;
+    max-inline-size: 30rem;
+    inline-size: 100%;
+    margin-inline: auto;
+    color: var(--fg-3);
+  }
+
+  /* A phone's stage is narrow: the slip takes more of it and its header
+     gives up some size, so nothing collides. */
+  @container (width < 24rem) {
+    .co-shop {
+      inline-size: 64cqw;
+      margin-inline-start: 0;
+    }
+    .co-stage :global(.co-slip) {
+      inline-size: 58cqw;
+      margin-block-start: 17cqw;
+    }
+    .co-stage :global(.co-slip .slip-paper) {
+      padding-inline: 5cqw;
+    }
+    .co-slip-head {
+      flex-wrap: wrap;
+      row-gap: 1cqw;
+    }
+    .co-brand-name {
+      font-size: 0.8125rem;
+    }
+    .co-falcon {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+    }
+    .co-slip-title {
+      font-size: 0.6875rem;
+    }
+    /* The slip is as tall as the stage: the toast lands under it instead,
+       tucked against its lower corner. */
+    .co-stage > .co-toast {
+      grid-row: 2;
+      inline-size: 64cqw;
+      margin-block-start: -4cqw;
+      margin-inline-start: 2cqw;
+    }
+    .co-toast-title {
+      font-size: 0.8125rem;
+    }
+    .co-toast-detail {
+      font-size: 0.6875rem;
+    }
+  }
+
+  /* Lite motion: reveals without the extras. */
+  :global(html[data-motion='lite']) .co-powered .co-disc,
+  :global(html[data-motion='lite']) .co-strip,
+  :global(html[data-motion='lite']) .co-stage :global(.co-slip),
+  :global(html[data-motion='lite']) .co-stage :global(.co-stamp),
+  :global(html[data-motion='lite']) .co-toast {
+    animation: none !important;
+  }
+
+  @media (width < 64rem) {
+    .co-grid {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .co-toast {
+      border-color: CanvasText;
+    }
+    .co-disc-shaheen {
+      border-color: CanvasText;
+    }
+  }
+</style>

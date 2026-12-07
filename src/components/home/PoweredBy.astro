@@ -1,0 +1,194 @@
+---
+import PartnerLogo from '../ui/PartnerLogo.astro';
+import { home } from '../../copy/home';
+import type { Locale } from '../../i18n/config';
+
+/**
+ * Powered by: Stellar, OwlPay, MoneyGram. A strip between chapters, not a
+ * chapter: it is an <aside>, not a <section> (the homepage is capped at seven
+ * sections), it carries no number and no headline, and it stays on Paper from
+ * the cash-out chapter above it to the plain edge where Night begins.
+ *
+ * Built from the reference design (697 x 166 at 1:1): a small label over one row of three logos, both starting
+ * at the same edge, about 45px between the logos, the label about 24px above
+ * them. Stellar and MoneyGram are shown at the reference's heights (33 and
+ * 36px). OwlPay is its official lockup, the two owls over the name, so it
+ * stands taller (62px) for its name to read
+ * at the size of the other two. The logos only ever shrink, on a phone, so
+ * the row stays one row from 320px to 3440px.
+ *
+ * Motion (src/scripts/home/partners.ts; the logos appear, move smoothly,
+ * disappear elegantly and repeat, never a ticker): the logos land one
+ * after another (the Land verb), a hairline under the row draws from start to
+ * end (the Draw verb), the row holds for about four seconds, then the logos
+ * leave in the same order and the hairline withdraws. Only while the strip is
+ * on screen and the tab is visible. Reduced motion: still, all three there.
+ * Without the script: still, all three there.
+ *
+ * Logos are never recoloured, filtered or redrawn (PartnerLogo.astro).
+ */
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const label = home[locale].partners.label;
+---
+
+<aside class="pb t-paper grain" data-temp="paper" aria-label={label} data-partners>
+  <div class="page">
+    <div class="pb-grid">
+      <p class="label pb-label">{label}</p>
+      <div class="pb-wrap">
+        <ul class="pb-row" role="list">
+          <li class="pb-item"><PartnerLogo name="stellar" height={33} class="pb-logo pb-logo-stellar" /></li>
+          <li class="pb-item"><PartnerLogo name="owlpay" height={62} class="pb-logo pb-logo-owlpay" /></li>
+          <li class="pb-item"><PartnerLogo name="moneygram" height={36} class="pb-logo pb-logo-moneygram" /></li>
+        </ul>
+        <span class="pb-rule" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .pb {
+    background-color: var(--bg);
+    color: var(--fg);
+    /* One beat between the logos, as they land and as they leave. */
+    --pb-stagger: 140ms;
+  }
+  .pb-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 1.1875rem;
+    padding-block: clamp(2rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem);
+    border-block-start: 1px solid var(--line);
+  }
+  .pb-label {
+    grid-column: 1 / -1;
+    color: var(--fg-2);
+  }
+  .pb-wrap {
+    grid-column: 1 / -1;
+    /* The logos size themselves from the width they have (cqi below). */
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* ── The row ────────────────────────────────────────────────────────── */
+  .pb-row {
+    /* The Stellar logo's height at this width; the others keep the
+       reference's proportions to it. Every height stops at its file's own
+       pixel height. At 280px of room (a 320px screen) the row is 272px wide. */
+    --pb-s: 6.9cqi;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: min(42px, 5cqi);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pb-item {
+    display: block;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    --i: 0;
+  }
+  .pb-item:nth-child(2) {
+    --i: 1;
+  }
+  .pb-item:nth-child(3) {
+    --i: 2;
+  }
+  .pb :global(.pb-logo) {
+    max-inline-size: none;
+    inline-size: auto;
+  }
+  .pb :global(.pb-logo-stellar) {
+    block-size: 20px;
+    block-size: min(33px, var(--pb-s));
+  }
+  .pb :global(.pb-logo-owlpay) {
+    block-size: 38px;
+    block-size: min(62px, calc(var(--pb-s) * 1.8788));
+  }
+  .pb :global(.pb-logo-moneygram) {
+    block-size: 22px;
+    block-size: min(36px, calc(var(--pb-s) * 1.0909));
+  }
+
+  /* ── The hairline under the row ────────────────────────────────────── */
+  .pb-rule {
+    display: block;
+    block-size: 1px;
+    background-color: var(--line-strong);
+    transform-origin: calc(50% - 50% * var(--dir)) 50%;
+  }
+
+  /* ── Motion ───────────────────────────────────────────────────────────
+     Nothing is hidden unless the script has set data-pb: it sets it only on
+     a strip it is about to play. transform/opacity only: nothing around the
+     strip moves.
+       ready  waiting, logos below their place and the hairline undrawn
+       in     landing (in turn), the hairline drawing start to end
+       out    leaving (in turn), the hairline withdrawing toward the end    */
+  .pb[data-pb='ready'] .pb-item {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  .pb[data-pb='ready'] .pb-rule {
+    scale: 0 1;
+  }
+
+  .pb[data-pb='in'] .pb-item {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--motion-scene) var(--ease-out),
+      translate var(--motion-scene) var(--ease-out);
+    transition-delay: calc(var(--i) * var(--pb-stagger));
+  }
+  .pb[data-pb='in'] .pb-rule {
+    scale: 1 1;
+    transition: scale var(--motion-scene) var(--ease-in-out) calc(var(--motion-micro) + 2 * var(--pb-stagger));
+  }
+
+  .pb[data-pb='out'] .pb-item {
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity var(--motion-scene) var(--ease-in-out),
+      translate var(--motion-scene) var(--ease-in-out);
+    transition-delay: calc(var(--i) * var(--pb-stagger));
+  }
+  .pb[data-pb='out'] .pb-rule {
+    scale: 0 1;
+    transform-origin: calc(50% + 50% * var(--dir)) 50%;
+    transition: scale var(--motion-scene) var(--ease-in-out);
+  }
+
+  /* Reduced motion and print: the final state, whatever the script did. */
+  @media (prefers-reduced-motion: reduce) {
+    .pb[data-pb] .pb-item {
+      opacity: 1 !important;
+      translate: none !important;
+    }
+    .pb[data-pb] .pb-rule {
+      scale: 1 1 !important;
+    }
+  }
+  @media print {
+    .pb[data-pb] .pb-item {
+      opacity: 1 !important;
+      translate: none !important;
+    }
+    .pb[data-pb] .pb-rule {
+      scale: 1 1 !important;
+    }
+  }
+</style>

@@ -1,0 +1,260 @@
+---
+import PartnerLogo from '../ui/PartnerLogo.astro';
+
+/**
+ * A MoneyGram shopfront, engraved in the language of ShopCounter: hairlines
+ * and hatching drawn in code (sharp at any size, a few kilobytes), a cornice
+ * with its dentils, a sign plate, a striped awning with a scalloped edge, a
+ * window with mullions and a few things in it, a hanging lamp, an arched
+ * door, brick coursing on the piers and the stall-riser.
+ *
+ * The one place on the page where MoneyGram's red appears is here: the
+ * awning's stripes (--color-mg-red) and the logo on the sign. The logo is
+ * the partner's own file, laid over the sign plate in HTML (PartnerLogo),
+ * never redrawn in SVG; there are no words inside the drawing.
+ *
+ * It draws itself in when the nearest [data-reveal] ancestor is revealed
+ * (the Draw verb, as ShopCounter): the outlines stroke in, the awning rolls
+ * down, the fine hatching settles last. Decorative: aria-hidden, dropped in
+ * forced colours. In Arabic the whole shopfront mirrors, so whatever sits
+ * over its inline-end edge (the slip) covers the door in both languages.
+ *
+ * `[data-art-anchor="sign"]` marks the sign plate's top edge, a little in
+ * from its inline-start: the point the hairline from the top of the section
+ * lands on (src/scripts/home/cashout.ts).
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const W = 280;
+const H = 258;
+const f = (n: number) => Number(n.toFixed(2));
+
+// Awning: a slanted trapezoid, eleven stripes, a scalloped front edge.
+const awningTop = 80;
+const awningEdge = 100;
+const [topL, topR, botL, botR] = [34, 246, 26, 254];
+const stripeCount = 11;
+const topX = (i: number) => f(topL + ((topR - topL) * i) / stripeCount);
+const botX = (i: number) => f(botL + ((botR - botL) * i) / stripeCount);
+const r = f((botR - botL) / stripeCount / 2);
+const stripes = Array.from({ length: stripeCount }, (_, i) => ({
+  i,
+  red: i % 2 === 0,
+  d: `M${topX(i)} ${awningTop}L${topX(i + 1)} ${awningTop}L${botX(i + 1)} ${awningEdge}A${r} ${r} 0 0 1 ${botX(i)} ${awningEdge}Z`,
+}));
+const scallops = `M${botX(0)} ${awningEdge}` + Array.from({ length: stripeCount }, (_, i) => `A${r} ${r} 0 0 0 ${botX(i + 1)} ${awningEdge}`).join('');
+const stripeJoins = Array.from({ length: stripeCount - 1 }, (_, i) => `M${topX(i + 1)} ${awningTop}L${botX(i + 1)} ${awningEdge}`).join('');
+
+// Dentils under the cornice, and short hatching on the ground and in the
+// awning's shade (an engraver's way of saying "shadow").
+const dentils = Array.from({ length: 31 }, (_, i) => `M${48 + i * 6} 28v4`).join('');
+const groundHatch = Array.from({ length: 44 }, (_, i) => `M${34 + i * 5} 248l-4 5`).join('');
+const shade = Array.from({ length: 21 }, (_, i) => `M${44 + i * 5} 115l-3 5`).join('');
+
+// The window: four panes, each with a few diagonal glints near one corner.
+const panes: Array<[number, number, number[]]> = [
+  [57, 127, [18, 28, 38]],
+  [102, 127, [20, 30]],
+  [57, 171, [18, 28]],
+  [102, 171, [20, 30, 40]],
+];
+const glints = panes.flatMap(([x, y, offsets]) => offsets.map((o) => `M${x + 2} ${y + o}L${x + o} ${y + 2}`)).join('');
+const hooks = [62, 72, 82, 106, 116].map((x) => `M${x} 210a7 7 0 0 1 7 -7`).join('');
+
+// Brick coursing on the two piers, and on the stall-riser under the window.
+const piers: string[] = [];
+for (let y = 124, row = 0; y < 245; y += 7, row++) {
+  piers.push(`M40 ${y}H54M228 ${y}H240`);
+  const off = row % 2 ? 0 : 3.5;
+  for (let x = 40 + off; x < 54; x += 7) piers.push(`M${x} ${y}v7`);
+  for (let x = 228 + off; x < 240; x += 7) piers.push(`M${x} ${y}v7`);
+}
+const riser: string[] = ['M48 229H152M48 236H152'];
+for (let x = 56; x < 152; x += 14) riser.push(`M${x} 222v7`);
+for (let x = 63; x < 152; x += 14) riser.push(`M${x} 229v7`);
+for (let x = 56; x < 152; x += 14) riser.push(`M${x} 236v9`);
+
+// Behind the door's glass, hatching clipped to the arch.
+const doorHatch = Array.from({ length: 12 }, (_, i) => `M${160 + i * 7} 245l60 -105`).join('');
+---
+
+<div class:list={['mgshop', className]} data-art>
+  <svg class="mg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="mg-door-clip"><path d="M181 245V141a21 21 0 0 1 42 0V245Z"></path></clipPath>
+    </defs>
+
+    <!-- ground, with its shade -->
+    <path class="mg-line mg-strong mg-i0" d="M12 245H268" pathLength="1" data-draw></path>
+    <path class="mg-fine" d={groundHatch}></path>
+
+    <!-- facade and cornice -->
+    <path class="mg-line mg-i1" d="M40 245V26M240 245V26" pathLength="1" data-draw></path>
+    <path class="mg-line mg-strong mg-i1" d="M30 26V14H250V26Z" pathLength="1" data-draw></path>
+    <path class="mg-fine" d="M30 22H250"></path>
+    <path class="mg-fine" d={dentils}></path>
+    <path class="mg-fine" d={piers.join('')}></path>
+
+    <!-- sign plate: the logo is laid over it in HTML -->
+    <path class="mg-line mg-i2" d="M56 40H224V72H56Z" pathLength="1" data-draw></path>
+    <path class="mg-fine" d="M60 44H220V68H60Z"></path>
+
+    <!-- awning: stripes in MoneyGram red, the paper ground between -->
+    <g class="mg-awning">
+      {stripes.filter((s) => s.red).map((s) => <path class="mg-red" d={s.d}></path>)}
+    </g>
+    <path class="mg-line mg-i3" d={`M${botL} ${awningEdge}L${topL} ${awningTop}H${topR}L${botR} ${awningEdge}`} pathLength="1" data-draw></path>
+    <path class="mg-line mg-i3" d={scallops} pathLength="1" data-draw></path>
+    <path class="mg-fine" d={stripeJoins}></path>
+    <path class="mg-fine" d={shade}></path>
+
+    <!-- window, with a shelf and what is on it -->
+    <path class="mg-line mg-i4" d="M54 214V124H146V214" pathLength="1" data-draw></path>
+    <path class="mg-line mg-i4" d="M48 214H152V222H48Z" pathLength="1" data-draw></path>
+    <path class="mg-fine" d="M57 211V127H143V211H57ZM100 127V211M57 169H143"></path>
+    <path class="mg-fine" d={glints}></path>
+    <path class="mg-fine" d="M58 198H142M64 198V190H80V198M108 198V190H124V198"></path>
+    <path class="mg-fine" d={hooks}></path>
+    <path class="mg-fine" d={riser.join('')}></path>
+
+    <!-- a small hanging lamp: the one warm thing in the drawing -->
+    <g class="mg-lamp">
+      <path d="M150 126H172M161 126V133"></path>
+      <path d="M155 133H167M156 133H166L164.5 145H157.5Z"></path>
+    </g>
+
+    <!-- arched door and its step -->
+    <path class="mg-line mg-i4" d="M176 245V141a26 26 0 0 1 52 0V245" pathLength="1" data-draw></path>
+    <path class="mg-fine" d="M181 245V141a21 21 0 0 1 42 0V245M184 205v9"></path>
+    <g clip-path="url(#mg-door-clip)"><path class="mg-fine" d={doorHatch}></path></g>
+    <path class="mg-line mg-i4" d="M170 245V249H234V245" pathLength="1" data-draw></path>
+  </svg>
+
+  <!-- the partner's own logo file, over the sign plate -->
+  <span class="mgshop-sign" aria-hidden="true">
+    <PartnerLogo name="moneygram" height={36} decorative class="mgshop-logo" />
+  </span>
+  <span class="mgshop-anchor" data-art-anchor="sign" aria-hidden="true"></span>
+</div>
+
+<style>
+  .mgshop {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 280 / 258;
+    color: var(--fg);
+  }
+  .mg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    /* The shopfront mirrors with the page, so what overlaps its inline-end
+       edge covers the door in both languages. */
+    scale: var(--dir, 1) 1;
+  }
+  .mg path {
+    fill: none;
+  }
+  /* Paths that draw themselves in keep normal scaling: under
+     non-scaling-stroke, Chromium measures dashes in screen pixels and the
+     draw stops short. The drawing is built at about 1 unit = 1px. */
+  .mg path:not([data-draw]) {
+    vector-effect: non-scaling-stroke;
+  }
+  .mg-line {
+    stroke: currentColor;
+    stroke-width: 1.15;
+    stroke-opacity: 0.85;
+  }
+  .mg-strong {
+    stroke-width: 1.7;
+  }
+  .mg-fine {
+    stroke: currentColor;
+    stroke-width: 0.6;
+    stroke-opacity: 0.45;
+  }
+  /* The only red in the chapter besides the logo. */
+  .mg path.mg-red {
+    fill: var(--color-mg-red);
+    stroke: none;
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+  }
+  .mg-lamp path {
+    stroke: var(--cash);
+    stroke-width: 1;
+  }
+
+  /* Draw order: ground, facade, sign, awning, window and door. */
+  .mg-i0 { --i: 0; }
+  .mg-i1 { --i: 1; }
+  .mg-i2 { --i: 2; }
+  .mg-i3 { --i: 3; }
+  .mg-i4 { --i: 4; }
+
+  /* The fine work and the lamp settle after the outlines; the awning rolls
+     down. Hidden only while the reveal engine has the group pending. */
+  :global([data-reveal-pending]) .mg-fine,
+  :global([data-reveal-pending]) .mg-lamp {
+    opacity: 0;
+  }
+  :global([data-reveal-pending]) .mg path.mg-red {
+    transform: scaleY(0);
+  }
+  :global([data-revealed]) .mg-fine,
+  :global([data-revealed]) .mg-lamp {
+    transition: opacity 600ms var(--ease-out) 650ms;
+  }
+  :global([data-revealed]) .mg path.mg-red {
+    transition: transform 700ms var(--ease-out) 380ms;
+  }
+  :global(html[data-motion='lite']) .mg path.mg-red {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* The sign plate: 56..224 × 40..72 of the 280 × 258 drawing. */
+  .mgshop-sign {
+    position: absolute;
+    inset-inline: 20%;
+    inset-block-start: 15.5%;
+    block-size: 12.4%;
+    display: flex;
+    align-items: center;
+    padding-inline-start: 6%;
+  }
+  .mgshop-sign :global(.mgshop-logo) {
+    block-size: 62%;
+    inline-size: auto;
+    max-inline-size: 70%;
+    object-fit: contain;
+  }
+  /* The logo is not part of the engraving: it settles onto the plate once
+     the plate has been drawn. */
+  :global([data-reveal-pending]) .mgshop-sign {
+    opacity: 0;
+  }
+  :global([data-revealed]) .mgshop-sign {
+    transition: opacity 500ms var(--ease-out) 850ms;
+  }
+  /* The sign plate's top edge, 22 units in from its inline-start. */
+  .mgshop-anchor {
+    position: absolute;
+    inset-inline-start: 27.86%;
+    inset-block-start: 15.5%;
+    inline-size: 0;
+    block-size: 0;
+  }
+
+  @media (forced-colors: active) {
+    .mgshop {
+      display: none;
+    }
+  }
+</style>

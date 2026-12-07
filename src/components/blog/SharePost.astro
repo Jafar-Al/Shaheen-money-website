@@ -1,0 +1,160 @@
+---
+import Icon from '../ui/Icon.astro';
+import BrandIcon from '../ui/BrandIcon.astro';
+import { blog } from '../../copy/blog';
+import { common } from '../../copy/common';
+import type { Locale } from '../../i18n/config';
+
+/**
+ * Share a post: copy the URL, or open WhatsApp / LinkedIn / Facebook.
+ * Matches the circular hairline targets used for outbound social links.
+ */
+interface Props {
+  locale: Locale;
+  url: string;
+  title: string;
+  class?: string;
+}
+
+const { locale, url, title, class: className } = Astro.props;
+const t = blog[locale].share;
+const opensNew = common[locale].ui.opensNewTab;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+
+const networks = [
+  {
+    id: 'whatsapp',
+    label: t.whatsapp,
+    href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
+    icon: 'whatsapp' as const,
+  },
+  {
+    id: 'linkedin',
+    label: t.linkedin,
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+    icon: 'linkedin' as const,
+  },
+  {
+    id: 'facebook',
+    label: t.facebook,
+    href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+    icon: 'facebook' as const,
+  },
+] as const;
+---
+
+<div class:list={['share', className]} data-share data-share-url={url} data-share-copied={t.copied}>
+  <p class="label share-label" id="share-label">{t.label}</p>
+  <ul class="share-list" aria-labelledby="share-label">
+    <li>
+      <button type="button" class="share-btn" data-share-copy aria-label={t.copy}>
+        <Icon name="link" size={18} class="share-icon-idle" />
+        <Icon name="check" size={18} class="share-icon-done" />
+        <span class="sr-only" data-share-copy-label>{t.copy}</span>
+      </button>
+    </li>
+    {
+      networks.map((n) => (
+        <li>
+          <a href={n.href} target="_blank" rel="noopener noreferrer" class="share-btn" data-share-network={n.id}>
+            <BrandIcon name={n.icon} size={18} />
+            <span class="sr-only">
+              {n.label} {opensNew}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding-block: 2rem 0.5rem;
+    border-block-start: 1px solid var(--line);
+    margin-block-start: 2.5rem;
+  }
+  .share-label {
+    color: var(--fg-2);
+    margin: 0;
+  }
+  .share-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .share-btn {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+    color: var(--fg-2);
+    background: transparent;
+    cursor: pointer;
+    transition:
+      color var(--motion-hover) var(--ease-hover),
+      border-color var(--motion-hover) var(--ease-hover);
+  }
+  .share-btn:hover,
+  .share-btn:focus-visible {
+    color: var(--fg);
+    border-color: var(--line-strong);
+  }
+  .share-btn[data-copied] {
+    color: var(--fg);
+    border-color: var(--line-strong);
+  }
+  .share-btn .share-icon-done {
+    display: none;
+  }
+  .share-btn[data-copied] .share-icon-idle {
+    display: none;
+  }
+  .share-btn[data-copied] .share-icon-done {
+    display: block;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-share]');
+  const copyBtn = root?.querySelector<HTMLButtonElement>('[data-share-copy]');
+  const copyLabel = root?.querySelector<HTMLElement>('[data-share-copy-label]');
+  if (root && copyBtn && copyLabel) {
+    const url = root.dataset.shareUrl ?? location.href;
+    const copied = root.dataset.shareCopied ?? 'Link copied';
+    const idle = copyLabel.textContent ?? 'Copy link';
+    let timer = 0;
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = url;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+      }
+      copyBtn.dataset.copied = '';
+      copyBtn.setAttribute('aria-label', copied);
+      copyLabel.textContent = copied;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        delete copyBtn.dataset.copied;
+        copyBtn.setAttribute('aria-label', idle);
+        copyLabel.textContent = idle;
+      }, 2000);
+    });
+  }
+</script>
