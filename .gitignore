@@ -31,3 +31,6 @@ screenshots/
 
 # Presentations are shared as PDF, not kept in the repo.
 presentation/
+
+# cPanel upload package (npm run build:cpanel)
+release/

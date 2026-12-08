@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/build-tokens.mjs --check && astro build && node scripts/postbuild.mjs",
+    "build:cpanel": "npm run build && node scripts/build-cpanel.mjs",
     "preview": "node scripts/serve.mjs",
     "check": "astro check",
     "test": "playwright test",

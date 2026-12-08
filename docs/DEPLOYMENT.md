@@ -36,6 +36,56 @@ Every push to `main` deploys to production; every other branch gets a preview
 URL. The CI (`.github/workflows/ci.yml`) runs all the checks on each push and
 pull request.
 
+## 2b. Deploy on cPanel (the current host)
+
+> **بالعربي:** الموقع حالياً على cPanel. شغّل `npm run build:cpanel`، وارفع ملف
+> `release/cpanel/shaheen-money-public_html.zip` على `public_html` وفكّه **فوق** الملفات القديمة
+> (ولازم ملف `.htaccess` يتبدّل). إعدادات الفورمز بملف `shaheen-forms-config.php` **فوق** `public_html` مش جوّاته.
+
+`shaheen.money` is served by a cPanel (Apache + PHP) host. The same build runs
+there; `scripts/build-cpanel.mjs` translates the Vercel routing into Apache:
+
+```bash
+npm run build:cpanel   # builds, then writes release/cpanel/
+```
+
+`release/cpanel/` holds:
+
+- `public_html/` and the same thing zipped as `shaheen-money-public_html.zip`:
+  the site, plus a generated `.htaccess` (security headers, every page's
+  content security policy, legacy redirects, `/download`, the 404 page, clean
+  URLs, HTTPS and bare-domain redirects) and `api/forms/forms.php`, a PHP port
+  of `src/lib/forms/` that serves `/api/forms/contact` and `/api/forms/business`.
+- `shaheen-forms-config.example.php`: the forms' secrets template.
+
+To deploy:
+
+1. cPanel → File Manager → `public_html`. Delete everything in it **except**
+   `.well-known` and `cgi-bin` (turn on **Settings → Show Hidden Files** first
+   so the old `.htaccess` is visible and gets replaced).
+2. Upload `shaheen-money-public_html.zip` into `public_html`, **Extract** it,
+   then delete the zip.
+3. Select every folder → **Permissions** → `755`; files are `644`. A folder
+   that is not `755` answers **403 Forbidden** for every page inside it.
+4. First time only: copy `shaheen-forms-config.example.php` to the folder
+   **above** `public_html` (the home folder), rename it
+   `shaheen-forms-config.php`, fill in the values from step 3 below, and set
+   it to `600`. Never put it inside `public_html`.
+5. cPanel → **MultiPHP Manager**: PHP 7.4 or newer for the domain.
+6. Check: open `/en/legal/privacy`, `/download`, `/blog/syria-rising` and a
+   made-up URL (should show the site's 404 page), then send one test message
+   from `/en/contact`.
+
+The Operations Command Center (`/x7k9p-dashboard`, `/api/admin`) is **not**
+part of this package: its API needs a Node server, which cPanel shared hosting
+does not run. Both paths answer 404 here. Host the console separately (Vercel,
+or a Node host) if it is needed.
+
+Never edit files on the server: `.htaccess` is generated from the build, and
+`forms.php` is copied from `deploy/cpanel/`. Change the source and rebuild.
+When the TypeScript form rules in `src/lib/forms/` change, mirror them in
+`deploy/cpanel/forms.php`.
+
 ## 3. Make the forms deliver (the one launch blocker)
 
 The contact form posts to `/api/forms/contact` (`src/pages/api/forms/`,
