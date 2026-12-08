@@ -2,9 +2,10 @@
 /**
  * Secrets for the website's forms on the cPanel host.
  *
- * 1. Copy this file to the folder ABOVE public_html (your cPanel home folder,
- *    e.g. /home/<user>/), named exactly:  shaheen-forms-config.php
- *    It must NOT be inside public_html: anything there can be downloaded.
+ * 1. Copy this file to your cPanel home folder, /home/<user>/ (the folder
+ *    that CONTAINS public_html), named exactly:  shaheen-forms-config.php
+ *    Same place whether the site is in public_html or in a folder inside it
+ *    such as public_html/shaheen.money. Never put it inside public_html.
  * 2. Fill in the values. Leave a value empty ('') to switch that part off.
  * 3. Set the file's permissions to 600 in File Manager.
  *

@@ -60,15 +60,22 @@ npm run build:cpanel   # builds, then writes release/cpanel/
 
 To deploy:
 
-1. cPanel → File Manager → `public_html`. Delete everything in it **except**
+0. Find the site's folder: cPanel → **Domains** → the **Document Root** shown
+   for `shaheen.money`. It is `public_html` if shaheen.money is the account's
+   main domain, or a folder inside it (often `public_html/shaheen.money`) if it
+   was added as an addon domain. "The site folder" below means that folder.
+1. cPanel → File Manager → the site folder. Delete everything in it **except**
    `.well-known` and `cgi-bin` (turn on **Settings → Show Hidden Files** first
-   so the old `.htaccess` is visible and gets replaced).
-2. Upload `shaheen-money-public_html.zip` into `public_html`, **Extract** it,
+   so the old `.htaccess` is visible and gets replaced). If the site folder is
+   inside `public_html`, touch nothing outside it: `public_html` itself then
+   belongs to another site.
+2. Upload `shaheen-money-public_html.zip` into the site folder, **Extract** it,
    then delete the zip.
 3. Select every folder → **Permissions** → `755`; files are `644`. A folder
    that is not `755` answers **403 Forbidden** for every page inside it.
-4. First time only: copy `shaheen-forms-config.example.php` to the folder
-   **above** `public_html` (the home folder), rename it
+4. First time only: copy `shaheen-forms-config.example.php` to the cPanel
+   home folder `/home/<user>/` (the one that contains `public_html`, in both
+   setups), rename it
    `shaheen-forms-config.php`, fill in the values from step 3 below, and set
    it to `600`. Never put it inside `public_html`.
 5. cPanel → **MultiPHP Manager**: PHP 7.4 or newer for the domain.

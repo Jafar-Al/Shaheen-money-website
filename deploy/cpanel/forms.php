@@ -195,8 +195,20 @@ function validate(string $kind, array $raw): array
 function load_config(): array
 {
     $keys = ['TURNSTILE_SECRET_KEY', 'RESEND_API_KEY', 'FORMS_EMAIL_TO', 'FORMS_EMAIL_FROM', 'FORMS_WEBHOOK_URL', 'FORMS_WEBHOOK_SECRET'];
-    $file = dirname((string) ($_SERVER['DOCUMENT_ROOT'] ?? __DIR__ . '/../..')) . '/shaheen-forms-config.php';
-    $fromFile = is_readable($file) ? include $file : [];
+    // The settings live in the cPanel home folder, outside the web root. The
+    // site may be served from public_html itself (main domain) or from a
+    // folder inside it such as public_html/shaheen.money (addon domain), so
+    // walk up from the web root to the first folder not inside public_html.
+    $dir = (string) ($_SERVER['DOCUMENT_ROOT'] ?? '');
+    if ($dir === '') $dir = dirname(__DIR__, 2);
+    $file = '';
+    for ($i = 0; $i < 4; $i++) {
+        $dir = dirname($dir);
+        if (preg_match('#/public_html(/|$)#', $dir)) continue; // still web-served
+        $file = $dir . '/shaheen-forms-config.php';
+        break;
+    }
+    $fromFile = ($file !== '' && is_readable($file)) ? include $file : [];
     $config = [];
     foreach ($keys as $key) {
         $value = is_array($fromFile) && isset($fromFile[$key]) ? (string) $fromFile[$key] : (string) getenv($key);
