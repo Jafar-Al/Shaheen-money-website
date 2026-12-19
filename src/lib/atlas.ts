@@ -186,8 +186,10 @@ export interface HeroRoute {
   length: number;
   /** Where an off-frame route leaves the frame: the edge label goes here. */
   exit?: { x: number; y: number; anchor: 'start' | 'end' } | undefined;
-  /** Ends at a place set on the screen (src/lib/pins.ts): drawn with it. */
+  /** Ends at a place set on the screen (src/lib/pins.ts): drawn with it,
+   *  except `head`, its stretch over the falcon, which stays under it. */
   pinned: boolean;
+  head?: string | undefined;
 }
 
 export interface HeroCity {
@@ -224,17 +226,17 @@ export interface HeroPin {
   name: string;
   route: boolean;
   /** Where its line starts: Amman, or where its route leaves the falcon
-   *  (heading g, after the stretch `head` from the feather's tip). */
+   *  (heading g; the stretch from the feather's tip is the route's `head`,
+   *  drawn under the falcon with the map). */
   from: [number, number];
   g?: [number, number] | undefined;
-  head?: string | undefined;
   /** Where the design puts it, in fractions of the hero. */
   x: number;
   y: number;
   dot: [number, number];
   text: [number, number];
   anchor: 'start' | 'middle' | 'end';
-  /** Its line (for a route, the whole route). */
+  /** Its line (for a route, from where it leaves the falcon). */
   d: string;
 }
 
@@ -312,9 +314,13 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
         return project(lon, lat);
       });
       // Join the great circle clear of the falcon, with room for the
-      // feather to turn into the route.
+      // feather to turn into the route. A pinned route goes on in the layer
+      // above the falcon from there, so it joins outside the falcon's box.
       const reach = Math.hypot(T[0] - A[0], T[1] - A[1]);
-      let j = samples.findIndex((p) => Math.hypot(p[0] - A[0], p[1] - A[1]) > reach + fb.w * 0.3);
+      const m = fb.w * 0.04;
+      const offFalcon = ([x, y]: Pt) => x < fb.x - m || x > fb.x + fb.w + m || y < fb.y - m || y > fb.y + fb.w + m;
+      const pinnedRoute = Boolean(pinFor(key));
+      let j = samples.findIndex((p) => Math.hypot(p[0] - A[0], p[1] - A[1]) > reach + fb.w * 0.3 && (!pinnedRoute || offFalcon(p)));
       if (j < 1) j = Math.min(6, samples.length - 2);
       const J = samples[j]!;
       const next = samples[j + 1]!;
@@ -348,7 +354,7 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
         const P = pinAt(pin.x, pin.y);
         const d = head + tailPath(J, g, P, 0.12);
         pinned.set(key, { head, j: J, g, d });
-        return { key, name: c.name[locale], d, length: Math.round(length), exit: undefined, pinned: true };
+        return { key, name: c.name[locale], d, length: Math.round(length), exit: undefined, pinned: true, head };
       }
 
       const end = samples[samples.length - 1]!;
@@ -444,13 +450,12 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
         route: Boolean(pin.route),
         from: [r1(from[0]), r1(from[1])],
         g: route && [r1(route.g[0] * 1000) / 1000, r1(route.g[1] * 1000) / 1000],
-        head: route?.head,
         x: pin.x,
         y: pin.y,
         dot: [r1(dot[0]), r1(dot[1])],
         text: [r1(text[0]), r1(text[1])],
         anchor,
-        d: route ? route.head + tailPath(route.j, route.g, dot, 0.12) : spokePath(A, dot, 0.12),
+        d: route ? `M${r1(route.j[0])} ${r1(route.j[1])}${tailPath(route.j, route.g, dot, 0.12)}` : spokePath(A, dot, 0.12),
       });
     }
   }

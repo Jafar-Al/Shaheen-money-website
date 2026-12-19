@@ -181,7 +181,9 @@ export function initPins(hero: HTMLElement): void {
       text.setAttribute('x', t[0].toFixed(1));
       text.setAttribute('y', t[1].toFixed(1));
       text.setAttribute('text-anchor', best.anchor);
-      const path = pathOf(curve(from, d, bow, heading), g.dataset.head);
+      // A route's line starts where it leaves the falcon (its stretch over
+      // the falcon is drawn under it, with the map); a capital's at Amman.
+      const path = pathOf(curve(from, d, bow, heading), heading && `M${from[0].toFixed(1)} ${from[1].toFixed(1)}`);
       for (const line of lines) {
         line.setAttribute('d', path);
         if (line.classList.contains('packet')) line.setAttribute('stroke-dasharray', `${((14 / line.getTotalLength()) * 1000).toFixed(2)} 1000`);
