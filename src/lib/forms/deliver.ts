@@ -17,7 +17,7 @@ import {
  */
 export type DeliveryResult = 'ok' | 'failed' | 'unconfigured';
 
-export async function deliver(kind: 'business' | 'contact', data: Record<string, unknown>): Promise<DeliveryResult> {
+export async function deliver(kind: 'contact', data: Record<string, unknown>): Promise<DeliveryResult> {
   const submittedAt = new Date().toISOString();
   const attempts: Array<Promise<boolean>> = [];
 
@@ -36,10 +36,7 @@ export async function deliver(kind: 'business' | 'contact', data: Record<string,
   }
 
   if (RESEND_API_KEY && FORMS_EMAIL_TO && FORMS_EMAIL_FROM) {
-    const subject =
-      kind === 'business'
-        ? `New business application (${String(data.type ?? 'unspecified')})`
-        : `Contact form: ${String(data.topic ?? 'message')}`;
+    const subject = `Contact form: ${String(data.topic ?? 'message')}`;
     const text = Object.entries(data)
       .map(([k, v]) => `${k}: ${String(v ?? '')}`)
       .join('\n');

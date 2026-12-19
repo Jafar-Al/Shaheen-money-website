@@ -48,7 +48,6 @@ export interface Facts {
   ratings: { ios: Sourced<Rating> | null; android: Sourced<Rating> | null };
   network: {
     countries: Sourced<number> | null;
-    activeConnectors: Sourced<number> | null;
   };
   coverage: Sourced<CoverageEntry[]> | null;
   pricing: {
@@ -58,13 +57,7 @@ export interface Facts {
     schedule: Sourced<FeeRow[]> | null;
     comparison: Sourced<PricingComparison> | null;
   };
-  connectorProgram: {
-    commissionPercent: Sourced<number> | null;
-    /** Who can become a Connector, one requirement per line. */
-    eligibility: Sourced<Localized[]> | null;
-  };
   testimonials: Testimonial[];
-  connectorStory: Testimonial | null;
   press: PressItem[];
   team: Person[];
 }
@@ -138,7 +131,7 @@ export const facts: Facts = {
     },
   },
   ratings: { ios: null, android: null },
-  network: { countries: null, activeConnectors: null },
+  network: { countries: null },
   coverage: null,
   pricing: {
     minCashOutUsd: null,
@@ -170,9 +163,7 @@ export const facts: Facts = {
     },
     comparison: null,
   },
-  connectorProgram: { commissionPercent: null, eligibility: null },
   testimonials: [],
-  connectorStory: null,
   press: [],
   team: [
     {

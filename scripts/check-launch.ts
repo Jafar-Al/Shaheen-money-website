@@ -10,7 +10,7 @@
  * NOTE     a decision or setting to confirm
  */
 import { existsSync } from 'node:fs';
-import { readdir, readFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { facts } from '../src/data/facts.ts';
 import { HSTS_COVER_SUBDOMAINS } from '../src/config/headers.mjs';
 import { contact, stores } from '../src/config/site.ts';
@@ -37,15 +37,10 @@ if (!facts.coverage) add('SHOULD', 'Verified country list. The globe shows examp
 // No comparison table, no further rows.
 if (!facts.pricing.minCashOutUsd) add('SHOULD', 'Minimum cash-out amount (homepage "Cash out", hero evidence row)');
 
-// ── Business funnel ──────────────────────────────────────
-if (!facts.connectorProgram.eligibility) add('SHOULD', 'Who can become a Connector (/business)');
-
 // ── Proof ───────────────────────────────────────────────────
 if (!facts.ratings.ios && !facts.ratings.android) add('SHOULD', 'App Store / Google Play ratings with review counts and a date');
 if (facts.testimonials.length === 0) add('SHOULD', 'Two or three consented, attributed testimonials');
-if (!facts.connectorStory) add('SHOULD', "One Connector's story (name, photo, place, consent)");
-if (!facts.network.activeConnectors || !facts.network.countries)
-  add('SHOULD', 'Network figures: active Connectors and countries, dated');
+if (!facts.network.countries) add('SHOULD', 'Network figure: the countries live, dated');
 for (const p of facts.team) {
   if (!p.nameAr) add('SHOULD', `Arabic spelling of ${p.name}`);
 }
@@ -65,17 +60,6 @@ if (tracedFalcon)
   );
 
 // ── Content ──────────────────────────────────────────────────────────────
-const list = async (dir: string) => {
-  try {
-    return (await readdir(new URL(`../src/content/${dir}`, import.meta.url))).filter((f) => f.endsWith('.md'));
-  } catch {
-    return [];
-  }
-};
-const [blogEn, blogAr] = await Promise.all([list('blog/en'), list('blog/ar')]);
-if (blogEn.length === 0) add('BLOCKER', 'Blog posts: run `npm run import:legacy`, then review each post', 'src/content/blog/en/');
-if (blogAr.length === 0) add('SHOULD', 'Arabic blog posts (same slug as the English file)', 'src/content/blog/ar/');
-
 for (const locale of ['en', 'ar']) {
   for (const doc of ['privacy', 'terms', 'cookies']) {
     const file = new URL(`../src/content/legal/${locale}/${doc}.md`, import.meta.url);
@@ -98,7 +82,7 @@ if (contact.securityEmail === contact.email)
 if (stores.ios.includes('Empowch')) add('NOTE', 'The App Store link still carries the old "Empowch W Arabic" campaign token', 'src/config/site.ts');
 add('NOTE', 'Globe corridors are examples; confirm the city list reflects corridors you serve', 'src/data/network-map.ts');
 
-// ── Media and company documents (/media, /business) ───────────────────
+// ── Media and company documents (/media) ──────────────────────────────
 for (const slot of documentSlots) {
   if (!slot.file) add('SHOULD', `${slot.title.en} PDF: drop it into public/media/ and set its \`file\``, 'src/data/media.ts');
 }

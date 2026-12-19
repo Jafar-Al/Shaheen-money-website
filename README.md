@@ -55,10 +55,10 @@ Node 22.12+ (see `.nvmrc`). Copy `.env.example` to `.env` if you need any of the
 | `src/pages/[locale]/…` | Every page exists once and is built for `/en` and `/ar`. The page list is `src/i18n/config.ts` (`pages`): navigation, sitemap, OG images and the tests all derive from it. |
 | `src/data/media.ts` | The press kit: brand files (checked to exist at build time) and the pitch deck / company profile slots. |
 | `src/copy/*.ts` | All visitor-facing text, English and Arabic side by side. `defineCopy` makes the Arabic a type error if it drifts from the English. Register: warm Levantine for marketing, Modern Standard Arabic for security, pricing, forms and legal. |
-| `src/data/facts.ts` | **The only place claims about the company live** (licence, fees, ratings, Connector numbers…). Every number must carry a source and an as-of date. Empty facts render nothing in production. |
+| `src/data/facts.ts` | **The only place claims about the company live** (licence, fees, ratings, network figures…). Every number must carry a source and an as-of date. Empty facts render nothing in production. |
 | `src/data/stats.ts` | Third-party figures (World Bank, UN), each checked against its source. |
 | `src/data/network-map.ts` | Cities and corridors on the hero atlas and the network globe. |
-| `src/content/blog/`, `src/content/legal/` | Markdown. Same slug in `en/` and `ar/` = translations of each other. |
+| `src/content/legal/` | Markdown. Same slug in `en/` and `ar/` = translations of each other. |
 | `design/tokens.json` | The design system's values. `npm run tokens` regenerates `src/styles/tokens.css` and fails if any colour pair misses WCAG contrast or any colour is purple. **`docs/DESIGN.md`** explains the system (The Feather Line): the idea, colour, type, motion and the decisions behind them. |
 | `src/config/` | Site constants (store links, socials), security headers, legacy redirects, the download link. |
 | `src/lib/forms/` | The form endpoints' server side: strict schemas, rate limiting, delivery. |
@@ -73,13 +73,11 @@ Node 22.12+ (see `.nvmrc`). Copy `.env.example` to `.env` if you need any of the
 |---|---|
 | `/` | The landing page. Serves both visitors (below). |
 | `/about` | The story (Bankey → Empowch → Shaheen), the mission, the principles, leadership. |
-| `/business` | One page, two audiences: shops becoming Connectors, and companies, banks, wallets and payment providers connecting to the network. Both end at `/business/apply`. |
-| `/blog` | The posts. |
-| `/contact` | The form, the channels, and where press and business enquiries go. |
+| `/contact` | The form, the channels, and where press and partnership enquiries go. |
 
 Plus, from the footer only: `/media` (logos, brand rules, colour, type, company documents), `/security`, `/get-the-app`, `/accessibility` and the legal documents.
 
-What used to be `/how-it-works`, `/cash-out`, `/coverage`, `/pricing` and `/help` are now sections of the homepage, each with a stable id (`#how`, `#cash-out`, `#network`, `#pricing`, `#faq`), and each old URL 301s to its section (`src/config/redirects.mjs`). `/connectors` and `/connectors/apply` 301 to `/business` and `/business/apply`.
+What used to be `/how-it-works`, `/cash-out`, `/coverage`, `/pricing` and `/help` are now sections of the homepage, each with a stable id (`#how`, `#cash-out`, `#network`, `#pricing`, `#faq`), and each old URL 301s to its section (`src/config/redirects.mjs`). `/connectors` and `/business`, with their old sub-pages, 301 to the homepage.
 
 The header is four plain links and one action. There are no dropdown panels left, so there is no menu JavaScript on a desktop and nothing to trap focus in.
 
@@ -87,12 +85,12 @@ The header is four plain links and one action. There are no dropdown panels left
 
 It serves two visitors, and the first never has to scroll past anything belonging to the second:
 
-1. **The one who came to download.** The Shaheen falcon flies in and lands on Amman on a quiet atlas, and its feathers run out as routes to the cities people send from, and around Amman the nine Arab capitals are named, in the page's language (`capitals` in `src/data/network-map.ts`, kept apart from the globe's cities) (`src/components/home/Hero.astro`, `HeroAtlas.astro`; the atlas is drawn at build time from `src/lib/atlas.ts`). The falcon animation itself is untouched (`FalconFlight.astro`). Over it, the slogan, one line saying what this is, and **one download button** that knows the device: iPhone/iPad → App Store, Android → Google Play, computer → the "Get the app" page with both stores (no pop-up, no QR code, and no choice to make on a phone). The button says "Download the app" on every device and never names a platform. Beside it, a quieter control for the second visitor, and one line under both: no fees to receive, send or pay (it shows only while the fee schedule in `src/data/facts.ts` says so). Nothing else sits on the map. On a phone held sideways the map moves Amman to the far side (the left in Arabic), so the words never meet the falcon.
+1. **The one who came to download.** The Shaheen falcon flies in and lands on Amman on a quiet atlas, and its feathers run out as routes to the cities people send from, and around Amman the capitals are named, in the page's language: the nine Arab capitals, then, a step quieter, capitals across Africa, Europe, Asia and the Americas (`capitals` in `src/data/network-map.ts`, kept apart from the globe's cities) (`src/components/home/Hero.astro`, `HeroAtlas.astro`; the atlas is drawn at build time from `src/lib/atlas.ts`). The falcon animation itself is untouched (`FalconFlight.astro`). Over it, the slogan, one line saying what this is, and **one download button** that knows the device: iPhone/iPad → App Store, Android → Google Play, computer → the "Get the app" page with both stores (no pop-up, no QR code, and no choice to make on a phone). The button says "Download the app" on every device and never names a platform. Beside it, a quieter control for the second visitor, and one line under both: no fees to receive, send or pay (it shows only while the fee schedule in `src/data/facts.ts` says so). Nothing else sits on the map. On a phone held sideways the map moves Amman to the far right, so the words never meet the falcon.
 2. **The one who wants to understand first.** Six short sections, about nine screens in all, in the order people ask: how it works (four steps beside the ten-second brand film, `src/components/media/Film.astro`), cash out (three steps, the shop, the slip), what it costs (zero commission: receiving, sending and paying print as "No fee"), the network (the globe), the questions we are asked most, and the download (three steps, the one button, the app). Sections whose content does not exist yet (customer voices) do not render, and the numbering follows. It is short on purpose: the first version was twice as long and read as crowded.
 
 The design system behind it (The Feather Line) is written up in **`docs/DESIGN.md`**: two temperatures (Night for the digital world, Paper for cash and reading), Instrument Serif with one italic word per headline, Noto Naskh Arabic chosen by specimen, hairlines instead of cards, and motion in a few verbs built on CSS and a few small modules in `src/lib/motion/` (no animation library). Sections land as they are reached, built so content can never be stranded invisible: only an element the script has *started observing* is hidden, and a timeout clears anything still pending after four seconds. Reduced motion shows every final state.
 
-The universal download link is **`https://shaheen.money/download`** — use it on posters, in Connector shops and in QR codes. The edge sends phones to their store and everyone else to `/en/get-the-app` (or `/ar/download` → `/ar/get-the-app`), and answers `Vary: User-Agent` so no shared cache serves one device's answer to another.
+The universal download link is **`https://shaheen.money/download`** — use it on posters and in QR codes. The edge sends phones to their store and everyone else to `/en/get-the-app` (or `/ar/download` → `/ar/get-the-app`), and answers `Vary: User-Agent` so no shared cache serves one device's answer to another.
 
 The device is decided in exactly one place: the inline script in `src/layouts/BaseLayout.astro`, which runs before first paint. `src/scripts/smart-download.ts` reads that answer off `<html data-platform>` rather than working it out again, so the store the link opens is decided in one place. iPadOS reports itself as a Mac, so the test is `maxTouchPoints > 0`: a Mac reports 0 and every iPad reports 5, and the expensive mistake is sending someone holding an iPad to a page of store links. An Android phone whose browser is set to "Desktop site" reports a Linux desktop but still has a touchscreen, so Linux with touch counts as Android (a Linux laptop with a touchscreen lands on Google Play's web page, which does no harm). On the Get the app page, and in the footer, a phone sees only its own store's badge; a computer sees both.
 
@@ -106,7 +104,7 @@ brand palette.
 |---|---|---|
 | **01** | **The journey** | What the app does, silently, in ten seconds: money travels one unbroken line through four stops, and the four then collapse into one app. |
 | **02** | **Pour** | Money arriving and gathering — one balance filling one wallet. |
-| **03** | **Swarm** | Connectors are people, not machines: thousands of separate points that only mean something together. |
+| **03** | **Swarm** | People, not machines: thousands of separate points that only mean something together. |
 
 The rule they are built on is that **every movement has to carry
 information**; if a thing moves and the viewer learns nothing from it
@@ -181,7 +179,7 @@ Import the repository; the Astro preset runs `npm run build`, which also writes 
 - **`line-strong` border is 50% navy**: 32% would composite to ~2.2:1 and fail WCAG 1.4.11. The token build proves 3.52:1.
 - **Smallest button is 44 px**, the minimum touch target.
 - **Hero**: the falcon, one slogan and one smart button; the evidence row appears when its facts exist.
-- **No persona photos, no invented app screens.** The app appears as real stills from a screen recording of the app (`src/assets/app/`) or rebuilt in HTML from its screenshots, always stamped *Illustrative*, with one consistent set of example amounts. Real photography can be added through `src/components/media/Photo.astro` (AVIF/WebP, sizes, dimensions enforced).
+- **No persona photos, no invented app screens.** The app appears as real stills from a screen recording of the app (`src/assets/app/`) or rebuilt in HTML from its screenshots, always captioned as a sample screen, with one consistent set of example amounts. Real photography can be added through `src/components/media/Photo.astro` (AVIF/WebP, sizes, dimensions enforced).
 - **Analytics is off by default** and cookieless when enabled (`PUBLIC_ANALYTICS_*`), so no consent banner is needed.
 
 ## Scripts that touch brand files

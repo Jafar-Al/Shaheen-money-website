@@ -10,12 +10,17 @@ import type { Locale } from '../../i18n/config';
  * separate so the pointer can move them a few pixels apart.
  *
  * Geography is never mirrored: this SVG is direction: ltr in both locales.
+ *
+ * part="pins" draws, instead, the places set on the screen rather than on
+ * the map (src/lib/pins.ts): their own layer, so the hero can keep it clear
+ * of the masks that quieten the map under the header and the words.
  */
 interface Props {
   frame: FrameId;
   locale: Locale;
+  part?: 'art' | 'pins';
 }
-const { frame, locale } = Astro.props;
+const { frame, locale, part = 'art' } = Astro.props;
 const f = heroFrame(frame, locale);
 const vb = `0 0 ${f.w} ${f.h}`;
 const land = `land-${frame}`;
@@ -36,8 +41,58 @@ const place = {
 const intro = f.routes
   .filter((r) => !r.exit)
   .reduce<(typeof f.routes)[number] | undefined>((a, b) => (!a || b.length < a.length ? b : a), undefined)?.key;
+const routes = f.routes.map((r, i) => ({ ...r, i }));
+const pinRoutes = routes.filter((r) => r.pinned);
+const spokeCount = f.hub.spokes.length;
 ---
 
+{
+  part === 'pins' ? (
+    <div class="atlas-layer atlas-pins" data-parallax="6" data-pins>
+      <svg viewBox={vb} class="atlas-svg" focusable="false" direction="ltr">
+        <g class="atlas-routes">
+          {pinRoutes.map((r) => (
+            <path class={`route route-${r.i}`} d={f.pins.find((p) => p.key === r.key)!.d} pathLength="1" data-pin={r.key} />
+          ))}
+        </g>
+        <g class="atlas-packets">
+          {pinRoutes.map((r) => (
+            <path
+              class={`packet packet-${r.i}`}
+              d={f.pins.find((p) => p.key === r.key)!.d}
+              pathLength="1000"
+              stroke-dasharray={`${((14 / r.length) * 1000).toFixed(2)} 1000`}
+              data-pin={r.key}
+            />
+          ))}
+        </g>
+        <g class="atlas-hub">
+          {f.pins
+            .filter((p) => !p.route)
+            .map((p, i) => (
+              <path class={`spoke spoke-${spokeCount + i} spoke-far`} d={p.d} pathLength="1" data-pin={p.key} />
+            ))}
+        </g>
+        {f.pins.map((p) => (
+          <g
+            class:list={['capital', 'pin', `capital-${p.key}`, p.route ? 'pin-route' : 'pin-capital']}
+            data-pin={p.key}
+            data-x={p.x}
+            data-y={p.y}
+            data-from={p.from.join(' ')}
+            data-g={p.g?.join(' ')}
+            data-head={p.head}
+          >
+            <circle cx={p.dot[0]} cy={p.dot[1]} r={2.6 * s} />
+            <text x={p.text[0]} y={p.text[1]} text-anchor={p.anchor} class="capital-name">
+              {p.name}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  ) : (
+<>
 <div class:list={['atlas-layer atlas-map', `atlas-${frame}`]} data-parallax="-6">
   <svg viewBox={vb} class="atlas-svg" focusable="false">
     <defs>
@@ -52,13 +107,13 @@ const intro = f.routes
 <div class:list={['atlas-layer atlas-lines', `atlas-${frame}`]} data-parallax="6">
   <svg viewBox={vb} class="atlas-svg" focusable="false" direction="ltr">
     <g class="atlas-routes">
-      {f.routes.map((r, i) => <path class={`route route-${i}`} d={r.d} pathLength="1" />)}
+      {routes.filter((r) => !r.pinned).map((r) => <path class={`route route-${r.i}`} d={r.d} pathLength="1" />)}
     </g>
     <g class="atlas-packets">
       {
-        f.routes.map((r, i) => (
+        routes.filter((r) => !r.pinned).map((r) => (
           <path
-            class={`packet packet-${i}`}
+            class={`packet packet-${r.i}`}
             d={r.d}
             pathLength="1000"
             stroke-dasharray={`${((14 / r.length) * 1000).toFixed(2)} 1000`}
@@ -97,9 +152,7 @@ const intro = f.routes
     </g>
     <g class="atlas-exits">
       {
-        f.routes
-          .filter((r) => r.exit)
-          .map((r) => (
+        f.routes.filter((r) => r.exit).map((r) => (
             <text
               x={r.exit!.x}
               y={r.exit!.y + 22 * s}
@@ -111,13 +164,13 @@ const intro = f.routes
           ))
       }
     </g>
-    {/* The Arab capitals: a line from Amman to each far one, then the places
-         and their names (in the page's language). */}
+    {/* The capitals: a line from Amman to each far one, then the places and
+         their names (in the page's language). */}
     <g class="atlas-hub">
-      {f.hub.spokes.map((sp, i) => <path class={`spoke spoke-${i}`} d={sp.d} pathLength="1" />)}
+      {f.hub.spokes.map((sp, i) => <path class:list={['spoke', `spoke-${i}`, `to-${sp.key}`, sp.far && 'spoke-far']} d={sp.d} pathLength="1" />)}
       {
         f.hub.places.map((p) => (
-          <g class={`capital capital-${p.key}`}>
+          <g class:list={['capital', `capital-${p.key}`, p.far && 'capital-far']}>
             {p.leader && <path class="leader" d={p.leader} />}
             {p.dot && <circle cx={p.dot.x} cy={p.dot.y} r={2.6 * s} />}
             {p.name && (
@@ -135,6 +188,9 @@ const intro = f.routes
     </g>
   </svg>
 </div>
+</>
+  )
+}
 
 <style>
   .atlas-layer {
@@ -142,6 +198,17 @@ const intro = f.routes
     inset: 0;
     pointer-events: none;
     transition: translate 1.2s var(--ease-out);
+  }
+  /* The places set on the screen: hidden until the hero has fitted them to
+     it (src/scripts/home/pins.ts); elsewhere (the deck) drawn as they are. */
+  :global([data-hero]) .atlas-pins:not([data-laid]) {
+    visibility: hidden;
+  }
+  .pin .capital-name {
+    fill: var(--color-chalk);
+  }
+  .pin-route {
+    animation-delay: 2.35s;
   }
   .atlas-svg {
     display: block;
@@ -255,7 +322,6 @@ const intro = f.routes
     fill-opacity: 0.45;
   }
   .city-route circle {
-    fill: var(--color-signal);
     fill-opacity: 1;
   }
   .city,
@@ -288,7 +354,7 @@ const intro = f.routes
     fill: var(--color-chalk);
   }
   .exit-name {
-    fill: var(--color-signal);
+    fill: var(--color-chalk);
   }
   .atlas-tall .city-name,
   .atlas-tall .exit-name {
@@ -323,13 +389,37 @@ const intro = f.routes
   .spoke-2 { animation-delay: 3.54s; }
   .spoke-3 { animation-delay: 3.61s; }
   .spoke-4 { animation-delay: 3.68s; }
+  /* Further out, a step quieter, and after the Arab capitals. */
+  .spoke-far {
+    stroke-opacity: 0.24;
+  }
+  .spoke-5 { animation-delay: 3.75s; }
+  .spoke-6 { animation-delay: 3.82s; }
+  .spoke-7 { animation-delay: 3.89s; }
+  .spoke-8 { animation-delay: 3.96s; }
+  .spoke-9 { animation-delay: 4.03s; }
+  .spoke-10 { animation-delay: 4.1s; }
+  .spoke-11 { animation-delay: 4.17s; }
+  .spoke-12 { animation-delay: 4.24s; }
+  .spoke-13 { animation-delay: 4.31s; }
+  .spoke-14 { animation-delay: 4.38s; }
+  .spoke-15 { animation-delay: 4.45s; }
+  .spoke-16 { animation-delay: 4.52s; }
+  .spoke-17 { animation-delay: 4.59s; }
+  .spoke-18 { animation-delay: 4.66s; }
   .capital {
     opacity: 0;
     animation: label-in 0.6s var(--ease-out) 3.9s forwards;
   }
+  /* Every capital's dot is white; its line starts there. */
   .capital circle {
     fill: var(--color-white);
-    fill-opacity: 0.85;
+  }
+  .capital-far {
+    animation-delay: 4.4s;
+  }
+  .capital-far .capital-name {
+    fill: var(--color-chalk-2);
   }
   .capital-name {
     fill: var(--color-chalk);
@@ -359,6 +449,16 @@ const intro = f.routes
     font-size: 10.5px;
   }
 
+  /* A tablet held upright magnifies the map: the headline sits over the
+     middle of Africa, Madrid and India run off its sides, and Washington and
+     Brasília would land on North Africa. Fewer names, so it stays calm. */
+  @media (width < 60rem) and (orientation: portrait) {
+    .atlas-wide :is(.capital-abuja, .capital-ndjamena, .capital-madrid, .capital-islamabad, .capital-newDelhi),
+    .atlas-wide :is(.to-abuja, .to-ndjamena, .to-madrid, .to-islamabad, .to-newDelhi),
+    .atlas-pins :is(.capital-washington, .capital-brasilia, [data-pin='washington'], [data-pin='brasilia']) {
+      display: none;
+    }
+  }
   /* A short phone has no room under the falcon for names: Cairo's stays. */
   @media (width < 48rem) and (height < 44rem) {
     .atlas-tall .capital:not(.capital-cairo) .capital-name {
@@ -368,13 +468,14 @@ const intro = f.routes
   /* A phone on its side shows the map a few hundred pixels tall: names would
      be 4px high. The five routes alone are the picture there. */
   @media (orientation: landscape) and (height < 32rem) {
-    .atlas-hub {
+    .atlas-hub,
+    .pin {
       display: none;
     }
   }
 
   .amman-dot {
-    fill: var(--color-signal);
+    fill: var(--color-white);
   }
   .amman-ring {
     fill: none;

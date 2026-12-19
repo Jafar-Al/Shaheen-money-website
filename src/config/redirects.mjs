@@ -6,14 +6,13 @@
  * Accept-Language negotiation later without browsers having cached a
  * permanent answer. Everything else is permanent.
  *
- * Old in-page anchors (/#download, #connector, #network) still resolve:
- * browsers carry the fragment across redirects and the new homepage keeps
- * elements with those ids.
+ * Old in-page anchors (/#download, #network) still resolve: browsers carry
+ * the fragment across redirects and the new homepage keeps elements with
+ * those ids.
  */
-import { existsSync } from 'node:fs';
 
 /** The eleven posts published on the old site (checked 23 Sep 2026). */
-export const legacyPostSlugs = [
+const legacyPostSlugs = [
   'designing-for-access',
   'evolution-of-trust',
   'from-atm-to-connector',
@@ -28,23 +27,20 @@ export const legacyPostSlugs = [
 ];
 
 /**
- * A migrated post gets a permanent redirect to its new URL. Until it is
- * migrated (npm run import:legacy), the old URL lands on the blog index with
- * a temporary redirect, so nothing 404s and no browser caches a wrong answer.
+ * The site no longer has a blog: every post the old site published, and the
+ * blog index in each language, lands on the homepage, so no link 404s.
  */
 const postRedirects = Object.fromEntries(
-  legacyPostSlugs.map((slug) => {
-    const migrated = existsSync(new URL(`../content/blog/en/${slug}.md`, import.meta.url));
-    return [
-      `/blog/${slug}`,
-      migrated ? { status: 301, destination: `/en/blog/${slug}` } : { status: 302, destination: '/en/blog' },
-    ];
-  }),
+  legacyPostSlugs.flatMap((slug) => [
+    [`/blog/${slug}`, { status: 301, destination: '/en' }],
+    [`/en/blog/${slug}`, { status: 301, destination: '/en' }],
+    [`/ar/blog/${slug}`, { status: 301, destination: '/ar' }],
+  ]),
 );
 
 /**
- * Pages the site used to have that are now sections of the homepage or part
- * of /business. They were published on the new tree, so they keep working:
+ * Pages the site used to have that are now sections of the homepage, or
+ * that it no longer has (they go to the homepage). They were published on the new tree, so they keep working:
  * a permanent redirect to the anchor lands the visitor on the content they
  * asked for rather than on a menu.
  */
@@ -62,9 +58,10 @@ const mergedPages = Object.fromEntries(
       `/${locale}${from}`,
       { status: 301, destination: `/${locale}${hash}` },
     ]),
-    [`/${locale}/connectors`, { status: 301, destination: `/${locale}/business` }],
-    [`/${locale}/connectors/apply`, { status: 301, destination: `/${locale}/business/apply` }],
-    [`/${locale}/connectors/apply/received`, { status: 301, destination: `/${locale}/business/apply/received` }],
+    [`/${locale}/blog`, { status: 301, destination: `/${locale}` }],
+    ...['/connectors', '/connectors/apply', '/connectors/apply/received', '/business', '/business/apply', '/business/apply/received'].map(
+      (from) => [`/${locale}${from}`, { status: 301, destination: `/${locale}` }],
+    ),
   ]),
 );
 
@@ -73,7 +70,7 @@ export const legacyRedirects = {
   '/': { status: 302, destination: '/en' },
   '/home-arabic': { status: 301, destination: '/ar' },
   '/about': { status: 301, destination: '/en/about' },
-  '/blog': { status: 301, destination: '/en/blog' },
+  '/blog': { status: 301, destination: '/en' },
   ...postRedirects,
   '/contact': { status: 301, destination: '/en/contact' },
   '/privacy-policy': { status: 301, destination: '/en/legal/privacy' },

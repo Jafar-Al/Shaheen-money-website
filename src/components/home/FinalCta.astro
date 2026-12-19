@@ -5,7 +5,6 @@ import Emph from '../ui/Emph.astro';
 import DownloadButton from '../site/DownloadButton.astro';
 import Device from '../app/Device.astro';
 import FalconFold from './FalconFold.astro';
-import FeatherField from '../art/FeatherField.astro';
 import { home } from '../../copy/home';
 import type { Locale } from '../../i18n/config';
 
@@ -28,9 +27,6 @@ const t = home[locale].final;
 ---
 
 <section id="download" class="close t-night grain cv-auto" data-temp="night" aria-labelledby="final-title" data-close>
-  <div class="close-field" aria-hidden="true">
-    <FeatherField seed="download" variant="strip" follow />
-  </div>
   <div class="page rhythm-airy close-grid">
     <div class="close-copy">
       <FalconFold />
@@ -60,14 +56,6 @@ const t = home[locale].final;
     overflow: clip;
     background-color: var(--bg);
     color: var(--fg);
-  }
-  .close-field {
-    position: absolute;
-    inset: auto 0 0;
-    block-size: 60%;
-    opacity: 0.5;
-    color: var(--fg);
-    pointer-events: none;
   }
   .close-grid {
     position: relative;

@@ -10,10 +10,10 @@ decisions that are not obvious from the code. Values live in
 **The falcon lands on Amman, and its feathers become the routes.** The hero
 is a quiet atlas (the land a soft tone on the brand navy, only the corridor
 cities named); the Shaheen falcon flies in and lands on the city, and
-each of its feathers runs out as a route to a city people send from. The
-same feather, drawn as a hairline engraving, recurs across the site: a strip
-across the top of every inner page, a cover for every blog post, a plume in
-the footer, a route that runs out to nowhere on the 404.
+each of its feathers runs out as a route to a city people send from. Around
+Amman, thin lines run out to the capitals: the Arab capitals first, then,
+a step quieter, Africa's, Europe's, Asia's and the Americas'. The inner pages, the
+footer and the 404 carry no feather drawing: the falcon is the one mark.
 
 **Two temperatures.** *Night* is the digital world: the wallet, the network,
 the app. *Paper* is the physical world: cash in a hand, a receipt, the shop
@@ -22,8 +22,7 @@ as its story moves from a transfer abroad to cash in your hand; the header
 takes the temperature of whatever is under it.
 
 **Honesty as an object.** What the site cannot yet prove is marked, and the
-marks are designed, not apologetic: a rubber stamp for *Illustrative*,
-*Example corridors* and *Note*; numbered mono footnotes with a dated source
+marks are designed, not apologetic: a rubber stamp for a *Note*, and a plain caption under every sample screen; numbered mono footnotes with a dated source
 under every figure; the app shown as it is (the app's own screenshots, or
 screens rebuilt from them), never invented. A figure without a source cannot render
 (`src/data/facts.ts`, `Sourced<T>`).
@@ -152,21 +151,19 @@ in Arabic, and only the legibility mask moves to the other side.
 
 | Component | What it is |
 | --- | --- |
-| `home/Hero`, `home/HeroAtlas` | Equal Earth atlas (d3-geo, world-atlas 110m): the land a soft tone on navy, no grid lines; the five feather routes to Toronto, New York, London, Paris and Berlin, and, around Amman, the nine Arab capitals (Damascus, Beirut, Amman, Jerusalem, Cairo, Riyadh, Doha, Abu Dhabi, Dubai) named in the page's language, with a real great-circle line from Amman to each of the five that are far from it. Three compositions: wide (Amman at 66% in English, where the words are on the left; a third of the way across in Arabic, where they are on the right, so the Gulf's capitals sit clear of the headline: the map itself never mirrors), tall (phones: fewer names, since the Levant three sit under the falcon and Abu Dhabi's would land on Riyadh's; on a short phone only Cairo's stays), and a phone on its side (no capitals: the map is a few hundred pixels tall there) (Amman moved to the far side, the left in Arabic, so the headline never meets the falcon) |
-| `art/FeatherField` | seeded hairline feathers (`src/lib/feather.ts`): `strip`, `cover`, `corner`, `single` (+ `trail` on the 404) |
-| `art/ShopCounter`, `art/Rails` | line drawings for the Connector shop (business page) and the partner rails |
+| `home/Hero`, `home/HeroAtlas` | Equal Earth atlas (d3-geo, world-atlas 110m): the land a soft tone on navy, no grid lines; the five feather routes to Toronto, New York, London, Paris and Berlin, and, around Amman, the nine Arab capitals (Damascus, Beirut, Amman, Jerusalem, Cairo, Riyadh, Doha, Abu Dhabi, Dubai) named in the page's language, with a real great-circle line from Amman to each of the five that are far from it, and, a step quieter and after them, Rabat, Algiers, Tunis, Abuja, N'Djamena, Madrid, Rome, Islamabad and New Delhi. Every place's dot is white, and its line starts there. Seven places are set on the screen rather than on the map (`src/lib/pins.ts`): Toronto, New York, Washington and Brasília on the left, Moscow and Beijing on the right, Khartoum under Cairo, each centred where the design puts it or, on a screen where that spot is taken, at the nearest spot clear of the words, the header, the falcon and the other names, its line bowed only as far as it must be to stay off them (`src/scripts/home/pins.ts`). They have their own layer, over the masks that quieten the map. The map, the falcon and the words keep the same places in both languages. An upright tablet drops the middle of Africa's names, Madrid, India's two, Washington and Brasília. Three compositions: wide (Amman at 66%, the words on the left: the map itself never mirrors), tall (phones: fewer names, since the Levant three sit under the falcon and Abu Dhabi's would land on Riyadh's; on a short phone only Cairo's stays), and a phone on its side (the routes only: the map is a few hundred pixels tall there) (Amman moved to the far right, so the headline never meets the falcon) |
 | `art/MoneyGramShop` | the MoneyGram storefront in the same engraving; the real logo sits on its sign in HTML, never redrawn |
-| `home/CashPickupFlow` | Night: the MoneyGram cash pickup in five stages (Balance, Withdraw, Transfer, MoneyGram, Ready) along a feather line, stamped *Illustrative* |
-| `home/PoweredBy` | Paper: Stellar, OwlPay and MoneyGram; the logos land in turn, hold and leave, on a loop while on screen (static under reduced motion) |
+| `home/CashPickupFlow` | Night: the MoneyGram cash pickup in five stages (Balance, Withdraw, Transfer, MoneyGram, Ready) along a feather line; its amount and code are an example |
+| `home/PoweredBy` | Stellar, MoneyGram and OwlPay on a paper slip in the hero's open corner (under the first screen on a phone); it lands at the end of the hero's entrance, the logos in turn, in CSS alone (static under reduced motion) |
 | `ui/PartnerLogo` | partners' logos, self-hosted and never recoloured (`src/assets/partners/`, see SOURCE.md there) |
 | `app/AppIcon` | the app icon |
 | `media/Film` | the ten-second brand film as a quiet inline player: silent, looping, playing only while on screen and never under reduced motion or Data Saver, with a pause button; nothing is fetched until it plays |
-| `app/Device` | real stills from the app's screen recording (`src/assets/app/`) in the site's handset: one phone, a front-and-back pair, or two phones as a flow (Withdraw, then Cash pickup); the Arabic pages show the Arabic dark screens; stamped *Illustrative* |
-| `layouts/PrintLayout`, `pages/[locale]/media/company-profile`, `…/pitch-deck` | the company profile (A4, five pages) and the pitch deck (16:9, eleven slides), made of the site's own components and copy and printed to PDF by `npm run docs` |
-| `ui/Chapter`, `ui/PageHero` | the homepage chapter frame; the inner-page hero with its feather strip |
-| `ui/Slip`, `ui/Stamp` | the paper slip; the rubber stamp (Illustrative, Example, Example corridors, Sourced, Note) |
+| `app/Device` | real stills from the app's screen recording (`src/assets/app/`) in the site's handset: one phone, a front-and-back pair, or two phones as a flow (Withdraw, then Cash pickup); the Arabic pages show the Arabic dark screens; a caption says the names and amounts are examples |
+| `layouts/PrintLayout`, `pages/[locale]/media/company-profile`, `…/pitch-deck` | the company profile (A4, five pages) and the pitch deck (16:9, ten slides), made of the site's own components and copy and printed to PDF by `npm run docs` |
+| `ui/Chapter`, `ui/PageHero` | the homepage chapter frame; the inner-page hero: breadcrumb, headline, lead |
+| `ui/Slip`, `ui/Stamp` | the paper slip; the rubber stamp (Note, Sourced, Mock data) |
 | `ui/Figure`, `ui/SourceNote`, `ui/FootnoteRef` | a sourced statistic, counted up once, with its numbered, dated source |
-| `ui/Ledger`, `ui/IndexRow` | numbered rows between hairlines; index rows for posts, documents and doors |
+| `ui/Ledger`, `ui/IndexRow` | numbered rows between hairlines; index rows for documents |
 | `ui/Accordion` | native `details`/`summary`, animated with `::details-content` |
 | `ui/Button`, `ui/TextLink` | pill buttons (solid is the temperature's inverse, never blue) and underlined text links |
 | `ui/Gap` | a dev-only marker for missing content (`?todo=1`); production renders nothing |
@@ -208,21 +205,21 @@ homepage, gzipped. There is no GSAP. Scrolling is native.
 
 ## Decisions worth knowing
 
-- **The falcon, the globe and the logo are untouched.** The project rules
-  keep all three exactly as they are, so the new hero is built
-  *around* the falcon: the atlas behind it is new, the falcon's own flight
-  lands it on Amman, and its feathers become the routes. The globe keeps its
-  drawing and animation and is shown as a Night plate in the Network
-  chapter, with city chips that highlight its corridors. Redrawing the
-  falcon or dropping the globe would be a separate, deliberate change to
-  those rules.
+- **The falcon and the logo are untouched.** The project rules keep both
+  exactly as they are, so the new hero is built *around* the falcon: the
+  atlas behind it is new, the falcon's own flight lands it on Amman, and its
+  feathers become the routes. The globe keeps its geography, projection and
+  animation; since December 2026 it is coloured as the Earth looks from
+  space (sea, green land, sand-coloured desert and steppe countries, white
+  ice, lit from the upper left; the `globe-*` tokens), a light plate in the
+  Network chapter. Redrawing the falcon would be a separate, deliberate
+  change to those rules.
 - **The app is shown, never mocked.** The phones (`app/Device`) show real
   stills from the team's screen recording of the app 3.0 (the home screen in
   light and dark, the falcon button's menu, Withdraw and Cash pickup), each
-  the median of the still frames of its moment, never redrawn. They are
-  stamped *Illustrative*, because the recording uses the app's sample
-  account. The cash slip shows the example $200.00 and code 482 719 and is
-  stamped *Illustrative* too. The homepage's closing section shows the
+  the median of the still frames of its moment, never redrawn. Their
+  caption says the recording uses the app's sample account. The cash slip
+  shows the example $200.00 and code 482 719, with the same caption. The homepage's closing section shows the
   falcon button's menu.
 - **Simple on purpose.** The first redesign was crowded and hard to
   follow. The homepage went from nine chapters and about 19,000 px (1440
@@ -236,8 +233,7 @@ homepage, gzipped. There is no GSAP. Scrolling is native.
   has to choose. On the homepage (hero and close) it says "Open your
   account" (December 2026); elsewhere it says "Download the app".
 - **MoneyGram (December 2026).** Shaheen is a digital dollar account,
-  and cash out on the homepage is through MoneyGram (the
-  Connector programme for shops stays on the business page). Built from
+  and cash out is always through MoneyGram. Built from
   the reference designs, corrected to this system:
   the mock's glass cards, gradient arrow and purple became hairlines and
   the feather line. Partners' logos are never recoloured; MoneyGram's red
@@ -260,8 +256,8 @@ homepage, gzipped. There is no GSAP. Scrolling is native.
   map's bytes come after it in the HTML; the atlas is clipped to what any
   screen can see and draws its coastline once.
 - **Share images** (`src/lib/og.ts`) are built at build time in the same
-  language: the page's own feather (same seed), its title with the italic
-  word, the lockup on a hairline, mirrored for Arabic.
+  language: its title with the italic word, the lockup on a hairline,
+  mirrored for Arabic.
 - **Speed is part of the design.** The homepage's chapters skip rendering
   until they come near (`content-visibility`), CSS travels inside each page
   (hashed into its CSP, so nothing blocks the first paint), each page makes

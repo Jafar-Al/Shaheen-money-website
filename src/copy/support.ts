@@ -35,131 +35,59 @@ export const formMessages = defineCopy({
 });
 
 /**
- * One application for both business audiences. The kind of business is the
- * first real question, and it is the only one: a shop and a bank fill in the
- * same six fields, and the answer routes the application to the right team
- * (src/lib/forms/deliver.ts). A separate "are you a shop or a company?"
- * control would be a second source of truth that could disagree with it.
+ * Contact: a short message first (what to write about and what happens
+ * next, as a numbered ledger), then the form, with every other way to reach
+ * us beside it. The topic values are the ones the endpoint accepts
+ * (src/lib/forms/schema.ts); only their labels live here. Cash-out questions
+ * are account help: cash-out is always at MoneyGram, in the app.
  */
-export const apply = defineCopy({
-  en: {
-    meta: {
-      title: 'Apply to work with Shaheen Money',
-      description:
-        'Apply to become a Connector, or to partner with Shaheen Money as a company, bank, wallet or payment provider.',
-    },
-    title: 'Tell us about your *business*',
-    lead: 'One form, whether you run a shop or a company. It takes about two minutes.',
-    name: 'Your full name',
-    business: 'Business name',
-    type: 'What kind of business is it?',
-    typeChoose: 'Choose one',
-    typeHint: 'This tells us which team should read your application.',
-    typeGroups: { shop: 'Shops and exchange offices', company: 'Companies and institutions' },
-    types: {
-      grocery: 'Grocery or mini-market',
-      pharmacy: 'Pharmacy',
-      phone: 'Phone or electronics shop',
-      exchange: 'Exchange office',
-      bank: 'Bank or financial institution',
-      wallet: 'Digital wallet',
-      psp: 'Payment provider or processor',
-      employer: 'Employer paying staff or contractors',
-      merchant: 'Merchant or online platform',
-      other: 'Something else',
-    },
-    country: 'Country',
-    city: 'City or town',
-    phone: 'Mobile number',
-    phoneHint: 'Include your country code. We’ll contact you on this number.',
-    email: 'Email',
-    message: 'Anything we should know?',
-    messageHint: 'Opening hours, how many customers you serve, the corridor you care about, or a question for us.',
-    consentBefore:
-      'I agree that Shaheen Money may contact me about this application and handle these details as described in the',
-    submit: 'Send application',
-    privacyNote: 'We use these details only to review your application and contact you about it.',
-    success: {
-      title: 'Application received',
-      body: 'Thank you. Our team will review your application and contact you on the number you gave us.',
-      next: 'Back to Business',
-    },
-  },
-  ar: {
-    meta: {
-      title: 'قدّم طلبك للعمل مع شاهين موني',
-      description:
-        'قدّم طلبك لتصبح موصّلاً، أو لتصبح شريكاً لشاهين موني كشركة أو بنك أو محفظة رقمية أو مزوّد خدمات دفع.',
-    },
-    title: 'احكيلنا عن *شغلك*',
-    lead: 'فورم واحد، سواء عندك محل أو عندك شركة. بتاخد حوالي دقيقتين.',
-    name: 'اسمك الكامل',
-    business: 'اسم النشاط التجاري',
-    type: 'شو نوع النشاط؟',
-    typeChoose: 'اختر نوعاً',
-    typeHint: 'هاي بتحدّد أي فريق رح يقرأ طلبك.',
-    typeGroups: { shop: 'محلات ومكاتب صرافة', company: 'شركات ومؤسسات' },
-    types: {
-      grocery: 'بقالة أو ميني ماركت',
-      pharmacy: 'صيدلية',
-      phone: 'محل هواتف أو إلكترونيات',
-      exchange: 'محل صرافة',
-      bank: 'بنك أو مؤسسة مالية',
-      wallet: 'محفظة رقمية',
-      psp: 'مزوّد أو معالج خدمات دفع',
-      employer: 'جهة بتدفع لموظفين أو متعاقدين',
-      merchant: 'متجر أو منصة إلكترونية',
-      other: 'شيء آخر',
-    },
-    country: 'الدولة',
-    city: 'المدينة أو البلدة',
-    phone: 'رقم الهاتف المحمول',
-    phoneHint: 'اكتب الرقم مع رمز الدولة. سنتواصل معك على هذا الرقم.',
-    email: 'البريد الإلكتروني',
-    message: 'هل هناك ما يجب أن نعرفه؟',
-    messageHint: 'ساعات العمل، أو عدد الزبائن، أو مسار التحويل اللي يهمك، أو أي سؤال لنا.',
-    consentBefore: 'أوافق على أن تتواصل معي شاهين موني بخصوص هذا الطلب، وأن تُعالج هذه البيانات كما هو موضح في',
-    submit: 'أرسل الطلب',
-    privacyNote: 'نستخدم هذه البيانات فقط لمراجعة طلبك والتواصل معك بخصوصه.',
-    success: {
-      title: 'وصلنا طلبك',
-      body: 'شكراً لك. سيراجع فريقنا طلبك ويتواصل معك على الرقم الذي أعطيتنا إياه.',
-      next: 'العودة إلى صفحة الأعمال',
-    },
-  },
-});
-
 export const contactPage = defineCopy({
   en: {
     meta: {
       title: 'Contact Shaheen Money',
-      description: 'Contact Shaheen Money about your account, a transfer, partnerships or press.',
+      description:
+        'Contact Shaheen Money about your digital dollar account, a cash-out at MoneyGram, a partnership, or press.',
     },
-    title: 'Contact *us*',
-    lead: 'Tell us what you need and we’ll pass it to the right team.',
+    title: 'Talk to *us*',
+    lead: 'One secure, global account, and a team behind it. Tell us what you need and we’ll pass it to the people who can help.',
+    stepsTitle: 'Before you write',
+    steps: [
+      {
+        title: 'Choose what it’s about',
+        body: 'Your account and the app, a partnership, the press, or anything else. It goes straight to the right team.',
+      },
+      {
+        title: 'Give us the details',
+        body: 'For a transfer or a cash-out, include the transaction reference from the app. Never include your password, PIN or card number.',
+      },
+      {
+        title: 'We reply by email',
+        body: 'We reply to the email address you give us, from the team that handles your topic.',
+      },
+    ],
+    formTitle: 'Send us a *message*',
     topic: 'What is this about?',
     topics: {
-      support: 'Help with my account or a transfer',
-      partnership: 'Partnerships',
-      press: 'Press',
+      support: 'My account, the app or a cash-out',
+      partnership: 'A partnership',
+      press: 'Press and media',
       other: 'Something else',
     },
-    connectorNote: 'Applying as a shop or a company?',
-    connectorLink: 'Use the business application',
     name: 'Your name',
     email: 'Email',
     message: 'How can we help?',
     messageHint:
-      'For a transfer, include the transaction reference from the app. Never include your password, PIN or card number.',
+      'For a transfer or a cash-out, include the transaction reference from the app. Never include your password, PIN or card number.',
     consentBefore: 'I agree that Shaheen Money may handle these details to reply to me, as described in the',
     submit: 'Send message',
     emailTitle: 'Email',
+    placesTitle: 'Where we are',
     channelsTitle: 'Official channels',
-    securityTitle: 'Security issues',
-    securityBody: 'Found a vulnerability? Our disclosure details are in security.txt.',
     pressTitle: 'Press and media',
     pressBody: 'Logos, brand rules and company documents are on the media page.',
     pressLink: 'Media and brand',
+    securityTitle: 'Security issues',
+    securityBody: 'Found a vulnerability? Report it privately: our disclosure details are on the security page.',
     success: {
       title: 'Message sent',
       body: 'Thanks for writing. We’ll reply to the email address you gave us.',
@@ -169,37 +97,53 @@ export const contactPage = defineCopy({
   ar: {
     meta: {
       title: 'تواصل مع شاهين موني',
-      description: 'تواصل مع شاهين موني بخصوص حسابك أو تحويل أو الشراكات أو الإعلام.',
+      description:
+        'تواصل مع شاهين موني بخصوص حسابك بالدولار الرقمي، أو سحب كاش من MoneyGram، أو شراكة، أو الإعلام.',
     },
-    title: 'تواصل *معنا*',
-    lead: 'أخبرنا بما تحتاجه وسنوصله إلى الفريق المناسب.',
-    topic: 'بخصوص ماذا؟',
+    title: 'احكي *معنا*',
+    lead: 'حساب واحد آمن وعالمي، ووراه فريق حقيقي. احكيلنا شو بدك، ومنوصّل رسالتك للناس اللي بيقدروا يساعدوك.',
+    stepsTitle: 'قبل ما تكتبلنا',
+    steps: [
+      {
+        title: 'اختار الموضوع',
+        body: 'حسابك والتطبيق، أو شراكة، أو الإعلام، أو أي شي تاني. رسالتك بتروح مباشرة للفريق المناسب.',
+      },
+      {
+        title: 'اعطينا التفاصيل',
+        body: 'إذا الموضوع عن تحويل أو سحب كاش، اكتب الرقم المرجعي للعملية من التطبيق. لا تكتب أبداً كلمة السر أو الرقم السري أو رقم البطاقة.',
+      },
+      {
+        title: 'منرد عليك بالإيميل',
+        body: 'منرد عليك على الإيميل اللي بتعطينا ياه، من الفريق المسؤول عن موضوعك.',
+      },
+    ],
+    formTitle: 'ابعتلنا *رسالة*',
+    topic: 'بخصوص شو؟',
     topics: {
-      support: 'مساعدة في حسابي أو في تحويل',
-      partnership: 'الشراكات',
-      press: 'الإعلام',
-      other: 'موضوع آخر',
+      support: 'حسابي أو التطبيق أو سحب كاش',
+      partnership: 'شراكة',
+      press: 'الإعلام والصحافة',
+      other: 'موضوع تاني',
     },
-    connectorNote: 'بتقدّم كمحل أو كشركة؟',
-    connectorLink: 'استخدم نموذج طلب الأعمال',
     name: 'اسمك',
-    email: 'البريد الإلكتروني',
-    message: 'كيف يمكننا المساعدة؟',
+    email: 'الإيميل',
+    message: 'كيف فينا نساعدك؟',
     messageHint:
-      'إذا كان الأمر يخص تحويلاً، اذكر الرقم المرجعي للعملية من التطبيق. لا تكتب أبداً كلمة المرور أو الرقم السري أو رقم البطاقة.',
-    consentBefore: 'أوافق على أن تعالج شاهين موني هذه البيانات للرد عليّ، كما هو موضح في',
-    submit: 'أرسل الرسالة',
-    emailTitle: 'البريد الإلكتروني',
+      'إذا الموضوع عن تحويل أو سحب كاش، اكتب الرقم المرجعي للعملية من التطبيق. لا تكتب أبداً كلمة السر أو الرقم السري أو رقم البطاقة.',
+    consentBefore: 'بوافق إنو شاهين موني تستخدم هالبيانات لترد عليّ، متل ما هو موضّح في',
+    submit: 'ابعت الرسالة',
+    emailTitle: 'الإيميل',
+    placesTitle: 'وين نحنا',
     channelsTitle: 'القنوات الرسمية',
-    securityTitle: 'المشكلات الأمنية',
-    securityBody: 'وجدت ثغرة؟ تفاصيل الإفصاح موجودة في ملف security.txt.',
     pressTitle: 'الإعلام والصحافة',
-    pressBody: 'الشعارات وقواعد الهوية وملفات الشركة موجودة في صفحة الإعلام.',
+    pressBody: 'الشعارات وقواعد الهوية وملفات الشركة موجودة بصفحة الإعلام.',
     pressLink: 'الإعلام والهوية',
+    securityTitle: 'المشاكل الأمنية',
+    securityBody: 'لقيت ثغرة؟ بلّغنا عنها بشكل خاص: تفاصيل الإبلاغ موجودة بصفحة الأمان.',
     success: {
-      title: 'تم إرسال رسالتك',
-      body: 'شكراً لتواصلك. سنرد على بريدك الإلكتروني.',
-      next: 'العودة إلى الصفحة الرئيسية',
+      title: 'وصلتنا رسالتك',
+      body: 'شكراً إنك كتبتلنا. رح نرد عليك على الإيميل اللي عطيتنا ياه.',
+      next: 'رجوع للصفحة الرئيسية',
     },
   },
 });

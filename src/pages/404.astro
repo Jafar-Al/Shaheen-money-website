@@ -1,15 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
-import FeatherField from '../components/art/FeatherField.astro';
 import { notFound } from '../copy/misc';
 
 /**
  * One 404 for every path. It has its own title and is never indexed.
  * Both languages are offered, since the visitor's language cannot be known from a bad URL.
- *
- * The art: a single feather whose accent barb runs on as a dashed route
- * and stops at an open ring, where a city should be.
  */
 const en = notFound.en;
 const ar = notFound.ar;
@@ -17,10 +13,6 @@ const ar = notFound.ar;
 
 <BaseLayout locale="en" path="/404" title="Page not found — Shaheen Money" description={en.body} noindex errorPage temp="night">
   <section class="nf under-header t-night grain" data-temp="night">
-    <div class="nf-art" aria-hidden="true">
-      <FeatherField seed="stray" variant="single" trail />
-    </div>
-
     <div class="page nf-inner">
       <p class="num nf-code" aria-hidden="true">404</p>
       <div class="nf-pair">
@@ -46,14 +38,6 @@ const ar = notFound.ar;
     min-block-size: 100svh;
     background-color: var(--bg);
     color: var(--fg);
-  }
-  .nf-art {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    inline-size: min(100%, 70rem);
-    opacity: 0.55;
-    pointer-events: none;
   }
   .nf-inner {
     position: relative;

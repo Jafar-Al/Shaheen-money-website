@@ -132,8 +132,8 @@ export const documentSlots: DownloadSlot[] = [
     id: 'pitch-deck',
     title: { en: 'Pitch deck', ar: 'العرض التقديمي' },
     description: {
-      en: 'A digital bank with one digital dollar account, in eleven slides: the problem, the app, the Connector network, pricing, trust and the team.',
-      ar: 'بنك رقمي بحساب واحد بالدولار الرقمي، في إحدى عشرة شريحة: المشكلة، والتطبيق، وشبكة الموصّلين، والأسعار، والثقة، والفريق.',
+      en: 'A digital bank with one digital dollar account, in ten slides: the problem, the app, cash-out with MoneyGram, pricing, trust and the team.',
+      ar: 'بنك رقمي بحساب واحد بالدولار الرقمي، في عشر شرائح: المشكلة، والتطبيق، والسحب النقدي مع MoneyGram، والأسعار، والثقة، والفريق.',
     },
     file: { en: '/media/shaheen-money-pitch-deck-en.pdf', ar: '/media/shaheen-money-pitch-deck-ar.pdf' },
   },

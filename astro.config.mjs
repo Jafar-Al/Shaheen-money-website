@@ -135,7 +135,7 @@ export default defineConfig({
 
   markdown: {
     // Shiki writes inline style attributes, which the CSP rightly blocks.
-    // The blog has no code samples; switch to 'prism' if it ever needs them.
+    // No page shows code samples; switch to 'prism' if one ever needs them.
     syntaxHighlight: false,
   },
 

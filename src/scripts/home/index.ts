@@ -8,6 +8,5 @@
 import './hero';
 import './film';
 import './close';
-import './partners';
 import './pickup';
 import './cashout';

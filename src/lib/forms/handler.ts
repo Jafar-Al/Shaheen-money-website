@@ -16,7 +16,7 @@ const MAX_BODY_BYTES = 16 * 1024;
 const MIN_FILL_MS = 2500;
 
 interface Spec {
-  kind: 'business' | 'contact';
+  kind: 'contact';
   schema: z.ZodType<Record<string, unknown>>;
   successPage: UtilityPageKey;
 }

@@ -24,11 +24,10 @@ const { locale, n } = Astro.props;
 const t = home[locale].faq;
 const nav = common[locale].nav;
 
-const labels: Record<'security' | 'getApp' | 'contact' | 'business', string> = {
+const labels: Record<'security' | 'getApp' | 'contact', string> = {
   security: nav.security,
   getApp: nav.getApp,
   contact: nav.contact.title,
-  business: nav.business.title,
 };
 
 const items = t.items.map((item) => ({

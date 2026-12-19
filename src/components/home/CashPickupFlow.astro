@@ -1,6 +1,5 @@
 ---
 import Emph from '../ui/Emph.astro';
-import Stamp from '../ui/Stamp.astro';
 import PartnerLogo from '../ui/PartnerLogo.astro';
 import Device from '../app/Device.astro';
 import { home } from '../../copy/home';
@@ -19,8 +18,7 @@ import type { Locale } from '../../i18n/config';
  * counter: the Shaheen card, the MoneyGram card, and between them one
  * feather line (a hairline shaft with a few engraved barbs, from
  * src/lib/feather.ts) that draws stage by stage and is run by one signal
- * dash. A rail of five stages sits under the panel. The panel is an
- * example and is stamped Illustrative.
+ * dash. A rail of five stages sits under the panel.
  *
  * No JavaScript: the whole block renders in its final "Ready" state. The
  * script (src/scripts/home/pickup.ts) only moves `data-stage` (1 to 5); every
@@ -90,7 +88,6 @@ const down = route([60, 4], [60, 158], 0.24, [7, 12], 11, 'pickup-down');
     <div class="pk-panel">
       <div class="pk-cap">
         <p id="pickup-caption" class="pk-caption label">{p.label}</p>
-        <Stamp locale={locale} kind="illustrative" />
       </div>
 
       <div class="pk-stage">

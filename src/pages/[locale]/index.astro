@@ -83,10 +83,11 @@ const jsonLd = [
 >
   <!-- 1. For the visitor who came to download: the whole job, first screen. -->
   <Hero locale={locale} />
+  <!-- Powered by: drawn in the hero's corner on a wide screen, under it on a phone. -->
+  <PoweredBy locale={locale} />
   <!-- 2. For the visitor who wants to understand first, in the order they ask. -->
   <HowItWorks locale={locale} n={ch('how')} />
   <CashOut locale={locale} n={ch('cashOut')} />
-  <PoweredBy locale={locale} />
   <Cost locale={locale} n={ch('cost')} />
   <Network locale={locale} n={ch('network')} />
   <Proof locale={locale} n={ch('voices')} />

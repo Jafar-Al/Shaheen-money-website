@@ -2,10 +2,9 @@
  * Build-time Open Graph images (every page gets one, so no share
  * on WhatsApp, LinkedIn or X ever renders as a bare link).
  *
- * The same language as the site's inner pages, on Night: the page's own
- * feather strip across the top (same seed, same drawing), its title in the
- * display face with its one emphasised word in italic, and the lockup and
- * address along a hairline at the foot.
+ * The same language as the site's inner pages, on Night: the page's title
+ * in the display face with its one emphasised word in italic, and the
+ * lockup and address along a hairline at the foot.
  *
  * Rendered with resvg, which shapes Arabic and handles right-to-left text.
  * resvg needs TrueType files, so the brand fonts are converted from the
@@ -16,7 +15,6 @@ import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import fontverter from 'fontverter';
 import falcon from '../assets/brand/falcon.svg?raw';
-import { feather, fieldSpecs } from './feather';
 import type { Locale } from '../i18n/config';
 
 const cacheDir = join(process.cwd(), 'node_modules', '.cache', 'shaheen-og-v2');
@@ -98,28 +96,7 @@ const falconPath = falcon.match(/ d="([^"]+)"/)?.[1] ?? '';
 const NIGHT = '#060b1c';
 const SIGNAL = '#00e1ff';
 
-/** The page's feather strip, as on its hero: 1600×420 sliced into the band. */
-function strip(seed: string, rtl: boolean, W: number, H: number): string {
-  const { specs } = fieldSpecs('strip', seed);
-  const k = Math.max(W / 1600, H / 420);
-  const dx = (W - 1600 * k) / 2;
-  const dy = (H - 420 * k) / 2;
-  const paths = specs
-    .map(feather)
-    .map(
-      (f) =>
-        `<path d="${f.barbs}" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="${(0.7 / k).toFixed(2)}"/>` +
-        `<path d="${f.rachis}" fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="${(1.1 / k).toFixed(2)}"/>` +
-        (f.accent ? `<path d="${f.accent}" fill="none" stroke="${SIGNAL}" stroke-width="${(1.6 / k).toFixed(2)}"/>` : ''),
-    )
-    .join('');
-  // The plume points the way the page reads, as on the site.
-  const mirror = rtl ? `translate(${W} 0) scale(-1 1) ` : '';
-  return `<clipPath id="band"><rect width="${W}" height="${H}"/></clipPath>
-  <g clip-path="url(#band)"><g transform="${mirror}translate(${dx.toFixed(1)} ${dy.toFixed(1)}) scale(${k.toFixed(4)})">${paths}</g></g>`;
-}
-
-export async function renderOg({ locale, title, seed }: { locale: Locale; title: string; seed: string }): Promise<Buffer> {
+export async function renderOg({ locale, title }: { locale: Locale; title: string }): Promise<Buffer> {
   const rtl = locale === 'ar';
   const W = 1200;
   const H = 630;
@@ -131,11 +108,11 @@ export async function renderOg({ locale, title, seed }: { locale: Locale; title:
   // Arabic has no italic: its titles are set plain.
   if (rtl) title = title.replaceAll('*', '').replace(/[.!؟?،]+(?=\n|$)/g, '');
 
-  // Step the size down until the title fits in three lines, between the
-  // feather band and the rule (cap height about 0.7 of the size).
-  const band = 260;
+  // Step the size down until the title fits in three lines above the rule
+  // (cap height about 0.7 of the size).
+  const top = 260;
   const rule = H - 124;
-  const room = rule - 44 - band - 16;
+  const room = rule - 44 - top - 16;
   const avg = rtl ? 0.5 : 0.37;
   const leading = rtl ? 1.42 : 1.02;
   let size = rtl ? 64 : 84;
@@ -174,7 +151,6 @@ export async function renderOg({ locale, title, seed }: { locale: Locale; title:
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="${NIGHT}"/>
-  ${strip(seed, rtl, W, band)}
   ${titleSvg}
   <rect x="${pad}" y="${rule}" width="${W - pad * 2}" height="1" fill="#ffffff" fill-opacity="0.16"/>
   <g transform="translate(${markX} ${foot - 30})">

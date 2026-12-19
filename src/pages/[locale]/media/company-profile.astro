@@ -1,13 +1,13 @@
 ---
 import PrintLayout from '../../../layouts/PrintLayout.astro';
 import Logo from '../../../components/site/Logo.astro';
-import FeatherField from '../../../components/art/FeatherField.astro';
 import SourceNote from '../../../components/ui/SourceNote.astro';
+import PartnerLogo from '../../../components/ui/PartnerLogo.astro';
 import Emph from '../../../components/ui/Emph.astro';
-import Device from '../../../components/app/Device.astro';
 import { docs } from '../../../copy/docs';
 import { about } from '../../../copy/trust';
 import { home } from '../../../copy/home';
+import { common } from '../../../copy/common';
 import { facts } from '../../../data/facts';
 import { problemStats } from '../../../data/stats';
 import { figureHTML } from '../../../lib/figure';
@@ -17,30 +17,41 @@ import { localeStaticPaths, type Locale } from '../../../i18n/config';
 /**
  * The company profile, five A4 pages, printed to
  * public/media/shaheen-money-company-profile-<locale>.pdf by
- * scripts/build-docs.mjs. Every sentence is the site's own copy or a sourced
- * fact: nothing here is written only for the PDF except its labels.
+ * scripts/build-docs.mjs:
+ *
+ *   1  Cover: the headline, the three lines, the two cities
+ *   2  Who we are: the company, what we are building, the story, the founder
+ *   3  What it does: four steps, cash-out with MoneyGram, partners, fees
+ *   4  Why it matters: two sourced figures, who it is for, custody
+ *   5  Principles and contact
+ *
+ * Every sentence is the site's own copy or a sourced fact; the few lines
+ * written for the PDF alone are in src/copy/docs.ts.
  */
 export const getStaticPaths = localeStaticPaths;
 const locale = Astro.params.locale as Locale;
 const d = docs[locale];
 const a = about[locale];
 const h = home[locale];
+const cities = common[locale].footer.cities;
 const founder = facts.team[0];
-const office = facts.company.office?.value;
 const fees = facts.pricing.schedule;
-const [globalCost, , lebanon] = problemStats;
+const figures = ['global-cost', 'sdg-target'].map((id) => problemStats.find((s) => s.id === id)).filter((s) => s !== undefined);
 const pages = 5;
-const foot = (n: number) => `${String(n).padStart(2, '0')} / ${String(pages).padStart(2, '0')}`;
-const lastWord = (line: string) => {
-  const i = line.lastIndexOf(' ');
-  return [line.slice(0, i + 1), line.slice(i + 1)] as const;
-};
+const pad = (n: number) => String(n).padStart(2, '0');
+const foot = (n: number) => `${pad(n)} / ${pad(pages)}`;
+/* One emphasised word on the cover, as on every display headline: the last
+   word of the headline's last line. */
+const coverLines = h.hero.title.map((line, i, all) => {
+  if (i < all.length - 1) return { lead: line, word: '' };
+  const at = line.lastIndexOf(' ');
+  return { lead: line.slice(0, at + 1), word: line.slice(at + 1) };
+});
 ---
 
 <PrintLayout locale={locale} title={`${d.profile.title} — Shaheen Money`} description={d.profile.description} format="a4">
   <!-- 1. Cover -->
   <section class="sheet t-night cover">
-    <div class="cover-field" aria-hidden="true"><FeatherField seed="company-profile" variant="strip" follow /></div>
     <div class="sheet-inner">
       <header class="cover-top">
         <Logo size="lg" />
@@ -50,21 +61,20 @@ const lastWord = (line: string) => {
         <p class="label cover-kicker">{d.profile.title}</p>
         <h1 class="doc-title cover-title">
           {
-            h.hero.title.map((line) => {
-              const [lead, word] = lastWord(line);
-              return (
-                <span class="cover-line">
-                  {lead}
-                  <em class="emph">{word}</em>
-                </span>
-              );
-            })
+            coverLines.map((line) => (
+              <span class="cover-line">
+                {line.lead}
+                {line.word && <em class="emph">{line.word}</em>}
+              </span>
+            ))
           }
         </h1>
-        <p class="cover-sub">{h.hero.subtitle}</p>
+        <ul class="cover-points">
+          {h.hero.points.map((point) => <li>{point}</li>)}
+        </ul>
       </div>
       <footer class="cover-foot label">
-        <span>{d.company}</span>
+        <span>{cities}</span>
         <span>{d.edition}</span>
       </footer>
     </div>
@@ -85,52 +95,85 @@ const lastWord = (line: string) => {
         {
           a.chapters.map((c, i) => (
             <li>
-              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="num">{pad(i + 1)}</span>
               <span class="doc-row-title p-story-name">{c.name}</span>
               <span class="doc-row-body">{c.body}</span>
             </li>
           ))
         }
       </ol>
+      <figure class="p-founder">
+        <figcaption class="label p-founder-label">{d.founderTitle}</figcaption>
+        <blockquote class="doc-quote p-quote">“{a.quote}”</blockquote>
+        {
+          founder && (
+            <p class="label p-founder-name">
+              <span dir="ltr">{(locale === 'ar' && founder.nameAr) || founder.name}</span> · {founder.role[locale]}
+            </p>
+          )
+        }
+      </figure>
     </div>
     <footer class="doc-foot label"><span>Shaheen Money · {d.profile.title}</span><span class="num">{foot(2)}</span></footer>
   </section>
 
-  <!-- 3. The product -->
+  <!-- 3. What it does -->
   <section class="sheet t-paper">
     <div class="sheet-inner">
       <p class="label doc-chapter"><span class="num">02</span><span class="doc-chapter-label">{d.product}</span></p>
       <h2 class="doc-title p-title"><Emph text={h.steps.title} /></h2>
-      <div class="p-split">
-        <ol class="doc-rows">
+      <ol class="p-steps">
+        {
+          h.steps.items.map((s, i) => (
+            <li class="doc-row">
+              <span class="num">{pad(i + 1)}</span>
+              <span class="doc-row-title">{s.title}</span>
+              <span class="doc-row-body">{s.body}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="p-pickup">
+        <h3 class="doc-sub p-sub"><Emph text={h.pickup.title} /></h3>
+        <p class="doc-lead p-text">{h.pickup.lead}</p>
+        <ol class="p-pickup-steps">
           {
-            h.steps.items.map((s, i) => (
-              <li class="doc-row">
-                <span class="num">{String(i + 1).padStart(2, '0')}</span>
-                <span class="doc-row-title">{s.title}</span>
-                <span class="doc-row-body">{s.body}</span>
+            h.pickup.steps.map((s, i) => (
+              <li>
+                <span class="num">{pad(i + 1)}</span>
+                <span>
+                  <strong class="p-pickup-title">{s.title}</strong> {s.body}
+                </span>
               </li>
             ))
           }
         </ol>
-        <Device locale={locale} class="p-device" />
       </div>
-      {
-        fees && (
-          <div class="p-fees">
-            <h3 class="doc-sub p-sub">{d.pricing}</h3>
-            <ul class="doc-fees">
-              {fees.value.map((row) => (
-                <li class="doc-fee">
-                  <span>{row.item[locale]}</span>
-                  <span class="doc-fee-value">{row.fee[locale]}</span>
-                </li>
-              ))}
-            </ul>
-            <SourceNote source={fees.source} locale={locale} />
-          </div>
-        )
-      }
+      <div class="p-partners">
+        <p class="label p-partners-label" lang="en" dir="ltr">{h.partners.label}</p>
+        <ul class="p-partners-row" role="list">
+          <li><PartnerLogo name="stellar" height={20} /></li>
+          <li><PartnerLogo name="moneygram" height={22} /></li>
+          <li><PartnerLogo name="owlpay" height={38} /></li>
+        </ul>
+      </div>
+      <div class="p-bottom">
+        {
+          fees && (
+            <div class="p-fees">
+              <h3 class="doc-sub p-sub">{d.pricing}</h3>
+              <ul class="doc-fees">
+                {fees.value.map((row) => (
+                  <li class="doc-fee">
+                    <span>{row.item[locale]}</span>
+                    <span class="doc-fee-value">{row.fee[locale]}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
     </div>
     <footer class="doc-foot label"><span>Shaheen Money · {d.profile.title}</span><span class="num">{foot(3)}</span></footer>
   </section>
@@ -143,15 +186,13 @@ const lastWord = (line: string) => {
       <p class="doc-lead p-lead">{d.problemLead}</p>
       <div class="p-figures">
         {
-          [globalCost, lebanon].map((stat, i) =>
-            stat ? (
-              <figure class="p-figure">
-                <p class="doc-figure-num p-figure-num" dir="ltr" set:html={figureHTML(stat.display)} />
-                <figcaption class="doc-figure-label">{stat.label[locale]}</figcaption>
-                <SourceNote source={stat.source} locale={locale} n={i + 1} />
-              </figure>
-            ) : null,
-          )
+          figures.map((stat, i) => (
+            <figure class="p-figure">
+              <p class="doc-figure-num p-figure-num" dir="ltr" set:html={figureHTML(stat.display)} />
+              <figcaption class="doc-figure-label">{stat.label[locale]}</figcaption>
+              <SourceNote source={{ name: stat.source.name, asOf: stat.source.asOf, ...(stat.source.period && { period: stat.source.period }) }} locale={locale} n={i + 1} />
+            </figure>
+          ))
         }
       </div>
       <h3 class="doc-sub p-sub">{d.audiencesTitle}</h3>
@@ -176,57 +217,36 @@ const lastWord = (line: string) => {
     <footer class="doc-foot label"><span>Shaheen Money · {d.profile.title}</span><span class="num">{foot(4)}</span></footer>
   </section>
 
-  <!-- 5. People, principles, contact -->
+  <!-- 5. Principles and contact -->
   <section class="sheet t-paper">
     <div class="sheet-inner">
-      <p class="label doc-chapter"><span class="num">04</span><span class="doc-chapter-label">{d.people}</span></p>
-      <blockquote class="doc-quote p-quote">“{a.quote}”</blockquote>
-      {
-        founder && (
-          <p class="label p-founder">
-            <span dir="ltr">{(locale === 'ar' && founder.nameAr) || founder.name}</span> · {founder.role[locale]}
-          </p>
-        )
-      }
-      <h3 class="doc-sub p-sub">{a.principlesTitle}</h3>
+      <p class="label doc-chapter"><span class="num">04</span><span class="doc-chapter-label">{d.principlesContact}</span></p>
+      <h2 class="doc-title p-title">{a.principlesTitle}</h2>
       <ol class="doc-rows p-principles">
         {
           a.principles.map((x, i) => (
             <li class="doc-row">
-              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="num">{pad(i + 1)}</span>
               <span class="doc-row-title">{x.title}</span>
               <span class="doc-row-body">{x.body}</span>
             </li>
           ))
         }
       </ol>
-      {
-        facts.digitalDollar && (
-          <div class="p-dollar">
-            <p class="p-dollar-text">{facts.digitalDollar.value[locale]}</p>
-            <SourceNote source={facts.digitalDollar.source} locale={locale} n={3} />
-          </div>
-        )
-      }
+      <p class="p-dollar">{d.dollarNote}</p>
       <div class="p-contact">
         <h3 class="doc-sub p-sub">{d.reach}</h3>
-        <ul class="p-contact-list">
-          <li>
-            {d.company}
-            {facts.company.jurisdiction && <> · {facts.company.jurisdiction[locale]}</>}
-          </li>
-          {
-            office && (
-              <li>
-                <bdi dir="ltr">{office.address}</bdi> · <span dir="ltr" class="num">{office.phone}</span>
-              </li>
-            )
-          }
-          <li>
-            <span dir="ltr">{contact.email}</span> · <span dir="ltr">shaheen.money</span>
-          </li>
-          <li class="p-socials"><bdi dir="ltr">{socials.map((x) => x.label).join(' · ')}</bdi></li>
-        </ul>
+        <dl class="doc-contact p-contact-list">
+          <dt class="label">{d.reachLabels.email}</dt>
+          <dd><bdi dir="ltr">{contact.email}</bdi></dd>
+          <dt class="label">{d.reachLabels.web}</dt>
+          <dd><bdi dir="ltr">shaheen.money</bdi></dd>
+          <dt class="label">{d.reachLabels.cities}</dt>
+          <dd>{cities}</dd>
+          <dt class="label">{d.reachLabels.follow}</dt>
+          <dd><bdi dir="ltr">{socials.map((x) => x.label).join(' · ')}</bdi></dd>
+        </dl>
+        <p class="label p-company">{d.company}</p>
       </div>
     </div>
     <footer class="doc-foot label"><span>Shaheen Money · {d.profile.title}</span><span class="num">{foot(5)}</span></footer>
@@ -242,23 +262,16 @@ const lastWord = (line: string) => {
 <style>
   .sheet {
     --doc-pad-x: 64px;
-    --doc-pad-y: 64px;
+    --doc-pad-y: 60px;
   }
   .sheet-inner {
-    padding: var(--doc-pad-y) var(--doc-pad-x) calc(var(--doc-pad-y) * 1.4);
+    padding: var(--doc-pad-y) var(--doc-pad-x) calc(var(--doc-pad-y) * 1.6);
     gap: 18px;
   }
 
   /* Cover */
   .cover {
-    background-color: var(--color-navy-800);
-  }
-  .cover-field {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-start: 34%;
-    block-size: 300px;
-    opacity: 0.7;
+    background-color: var(--bg);
   }
   .cover-top {
     display: flex;
@@ -270,7 +283,7 @@ const lastWord = (line: string) => {
     margin-block-start: auto;
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 26px;
   }
   .cover-kicker {
     color: var(--accent);
@@ -284,20 +297,26 @@ const lastWord = (line: string) => {
   .cover-line {
     display: block;
   }
-  .cover-sub {
-    max-inline-size: 30em;
+  .cover-points {
+    display: flex;
+    flex-direction: column;
+    border-block-start: 1px solid var(--line);
+    max-inline-size: 28em;
+  }
+  .cover-points li {
+    padding-block: 10px;
+    border-block-end: 1px solid var(--line);
     font-size: 17px;
-    line-height: 1.55;
-    color: var(--fg-2);
+    color: var(--fg);
   }
   .cover-foot {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    margin-block-start: 48px;
+    margin-block-start: 56px;
     padding-block-start: 16px;
     border-block-start: 1px solid var(--line);
-    color: var(--fg-3);
+    color: var(--fg-2);
   }
 
   /* Inner pages */
@@ -314,7 +333,7 @@ const lastWord = (line: string) => {
     line-height: 1.6;
   }
   .p-sub {
-    margin-block-start: 10px;
+    margin-block-start: 8px;
     font-size: 22px;
   }
   .p-cols {
@@ -324,47 +343,110 @@ const lastWord = (line: string) => {
   }
   .p-text,
   .doc-row-body,
-  .p-dollar-text {
+  .p-dollar {
     font-size: 12.5px;
     line-height: 1.6;
   }
   .doc-row-title {
     font-size: 17px;
   }
-  .p-story {
+  .p-story,
+  .p-pickup-steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
   }
-  .p-story li {
+  .p-story li,
+  .p-pickup-steps li {
     display: flex;
     flex-direction: column;
     gap: 6px;
     padding-block-start: 12px;
     border-block-start: 1px solid var(--line-strong);
   }
-  .p-story .num {
+  .p-story .num,
+  .p-pickup-steps .num {
     font-size: 11px;
     color: var(--accent);
   }
-  .p-split {
+
+  /* The founder, at the foot of page 2. */
+  .p-founder {
+    margin: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-block-start: 18px;
+    border-block-start: 1px solid var(--line-strong);
+  }
+  .p-founder-label,
+  .p-founder-name {
+    color: var(--fg-2);
+  }
+  .p-quote {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.3;
+  }
+  :global(:lang(ar)) .p-quote {
+    font-size: 21px;
+    line-height: 1.6;
+  }
+
+  /* Page 3 */
+  .p-steps {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 36px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    border-block-start: 1px solid var(--line);
+  }
+  .p-pickup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .p-pickup .p-text {
+    max-inline-size: 40em;
+  }
+  .p-pickup-steps li {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--fg-2);
+  }
+  .p-pickup-title {
+    font-weight: 600;
+    color: var(--fg);
+  }
+  .p-partners {
+    display: flex;
     align-items: center;
+    gap: 28px;
+    padding-block: 14px;
+    border-block: 1px solid var(--line);
   }
-  .p-split :global(.p-device .device-stage) {
-    inline-size: 220px;
+  .p-partners-label {
+    color: var(--fg-2);
   }
-  .p-split :global(.p-device .device-caption) {
-    font-size: 10px;
+  .p-partners-label:lang(en) {
+    text-transform: uppercase;
+  }
+  .p-partners-row {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+  .p-bottom {
+    margin-block-start: auto;
+    max-inline-size: 60%;
   }
   .p-fees .doc-fee {
-    font-size: 14px;
+    font-size: 13px;
   }
   .p-fees .doc-fee-value {
-    font-size: 22px;
+    font-size: 18px;
   }
+
+  /* Page 4 */
   .p-figures {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -404,44 +486,36 @@ const lastWord = (line: string) => {
     background-color: var(--raised);
   }
   .p-trust-text {
-    font-size: 19px;
+    font-size: 18px;
     line-height: 1.4;
   }
-  .p-quote {
-    margin: 0;
-    font-size: 27px;
-    line-height: 1.3;
-  }
-  :global(:lang(ar)) .p-quote {
-    font-size: 23px;
-    line-height: 1.6;
-  }
-  .p-founder {
-    color: var(--fg-2);
-  }
+
+  /* Page 5 */
   .p-principles .doc-row {
-    padding-block: 8px;
+    padding-block: 10px;
   }
   .p-dollar {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    max-inline-size: 44em;
     color: var(--fg-2);
   }
   .p-contact {
     margin-block-start: auto;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 14px;
+    padding-block-start: 18px;
+    border-block-start: 1px solid var(--line-strong);
+  }
+  .p-contact .p-sub {
+    margin: 0;
   }
   .p-contact-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 13px;
-    color: var(--fg);
+    font-size: 14px;
   }
-  .p-socials {
+  .p-contact-list dt {
+    color: var(--fg-2);
+  }
+  .p-company {
     color: var(--fg-2);
   }
 </style>

@@ -70,18 +70,21 @@ export const corridors: Array<[CityKey, CityKey]> = [
  * The five routes the hero's falcon arrives on: each feather of the mark is
  * drawn out along the great circle from one of these cities to Amman. Only
  * cities already on the map (a new line between two of them is not a
- * coverage claim); captioned "Example corridors" wherever they are drawn.
+ * coverage claim).
  */
 export const heroCorridors = ['toronto', 'newYork', 'london', 'paris', 'berlin'] as const satisfies readonly CityKey[];
 
 /**
- * The Arab capitals the hero draws around Amman (Damascus, Beirut, Riyadh, Cairo, Amman, Jerusalem, Dubai,
- * Abu Dhabi, Doha), named in both languages. Kept apart from `cities` on
+ * The capitals the hero draws around Amman, named in both languages: the
+ * Arab capitals (Damascus, Beirut, Riyadh, Cairo, Amman, Jerusalem, Dubai,
+ * Abu Dhabi, Doha), and further out North Africa's (Rabat, Algiers, Tunis),
+ * Africa's (Abuja, N'Djamena, Khartoum), Europe's (Madrid, Rome, Moscow),
+ * Asia's (Islamabad, New Delhi, Beijing) and the Americas' (Washington,
+ * Brasília). Kept apart from `cities` on
  * purpose: the globe draws every entry of `cities`, and it stays as it is.
  * Coordinates are city centres (WGS84, 2 decimals). The hero draws them as
- * places on the map, with a line from Amman to the five that are not within
- * a few kilometres of it; it claims nothing about where the service works,
- * and the map says "Example corridors".
+ * places on the map, with a line from Amman to every one that is not within
+ * a few kilometres of it; it claims nothing about where the service works.
  */
 export const capitals = {
   damascus: { name: { en: 'Damascus', ar: 'دمشق' }, lon: 36.29, lat: 33.51 },
@@ -93,6 +96,20 @@ export const capitals = {
   doha: { name: { en: 'Doha', ar: 'الدوحة' }, lon: 51.53, lat: 25.29 },
   abuDhabi: { name: { en: 'Abu Dhabi', ar: 'أبوظبي' }, lon: 54.37, lat: 24.45 },
   dubai: { name: { en: 'Dubai', ar: 'دبي' }, lon: 55.27, lat: 25.2 },
+  rabat: { name: { en: 'Rabat', ar: 'الرباط' }, lon: -6.84, lat: 34.02 },
+  algiers: { name: { en: 'Algiers', ar: 'الجزائر' }, lon: 3.06, lat: 36.75 },
+  tunis: { name: { en: 'Tunis', ar: 'تونس' }, lon: 10.18, lat: 36.81 },
+  madrid: { name: { en: 'Madrid', ar: 'مدريد' }, lon: -3.7, lat: 40.42 },
+  rome: { name: { en: 'Rome', ar: 'روما' }, lon: 12.5, lat: 41.9 },
+  moscow: { name: { en: 'Moscow', ar: 'موسكو' }, lon: 37.62, lat: 55.76 },
+  newDelhi: { name: { en: 'New Delhi', ar: 'نيودلهي' }, lon: 77.21, lat: 28.61 },
+  beijing: { name: { en: 'Beijing', ar: 'بكين' }, lon: 116.4, lat: 39.9 },
+  islamabad: { name: { en: 'Islamabad', ar: 'إسلام آباد' }, lon: 73.05, lat: 33.68 },
+  abuja: { name: { en: 'Abuja', ar: 'أبوجا' }, lon: 7.49, lat: 9.06 },
+  ndjamena: { name: { en: 'N’Djamena', ar: 'نجامينا' }, lon: 15.04, lat: 12.13 },
+  khartoum: { name: { en: 'Khartoum', ar: 'الخرطوم' }, lon: 32.56, lat: 15.5 },
+  washington: { name: { en: 'Washington', ar: 'واشنطن' }, lon: -77.04, lat: 38.91 },
+  brasilia: { name: { en: 'Brasília', ar: 'برازيليا' }, lon: -47.93, lat: -15.78 },
 } satisfies Record<string, { name: Localized; lon: number; lat: number }>;
 
 export type CapitalKey = keyof typeof capitals;

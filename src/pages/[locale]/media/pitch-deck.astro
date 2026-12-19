@@ -1,7 +1,6 @@
 ---
 import PrintLayout from '../../../layouts/PrintLayout.astro';
 import Logo from '../../../components/site/Logo.astro';
-import FeatherField from '../../../components/art/FeatherField.astro';
 import FalconFlight from '../../../components/home/FalconFlight.astro';
 import HeroAtlas from '../../../components/home/HeroAtlas.astro';
 import SourceNote from '../../../components/ui/SourceNote.astro';
@@ -10,8 +9,6 @@ import Device from '../../../components/app/Device.astro';
 import { docs } from '../../../copy/docs';
 import { about } from '../../../copy/trust';
 import { home } from '../../../copy/home';
-import { business } from '../../../copy/business';
-import { common } from '../../../copy/common';
 import { facts } from '../../../data/facts';
 import { problemStats } from '../../../data/stats';
 import { figureHTML } from '../../../lib/figure';
@@ -19,7 +16,7 @@ import { contact, socials } from '../../../config/site';
 import { localeStaticPaths, type Locale } from '../../../i18n/config';
 
 /**
- * The pitch deck, eleven 1280 × 720 slides, printed to
+ * The pitch deck, ten 1280 × 720 slides, printed to
  * public/media/shaheen-money-pitch-deck-<locale>.pdf by scripts/build-docs.mjs.
  * The cover is the homepage's first screen: the falcon landing on Amman on
  * the same map. Everything else is the site's copy and sourced facts; no
@@ -31,13 +28,11 @@ const locale = Astro.params.locale as Locale;
 const d = docs[locale];
 const a = about[locale];
 const h = home[locale];
-const c = business[locale].connectors;
-const ui = common[locale].ui;
 const founder = facts.team[0];
 const office = facts.company.office?.value;
 const fees = facts.pricing.schedule;
 const [globalCost, target, lebanon] = problemStats;
-const slides = 11;
+const slides = 10;
 const n = (i: number) => `${String(i).padStart(2, '0')} / ${slides}`;
 const lastWord = (line: string) => {
   const i = line.lastIndexOf(' ');
@@ -50,6 +45,7 @@ const lastWord = (line: string) => {
   <section class="sheet t-night s-cover">
     <div class="s-stage" aria-hidden="true">
       <HeroAtlas frame="wide" locale={locale} />
+      <HeroAtlas frame="wide" locale={locale} part="pins" />
       <div class="s-falcon"><FalconFlight /></div>
     </div>
     <div class="s-cover-fade" aria-hidden="true"></div>
@@ -76,7 +72,7 @@ const lastWord = (line: string) => {
       </div>
       <p class="label s-cover-foot">
         <span>{d.company}</span>
-        <span>{ui.stamp.corridors} · {d.edition}</span>
+        <span>{d.edition}</span>
       </p>
     </div>
   </section>
@@ -105,7 +101,6 @@ const lastWord = (line: string) => {
 
   {/* 3. Our answer */}
   <section class="sheet t-night s-answer">
-    <div class="s-field" aria-hidden="true"><FeatherField seed="deck-answer" variant="strip" follow /></div>
     <div class="sheet-inner">
       <p class="label doc-chapter"><span class="num">02</span><span class="doc-chapter-label">{d.answer}</span></p>
       <h2 class="doc-title s-title s-answer-title">{h.hero.subtitle}</h2>
@@ -164,50 +159,10 @@ const lastWord = (line: string) => {
     <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(5)}</span></footer>
   </section>
 
-  {/* 6. Connectors */}
+  {/* 6. Pricing */}
   <section class="sheet t-paper">
     <div class="sheet-inner">
-      <p class="label doc-chapter"><span class="num">05</span><span class="doc-chapter-label">{d.connectors}</span></p>
-      <h2 class="doc-title s-title">{c.title}</h2>
-      <p class="doc-lead s-lead">{c.lead}</p>
-      <div class="s-two">
-        <div>
-          <h3 class="doc-sub s-sub">{c.whyTitle}</h3>
-          <ol class="doc-rows">
-            {
-              c.why.map((x, i) => (
-                <li class="doc-row">
-                  <span class="num">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="doc-row-title">{x.title}</span>
-                  <span class="doc-row-body">{x.body}</span>
-                </li>
-              ))
-            }
-          </ol>
-        </div>
-        <div>
-          <h3 class="doc-sub s-sub">{c.stepsTitle}</h3>
-          <ol class="doc-rows">
-            {
-              c.steps.map((x, i) => (
-                <li class="doc-row">
-                  <span class="num">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="doc-row-title">{x.title}</span>
-                  <span class="doc-row-body">{x.body}</span>
-                </li>
-              ))
-            }
-          </ol>
-        </div>
-      </div>
-    </div>
-    <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(6)}</span></footer>
-  </section>
-
-  {/* 7. Pricing */}
-  <section class="sheet t-paper">
-    <div class="sheet-inner">
-      <p class="label doc-chapter"><span class="num">06</span><span class="doc-chapter-label">{d.pricing}</span></p>
+      <p class="label doc-chapter"><span class="num">05</span><span class="doc-chapter-label">{d.pricing}</span></p>
       <h2 class="doc-title s-title"><Emph text={h.cost.title} /></h2>
       {
         fees && (
@@ -225,13 +180,13 @@ const lastWord = (line: string) => {
         )
       }
     </div>
-    <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(7)}</span></footer>
+    <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(6)}</span></footer>
   </section>
 
-  {/* 8. Trust */}
+  {/* 7. Trust */}
   <section class="sheet t-night">
     <div class="sheet-inner">
-      <p class="label doc-chapter"><span class="num">07</span><span class="doc-chapter-label">{d.trust}</span></p>
+      <p class="label doc-chapter"><span class="num">06</span><span class="doc-chapter-label">{d.trust}</span></p>
       {facts.safeguarding && <p class="doc-quote s-trust">{facts.safeguarding.value[locale]}</p>}
       {
         facts.digitalDollar && (
@@ -242,13 +197,13 @@ const lastWord = (line: string) => {
         )
       }
     </div>
-    <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(8)}</span></footer>
+    <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(7)}</span></footer>
   </section>
 
-  {/* 9. Who it's for */}
+  {/* 8. Who it's for */}
   <section class="sheet t-paper">
     <div class="sheet-inner">
-      <p class="label doc-chapter"><span class="num">08</span><span class="doc-chapter-label">{d.audiencesTitle}</span></p>
+      <p class="label doc-chapter"><span class="num">07</span><span class="doc-chapter-label">{d.audiencesTitle}</span></p>
       <ul class="s-audiences">
         {
           d.audiences.map((x, i) => (
@@ -261,13 +216,13 @@ const lastWord = (line: string) => {
         }
       </ul>
     </div>
-    <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(9)}</span></footer>
+    <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(8)}</span></footer>
   </section>
 
-  {/* 10. Team */}
+  {/* 9. Team */}
   <section class="sheet t-paper">
     <div class="sheet-inner">
-      <p class="label doc-chapter"><span class="num">09</span><span class="doc-chapter-label">{d.team}</span></p>
+      <p class="label doc-chapter"><span class="num">08</span><span class="doc-chapter-label">{d.team}</span></p>
       <blockquote class="doc-quote s-quote">“{a.quote}”</blockquote>
       {
         founder && (
@@ -288,14 +243,13 @@ const lastWord = (line: string) => {
         }
       </ol>
     </div>
-    <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(10)}</span></footer>
+    <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(9)}</span></footer>
   </section>
 
-  {/* 11. Contact */}
+  {/* 10. Contact */}
   <section class="sheet t-night s-contact">
-    <div class="s-field s-field-low" aria-hidden="true"><FeatherField seed="deck-contact" variant="strip" follow /></div>
     <div class="sheet-inner">
-      <p class="label doc-chapter"><span class="num">10</span><span class="doc-chapter-label">{d.contact}</span></p>
+      <p class="label doc-chapter"><span class="num">09</span><span class="doc-chapter-label">{d.contact}</span></p>
       <div class="s-contact-main">
         <Logo size="lg" class="s-contact-logo" />
         <h2 class="doc-title s-title">{d.reach}</h2>
@@ -311,7 +265,7 @@ const lastWord = (line: string) => {
         {facts.company.jurisdiction && <> · {facts.company.jurisdiction[locale]}</>}
       </p>
     </div>
-    <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(11)}</span></footer>
+    <footer class="doc-foot label"><span>Shaheen Money</span><span class="num">{n(10)}</span></footer>
   </section>
 </PrintLayout>
 
@@ -443,17 +397,6 @@ const lastWord = (line: string) => {
   .s-answer {
     background-color: var(--color-navy-800);
   }
-  .s-field {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-start: 0;
-    block-size: 240px;
-    opacity: 0.6;
-  }
-  .s-field-low {
-    inset-block-start: auto;
-    inset-block-end: 0;
-  }
   .s-answer-title {
     margin-block-start: 90px;
     font-size: 46px;
@@ -521,13 +464,6 @@ const lastWord = (line: string) => {
     font-size: 15px;
   }
 
-  .s-two {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 48px;
-    margin-block-start: auto;
-  }
-
   /* Pricing */
   .s-fees {
     margin-block-start: auto;
@@ -566,8 +502,8 @@ const lastWord = (line: string) => {
   /* Who it's for */
   .s-audiences {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 56px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 48px;
     margin-block: auto;
   }
   .s-audiences li {

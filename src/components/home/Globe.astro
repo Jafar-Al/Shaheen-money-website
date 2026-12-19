@@ -5,7 +5,8 @@ import type { Locale } from '../../i18n/config';
 
 /**
  * The network globe: Natural Earth land and borders in an orthographic
- * projection, great-circle corridors between real city coordinates
+ * projection, in the colours the Earth has from space (sea, green land,
+ * sand-coloured deserts, white ice) and lit from the upper left, great-circle corridors between real city coordinates
  * (src/data/network-map.ts). Rendered to SVG at build time; the browser only
  * receives paths. Routes draw once when the globe scrolls into view
  * (src/scripts/globe.ts); without JS or with reduced motion they are simply
@@ -45,11 +46,21 @@ const place: Record<City['label'], { dx: number; dy: number; anchor: 'start' | '
         <stop offset="0%" class="globe-shade-1"></stop>
         <stop offset="100%" class="globe-shade-2"></stop>
       </radialGradient>
+      {/* Light over the land and sea alike: brighter upper left, a soft
+           shadow toward the far edge, as a sphere in sunlight. */}
+      <radialGradient id="globe-light" cx="36%" cy="30%" r="80%">
+        <stop offset="0%" class="globe-light-1"></stop>
+        <stop offset="55%" class="globe-light-2"></stop>
+        <stop offset="100%" class="globe-light-3"></stop>
+      </radialGradient>
     </defs>
     <path class="globe-sphere" d={g.sphere}></path>
     <path class="globe-graticule" d={g.graticule}></path>
     <path class="globe-land" d={g.land}></path>
+    <path class="globe-dry" d={g.dry}></path>
+    <path class="globe-ice" d={g.ice}></path>
     <path class="globe-borders" d={g.borders}></path>
+    <path class="globe-light" d={g.sphere}></path>
     <path class="globe-rim" d={g.sphere}></path>
     <g class="globe-routes">
       {g.routes.map((d) => <path d={d} pathLength="1" />)}
@@ -81,10 +92,10 @@ const place: Record<City['label'], { dx: number; dy: number; anchor: 'start' | '
     direction: ltr;
   }
   .globe-shade-1 {
-    stop-color: var(--color-navy-600);
+    stop-color: var(--color-globe-sea);
   }
   .globe-shade-2 {
-    stop-color: var(--color-navy-800);
+    stop-color: var(--color-globe-sea-deep);
   }
   .globe-sphere {
     fill: url(#globe-shade);
@@ -92,28 +103,49 @@ const place: Record<City['label'], { dx: number; dy: number; anchor: 'start' | '
   .globe-graticule {
     fill: none;
     stroke: var(--color-white);
-    stroke-opacity: 0.06;
+    stroke-opacity: 0.14;
     stroke-width: 1;
   }
   .globe-land {
-    fill: var(--color-white);
-    fill-opacity: 0.13;
+    fill: var(--color-globe-land);
+  }
+  .globe-dry {
+    fill: var(--color-globe-land-dry);
+  }
+  .globe-ice {
+    fill: var(--color-globe-ice);
   }
   .globe-borders {
     fill: none;
-    stroke: var(--color-navy);
-    stroke-opacity: 0.55;
+    stroke: var(--color-white);
+    stroke-opacity: 0.5;
     stroke-width: 0.8;
+  }
+  .globe-light {
+    fill: url(#globe-light);
+  }
+  .globe-light-1 {
+    stop-color: var(--color-white);
+    stop-opacity: 0.16;
+  }
+  .globe-light-2 {
+    stop-color: var(--color-white);
+    stop-opacity: 0;
+  }
+  .globe-light-3 {
+    stop-color: var(--color-navy-800);
+    stop-opacity: 0.32;
   }
   .globe-rim {
     fill: none;
-    stroke: var(--color-white);
-    stroke-opacity: 0.18;
+    stroke: var(--color-navy-800);
+    stroke-opacity: 0.25;
     stroke-width: 1.5;
   }
   .globe-routes path {
     fill: none;
-    stroke: var(--color-cyan);
+    stroke: var(--color-navy-800);
+    stroke-opacity: 0.85;
     stroke-width: 2.4;
     stroke-linecap: round;
     stroke-dasharray: 1;
@@ -121,10 +153,12 @@ const place: Record<City['label'], { dx: number; dy: number; anchor: 'start' | '
   }
   .globe-city {
     fill: var(--color-white);
+    stroke: var(--color-navy-800);
+    stroke-width: 2;
   }
   .globe-city-halo {
-    fill: var(--color-cyan);
-    fill-opacity: 0.22;
+    fill: var(--color-white);
+    fill-opacity: 0.35;
   }
   .globe-label {
     fill: var(--color-white);

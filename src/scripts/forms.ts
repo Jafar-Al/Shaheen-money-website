@@ -14,6 +14,11 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-enhance
   const ts = form.querySelector<HTMLInputElement>('[data-ts]');
   if (ts) ts.value = String(Date.now());
 
+  // A link can choose the topic in advance (/contact?topic=partnership).
+  const topic = new URLSearchParams(location.search).get('topic');
+  const preset = topic ? form.querySelector<HTMLInputElement>(`input[type=radio][name=topic][value="${CSS.escape(topic)}"]`) : null;
+  if (preset) preset.checked = true;
+
   const summary = form.querySelector<HTMLElement>('[data-form-summary]')!;
   const status = form.querySelector<HTMLElement>('[data-form-status]')!;
   const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;

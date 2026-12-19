@@ -16,12 +16,10 @@ export const common = defineCopy({
     nav: {
       label: 'Primary',
       about: { title: 'About', desc: 'Who we are and what we do' },
-      business: { title: 'Business', desc: 'Connectors, companies and partners' },
-      blog: { title: 'Blog', desc: 'Access, trust and money across borders' },
       contact: { title: 'Contact', desc: 'Reach the right team' },
       media: 'Media & brand',
       security: 'Security',
-      getApp: 'Open your account',
+      getApp: 'Open your free account today',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
       menu: 'Menu',
@@ -42,7 +40,7 @@ export const common = defineCopy({
       resources: 'Resources',
       legal: 'Legal',
       nav: 'Footer',
-      getApp: 'Open your account',
+      getApp: 'Open your free account today',
       accessibility: 'Accessibility',
       reportVulnerability: 'Report a vulnerability',
       privacy: 'Privacy policy',
@@ -50,12 +48,9 @@ export const common = defineCopy({
       cookies: 'Cookies',
       language: 'Language',
       social: 'Shaheen Money on social media',
-      companyDetails: 'Company details',
+      cities: 'Washington DC · Abu Dhabi',
       officialApps: 'Only install Shaheen Money from the App Store or Google Play links on shaheen.money.',
       rights: 'All rights reserved.',
-      /* Shown on every page next to "Your digital bank in dollars": what the
-         company is, in one line. Do not shorten or drop it. */
-      notBank: 'Shaheen Money is a financial technology company, not a bank.',
     },
     trust: {
       label: 'Regulation and safeguarding',
@@ -71,7 +66,7 @@ export const common = defineCopy({
       reviews: 'reviews',
     },
     download: {
-      label: 'Open your account',
+      label: 'Open your free account today',
     },
     stores: {
       group: 'Download Shaheen Money',
@@ -79,7 +74,6 @@ export const common = defineCopy({
       android: { kicker: 'Get it on', name: 'Google Play' },
     },
     ui: {
-      illustrative: 'Illustrative',
       illustrativeHint: 'Sample screen. Names and amounts are examples.',
       /* Alt text for the app's screens (src/components/app/Device.astro). */
       screens: {
@@ -92,9 +86,6 @@ export const common = defineCopy({
       },
       /* Rubber-stamp labels: the honesty layer as a designed object. */
       stamp: {
-        example: 'Example',
-        corridors: 'Example corridors',
-        corridor: 'Example corridor',
         sourced: 'Sourced',
         note: 'Note',
         // The operations console's generated data (src/admin/mock).
@@ -122,12 +113,10 @@ export const common = defineCopy({
     nav: {
       label: 'التنقل الرئيسي',
       about: { title: 'من نحن', desc: 'من نحن وماذا نعمل' },
-      business: { title: 'الأعمال', desc: 'الموصّلون والشركات والشركاء' },
-      blog: { title: 'المدونة', desc: 'عن الوصول والثقة والمال عبر الحدود' },
       contact: { title: 'تواصل معنا', desc: 'وصّل رسالتك للفريق المناسب' },
       media: 'الإعلام والهوية',
       security: 'الأمان',
-      getApp: 'افتح حسابك',
+      getApp: 'افتح حسابك المجاني اليوم',
       openMenu: 'افتح القائمة',
       closeMenu: 'أغلق القائمة',
       menu: 'القائمة',
@@ -147,7 +136,7 @@ export const common = defineCopy({
       resources: 'المصادر',
       legal: 'قانوني',
       nav: 'روابط التذييل',
-      getApp: 'افتح حسابك',
+      getApp: 'افتح حسابك المجاني اليوم',
       accessibility: 'إمكانية الوصول',
       reportVulnerability: 'الإبلاغ عن ثغرة أمنية',
       privacy: 'سياسة الخصوصية',
@@ -155,10 +144,9 @@ export const common = defineCopy({
       cookies: 'ملفات تعريف الارتباط',
       language: 'اللغة',
       social: 'شاهين موني على وسائل التواصل',
-      companyDetails: 'بيانات الشركة',
+      cities: 'واشنطن العاصمة · أبوظبي',
       officialApps: 'ثبّت تطبيق شاهين موني فقط من روابط App Store أو Google Play الموجودة على shaheen.money.',
       rights: 'جميع الحقوق محفوظة.',
-      notBank: 'شاهين موني شركة تقنية مالية، وليست بنكاً.',
     },
     trust: {
       label: 'الترخيص وحماية الأموال',
@@ -169,7 +157,7 @@ export const common = defineCopy({
       reviews: 'مراجعة',
     },
     download: {
-      label: 'افتح حسابك',
+      label: 'افتح حسابك المجاني اليوم',
     },
     stores: {
       group: 'حمّل تطبيق شاهين موني',
@@ -177,7 +165,6 @@ export const common = defineCopy({
       android: { kicker: 'احصل عليه من', name: 'Google Play' },
     },
     ui: {
-      illustrative: 'مثال توضيحي',
       illustrativeHint: 'شاشة نموذجية. الأسماء والمبالغ أمثلة فقط.',
       screens: {
         home: 'تطبيق شاهين موني بالعربي، الشاشة الرئيسية بالوضع الداكن: الرصيد بعملة USDC، وزرّا إضافة الأموال والسحب، وآخر العمليات.',
@@ -188,9 +175,6 @@ export const common = defineCopy({
         cashPickup: 'الاستلام النقدي في التطبيق: المبلغ 200 دولار، وزر المتابعة إلى MoneyGram.',
       },
       stamp: {
-        example: 'مثال',
-        corridors: 'أمثلة على مسارات',
-        corridor: 'مسار على سبيل المثال',
         sourced: 'بمصدر موثّق',
         note: 'ملاحظة',
         mock: 'بيانات تجريبية',

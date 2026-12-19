@@ -35,6 +35,7 @@ import land110 from 'world-atlas/land-110m.json';
 import falconSvg from '../assets/brand/falcon.svg?raw';
 import { capitals, cities, heroCorridors, type CapitalKey, type CityKey } from '../data/network-map';
 import type { Locale } from '../i18n/config';
+import { PINS, arrange, dotSide, spokePath, tailPath, type PinKey } from './pins';
 
 type Pt = [number, number];
 export type FrameId = 'wide' | 'tall';
@@ -52,6 +53,10 @@ interface CapitalPlace {
   noDot?: boolean;
   /** The dot only: where a name would collide with its neighbours. */
   noName?: boolean;
+  /** Beyond the Arab world: drawn a step quieter, so the map stays calm. */
+  far?: boolean;
+  /** Left out in these languages (where the headline sits over it). */
+  skip?: readonly Locale[];
 }
 
 interface FrameSpec {
@@ -66,8 +71,10 @@ interface FrameSpec {
   corridors: readonly CityKey[];
   /** Cities that get a name (the rest are dots). */
   named: readonly CityKey[];
-  /** The Arab capitals this frame draws, and where each name sits. */
+  /** The capitals this frame draws, and where each name sits. */
   capitals: Partial<Record<CapitalKey, CapitalPlace>>;
+  /** Draws the places of src/lib/pins.ts (set on the screen, not the map). */
+  pins?: boolean;
 }
 
 export const FRAMES: Record<FrameId, FrameSpec> = {
@@ -86,13 +93,29 @@ export const FRAMES: Record<FrameId, FrameSpec> = {
       damascus: { dx: 14, dy: -4, anchor: 'start' },
       beirut: { dx: 22, dy: -22, anchor: 'start', leader: true },
       jerusalem: { dx: -12, dy: -3, anchor: 'end' },
-      // Below and to the right: on a short laptop the headline's first line ends beside Cairo.
-      cairo: { dx: 8, dy: 17, anchor: 'start', spoke: true },
+      cairo: { dx: -9, dy: 15, anchor: 'end', spoke: true },
       riyadh: { dx: 0, dy: 20, anchor: 'middle', spoke: true },
       doha: { dx: 0, dy: 20, anchor: 'middle', spoke: true },
       abuDhabi: { dx: 10, dy: 16, anchor: 'start', spoke: true },
       dubai: { dx: 10, dy: -6, anchor: 'start', spoke: true },
+      // Further out, a step quieter. North Africa's three sit along one fan
+      // across the Mediterranean: Algiers and Tunis named above their dots,
+      // clear of the lines running under them.
+      rabat: { dx: 0, dy: -10, anchor: 'middle', spoke: true, far: true },
+      algiers: { dx: 0, dy: -10, anchor: 'middle', spoke: true, far: true },
+      tunis: { dx: 0, dy: -10, anchor: 'middle', spoke: true, far: true },
+      // The middle of Africa, under the North African three, named to the
+      // right of their dots, away from the headline.
+      abuja: { dx: 9, dy: 4, anchor: 'start', spoke: true, far: true },
+      ndjamena: { dx: 9, dy: 4, anchor: 'start', spoke: true, far: true },
+      madrid: { dx: 0, dy: -10, anchor: 'middle', spoke: true, far: true },
+      rome: { dx: 8, dy: 4, anchor: 'start', spoke: true, far: true },
+      // Named to the left: a 4:3 screen ends just past the dot.
+      newDelhi: { dx: -8, dy: 18, anchor: 'end', spoke: true, far: true },
+      islamabad: { dx: -8, dy: -8, anchor: 'end', spoke: true, far: true },
     },
+    // Toronto, New York, Washington, Brasília, Moscow, Beijing and Khartoum.
+    pins: true,
   },
   tall: {
     w: 400,
@@ -163,6 +186,8 @@ export interface HeroRoute {
   length: number;
   /** Where an off-frame route leaves the frame: the edge label goes here. */
   exit?: { x: number; y: number; anchor: 'start' | 'end' } | undefined;
+  /** Ends at a place set on the screen (src/lib/pins.ts): drawn with it. */
+  pinned: boolean;
 }
 
 export interface HeroCity {
@@ -178,6 +203,7 @@ export interface HeroCity {
 export interface HeroSpoke {
   key: CapitalKey;
   d: string;
+  far: boolean;
 }
 
 export interface HeroPlace {
@@ -189,6 +215,27 @@ export interface HeroPlace {
   ty: number;
   anchor: 'start' | 'middle' | 'end';
   leader?: string | undefined;
+  far: boolean;
+}
+
+/** A place of src/lib/pins.ts, drawn for a 2:1 hero (frame units). */
+export interface HeroPin {
+  key: PinKey;
+  name: string;
+  route: boolean;
+  /** Where its line starts: Amman, or where its route leaves the falcon
+   *  (heading g, after the stretch `head` from the feather's tip). */
+  from: [number, number];
+  g?: [number, number] | undefined;
+  head?: string | undefined;
+  /** Where the design puts it, in fractions of the hero. */
+  x: number;
+  y: number;
+  dot: [number, number];
+  text: [number, number];
+  anchor: 'start' | 'middle' | 'end';
+  /** Its line (for a route, the whole route). */
+  d: string;
 }
 
 export interface HeroFrame {
@@ -198,8 +245,10 @@ export interface HeroFrame {
   land: string;
   routes: HeroRoute[];
   cities: HeroCity[];
-  /** The Arab capitals: lines out of Amman and the places they reach. */
+  /** The capitals: lines out of Amman and the places they reach. */
   hub: { spokes: HeroSpoke[]; places: HeroPlace[] };
+  /** The places set on the screen rather than on the map. */
+  pins: HeroPin[];
   amman: { x: number; y: number; name: string; coords: string };
   falcon: FrameSpec['falcon'];
 }
@@ -243,6 +292,14 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
     .sort((a, b) => a.across - b.across);
   const byBearing = [...heroCorridors].sort((a, b) => bearingFromAmman(a) - bearingFromAmman(b));
 
+  // A place of src/lib/pins.ts, for a 2:1 hero: the hero's stage is 1.05
+  // of its height tall, starts 2.5% above it and puts Amman at 66% across
+  // (Hero.astro), so a hero height is W / 1.68 frame units.
+  const U = W / 1.68;
+  const pinAt = (x: number, y: number): Pt => [A[0] + (x - 0.66) * 2 * U, (y + 0.025) * U];
+  const pinFor = (key: string) => (spec.pins ? PINS.find((p) => p.key === key) : undefined);
+  const pinned = new Map<string, { head: string; j: Pt; g: Pt; d: string }>();
+
   const routes: HeroRoute[] = byBearing
     .map((key, i) => ({ key, feather: feathers[i]! }))
     .filter(({ key }) => spec.corridors.includes(key))
@@ -285,6 +342,15 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
         prev = p;
       }
 
+      const head = `M${r1(T[0])} ${r1(T[1])}C${r1(c1[0])} ${r1(c1[1])} ${r1(c2[0])} ${r1(c2[1])} ${r1(J[0])} ${r1(J[1])}`;
+      const pin = pinFor(key);
+      if (pin) {
+        const P = pinAt(pin.x, pin.y);
+        const d = head + tailPath(J, g, P, 0.12);
+        pinned.set(key, { head, j: J, g, d });
+        return { key, name: c.name[locale], d, length: Math.round(length), exit: undefined, pinned: true };
+      }
+
       const end = samples[samples.length - 1]!;
       const inside = (p: Pt) => p[0] >= 0 && p[0] <= W && p[1] >= 0 && p[1] <= H;
       let exit: HeroRoute['exit'];
@@ -300,11 +366,10 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
       return {
         key,
         name: c.name[locale],
-        d:
-          `M${r1(T[0])} ${r1(T[1])}C${r1(c1[0])} ${r1(c1[1])} ${r1(c2[0])} ${r1(c2[1])} ${r1(J[0])} ${r1(J[1])}` +
-          rest.map((p) => `L${r1(p[0])} ${r1(p[1])}`).join(''),
+        d: head + rest.map((p) => `L${r1(p[0])} ${r1(p[1])}`).join(''),
         length: Math.round(length),
         exit,
+        pinned: false,
       };
     });
 
@@ -330,14 +395,17 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
       };
     });
 
-  // The Arab capitals. Each line is the real great circle from Amman, so the
+  // The capitals. Each line is the real great circle from Amman, so the
   // Gulf's three run almost together, as the cities do.
   const hubSpokes: HeroSpoke[] = [];
   const hubPlaces: HeroPlace[] = [];
   for (const key of Object.keys(spec.capitals) as CapitalKey[]) {
     const place = spec.capitals[key]!;
+    if (place.skip?.includes(locale)) continue;
     const c = capitals[key];
+    const interpolate = geoInterpolate([cities.amman.lon, cities.amman.lat], [c.lon, c.lat]);
     const [px, py] = project(c.lon, c.lat);
+    const anchor = place.anchor;
     const tx = r1(px + place.dx);
     const ty = r1(py + place.dy);
     hubPlaces.push({
@@ -346,17 +414,44 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
       name: place.noName ? undefined : c.name[locale],
       tx,
       ty,
-      anchor: place.anchor,
-      leader: place.leader ? `M${r1(px)} ${r1(py)}L${r1(tx - (place.anchor === 'start' ? 4 : place.anchor === 'end' ? -4 : 0))} ${r1(ty - 4)}` : undefined,
+      anchor,
+      leader: place.leader ? `M${r1(px)} ${r1(py)}L${r1(tx - (anchor === 'start' ? 4 : anchor === 'end' ? -4 : 0))} ${r1(ty - 4)}` : undefined,
+      far: Boolean(place.far),
     });
     if (place.spoke) {
-      const interpolate = geoInterpolate([cities.amman.lon, cities.amman.lat], [c.lon, c.lat]);
-      const samples = Array.from({ length: 25 }, (_, k) => {
-        const [lon, lat] = interpolate(k / 24);
-        return project(lon, lat);
-      });
+      const samples = Array.from({ length: 25 }, (_, k) => project(...interpolate(k / 24)));
       // From the beak, not from the projected city centre: the falcon lands there.
-      hubSpokes.push({ key, d: `M${r1(A[0])} ${r1(A[1])}` + samples.slice(1).map((p) => `L${r1(p[0])} ${r1(p[1])}`).join('') });
+      hubSpokes.push({ key, far: Boolean(place.far), d: `M${r1(A[0])} ${r1(A[1])}` + samples.slice(1).map((p) => `L${r1(p[0])} ${r1(p[1])}`).join('') });
+    }
+  }
+
+  // The places set on the screen: each dot on the side its line comes from,
+  // the name's width estimated (the browser measures it).
+  const pins: HeroPin[] = [];
+  if (spec.pins) {
+    for (const pin of PINS) {
+      const name = (pin.route ? cities[pin.key as CityKey] : capitals[pin.key as CapitalKey]).name[locale];
+      const route = pinned.get(pin.key);
+      const from: Pt = route ? route.j : A;
+      const fs = locale === 'ar' ? 14 : 12.5;
+      const tw = name.length * fs * (locale === 'ar' ? 0.5 : 0.68);
+      const at = pinAt(pin.x, pin.y);
+      const c: Pt = [Math.min(Math.max(at[0], tw / 2 + 24), W - tw / 2 - 24), at[1]];
+      const { dot, text, anchor } = arrange(c, dotSide(from, c), tw, fs, fs * 0.75, 7);
+      pins.push({
+        key: pin.key,
+        name,
+        route: Boolean(pin.route),
+        from: [r1(from[0]), r1(from[1])],
+        g: route && [r1(route.g[0] * 1000) / 1000, r1(route.g[1] * 1000) / 1000],
+        head: route?.head,
+        x: pin.x,
+        y: pin.y,
+        dot: [r1(dot[0]), r1(dot[1])],
+        text: [r1(text[0]), r1(text[1])],
+        anchor,
+        d: route ? route.head + tailPath(route.j, route.g, dot, 0.12) : spokePath(A, dot, 0.12),
+      });
     }
   }
 
@@ -369,6 +464,7 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
     routes,
     cities: shown,
     hub: { spokes: hubSpokes, places: hubPlaces },
+    pins,
     amman: { x: r1(A[0]), y: r1(A[1]), name: cities.amman.name[locale], coords: coords(cities.amman.lon, cities.amman.lat) },
     falcon: spec.falcon,
   };

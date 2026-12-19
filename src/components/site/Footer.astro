@@ -3,20 +3,16 @@ import Logo from './Logo.astro';
 import StoreBadges from './StoreBadges.astro';
 import SocialLinks from './SocialLinks.astro';
 import LocaleSwitch from './LocaleSwitch.astro';
-import FeatherField from '../art/FeatherField.astro';
 import Slip from '../ui/Slip.astro';
 import Stamp from '../ui/Stamp.astro';
-import Gap from '../ui/Gap.astro';
 import { brand } from '../../config/site';
 import { common } from '../../copy/common';
-import { facts } from '../../data/facts';
 import { href, type Locale, type PageKey } from '../../i18n/config';
 
 /**
- * Night. The falcon's plume cropped into the trailing corner, the lockup
- * and both taglines, the official-links warning as a stamped paper slip,
- * four link groups, the company block (on every page, in both locales),
- * the language switch, the six channels.
+ * Night. The lockup and both taglines, the official-links warning as a stamped paper slip,
+ * four link groups, the two cities the company works from, the language
+ * switch, the six channels.
  *
  * The product column links into the homepage by anchor: those sections used
  * to be pages.
@@ -51,8 +47,6 @@ const columns: Array<{ title: string; links: Array<{ label: string; href: string
     links: (
       [
         ['about', n.about.title],
-        ['business', n.business.title],
-        ['blog', n.blog.title],
         ['contact', n.contact.title],
       ] as Array<[PageKey, string]>
     ).map(([k, label]) => ({ label, href: href(locale, k) })),
@@ -79,19 +73,10 @@ const columns: Array<{ title: string; links: Array<{ label: string; href: string
   },
 ];
 
-const c = facts.company;
-const legalLines = [c.legalName, c.registrationNumber, c.registeredAddress?.[locale], c.jurisdiction?.[locale]].filter(
-  (x): x is string => Boolean(x),
-);
-const office = c.office?.value;
 const year = new Date().getUTCFullYear();
 ---
 
 <footer class="site-footer t-night grain" data-temp="night">
-  <div class="footer-plume" aria-hidden="true">
-    <FeatherField seed="footer" variant="corner" />
-  </div>
-
   <div class="page footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
@@ -128,43 +113,7 @@ const year = new Date().getUTCFullYear();
       }
     </nav>
 
-    {/* Always rendered: the "not a bank" line must show on every page, with or
-         without company facts (the site calls itself a digital bank). */}
-    <section aria-labelledby="footer-company" class="footer-company">
-      <h2 id="footer-company" class="label footer-col-title">
-        {f.companyDetails}
-      </h2>
-      <div class="footer-company-body">
-        {legalLines.length > 0 && <p>{legalLines.join(' · ')}</p>}
-        {facts.licences.map((l) => (
-          <p>
-            {l.licenceType[locale]} · {l.regulator[locale]} · <span class="num">{l.number}</span> · {l.jurisdiction[locale]}
-            {l.registerUrl && (
-              <>
-                {' · '}
-                <a href={l.registerUrl} target="_blank" rel="noopener noreferrer" class="footer-link-inline">
-                  {l.regulator[locale]}
-                  <span class="sr-only">{t.ui.opensNewTab}</span>
-                </a>
-              </>
-            )}
-          </p>
-        ))}
-        {office && (
-          <p class="footer-office">
-            <bdi dir="ltr">{office.address}</bdi>
-            <span aria-hidden="true">{' · '}</span>
-            <a href={`tel:${office.phone.replace(/[^+\d]/g, '')}`} class="footer-link-inline num" dir="ltr">
-              {office.phone}
-            </a>
-          </p>
-        )}
-        {legalLines.length === 0 && facts.licences.length === 0 && (
-          <Gap need="The company name behind Shaheen Money (src/data/facts.ts, company.legalName)." />
-        )}
-        <p class="footer-notbank">{f.notBank}</p>
-      </div>
-    </section>
+    <p class="footer-cities">{f.cities}</p>
 
     <div class="footer-bottom">
       <LocaleSwitch locale={locale} hrefs={localeHrefs} />
@@ -181,22 +130,6 @@ const year = new Date().getUTCFullYear();
     background-color: var(--bg);
     color: var(--fg);
     border-block-start: 1px solid var(--line);
-  }
-  .footer-plume {
-    position: absolute;
-    inset-block-end: 0;
-    inset-inline-end: 0;
-    inline-size: min(40vw, 38rem);
-    aspect-ratio: 1;
-    color: var(--fg);
-    opacity: 0.55;
-    pointer-events: none;
-  }
-  /* On a phone the plume sits under the copyright line: keep it faint. */
-  @media (width < 48rem) {
-    .footer-plume {
-      opacity: 0.28;
-    }
   }
   .footer-inner {
     position: relative;
@@ -287,23 +220,11 @@ const year = new Date().getUTCFullYear();
     text-underline-offset: 0.3em;
   }
 
-  .footer-company {
+  .footer-cities {
     padding-block-start: 2rem;
     border-block-start: 1px solid var(--line);
-  }
-  .footer-company-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
     font-size: var(--text-body-s);
     color: var(--fg-2);
-  }
-  .footer-link-inline {
-    color: var(--fg);
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
-    text-decoration-color: var(--line-strong);
   }
 
   .footer-bottom {

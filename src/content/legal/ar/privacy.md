@@ -1,172 +1,219 @@
 ---
-title: 'Privacy Policy'
-version: '2.0'
-effectiveFrom: 2026-08-01
-status: draft  # legal review: add the data controller and legal bases, then set approved
+title: 'سياسة الخصوصية'
+version: '3.0'
+effectiveFrom: 2026-12-18
+status: draft  # pending legal review before it is marked approved
 ---
-Version 2.0
+الإصدار 3.0
 
-Effective Date: August 1, 2026
+تاريخ السريان: 18 كانون الأول/ديسمبر 2026
 
-This Privacy Policy describes how Bankey LLC, doing business as Shaheen Money ("Shaheen Money," "we," "our," or "us"), collects, uses, shares, stores, and protects personal information when you use the Shaheen Money mobile application, website, APIs, and related services (collectively, the "Services").
+توضّح سياسة الخصوصية هذه كيف تجمع شركة Bankey LLC، العاملة تحت الاسم التجاري شاهين موني («شاهين موني» أو «نحن»)، المعلوماتِ الشخصية وتستخدمها وتشاركها وتخزّنها وتحميها عند استخدامك تطبيق شاهين موني والموقع الإلكتروني وواجهات البرمجة (APIs) والخدمات المرتبطة بها (ويُشار إليها مجتمعةً بـ«الخدمات»).
 
-Your privacy is important to us. We are committed to protecting your personal information and being transparent about how it is collected and used.
+تمنحك شاهين موني حساباً واحداً آمناً وعالمياً بالدولار الرقمي: تستقبل فيه الأموال من الخارج، وتسحبها نقداً من أحد مواقع MoneyGram القريبة منك، وتدفع بها أو ترسلها. وشاهين موني شركة تقنية مالية، وليست بنكاً. وحسابك ذاتي الحفظ: فنحن لا نحتفظ بأموالك أبداً، ويبقى رصيدك تحت سيطرتك.
 
-By using the Services, you acknowledge that you have read and understood this Privacy Policy.
+كتبنا هذه السياسة لتُقرأ، لا لتُتجاوَز. فهي تبيّن ما نجمعه، ولماذا نجمعه، ومع من نشاركه، والخيارات المتاحة لك.
 
-## Table of Contents
+باستخدامك الخدمات، فإنك تقرّ بأنك قرأت سياسة الخصوصية هذه وفهمتها.
 
-1. [Scope](#scope)
-2. [Information We Collect](#information-collected)
-3. [How We Use Information](#how-we-use)
-4. [Blockchain Information](#blockchain)
-5. [Third-Party Service Providers](#third-party-providers)
+## 1. نطاق السياسة
 
-## 1. Scope
+تسري سياسة الخصوصية هذه على كل من يستخدم الخدمات، ومنهم:
 
-This Privacy Policy applies to all users of the Shaheen Money platform, including:
+- مستخدمو تطبيق شاهين موني؛
+- زوّار موقعنا الإلكتروني shaheen.money؛
+- الشركات وعملاء واجهات البرمجة؛
+- كل من يتواصل معنا، سواء عبر موقعنا الإلكتروني أو البريد الإلكتروني أو خدمة العملاء.
 
-- Mobile application users
-- Website visitors
-- Business customers
-- Merchant users
-- Connector Network participants
-- API customers
-- Individuals interacting with our customer support
+ولا تشمل هذه السياسة المعلوماتِ التي يجمعها منك مباشرةً مقدّمو الخدمات الخارجيون المستقلون وفق سياسات الخصوصية الخاصة بهم. ويوضّح البند 6 دور هؤلاء المقدّمين.
 
-This Privacy Policy does not apply to information collected directly by independent Third-Party Providers, including regulated financial institutions, payment processors, identity verification providers, or other partners operating under their own privacy policies.
+## 2. المعلومات التي نجمعها
 
-## 2. Information We Collect
+تتوقف المعلومات التي نجمعها على طريقة استخدامك للخدمات. ولا نجمع إلا ما نحتاجه بصورة معقولة للأغراض الواردة في البند 3.
 
-The information we collect depends on how you use the Services.
+### المعلومات التي تقدّمها لنا
 
-### Information You Provide
+عند إنشاء حساب، قد نجمع:
 
-When creating an account, we may collect:
+- اسمك الكامل؛
+- عنوان بريدك الإلكتروني؛
+- رقم هاتفك المحمول؛
+- بلد إقامتك؛
+- لغتك المفضّلة؛
+- صورة الملف الشخصي، إن اخترت إضافتها.
 
-- Full name
-- Email address
-- Mobile phone number
-- Country of residence
-- Preferred language
-- Profile photo (optional)
+وقد تطلب بعض الخدمات معلوماتٍ إضافية حين يقتضي القانون ذلك، أو حين يحتاجها أحد مقدّمي الخدمات الخارجيين المستقلين لتقديم خدمته لك، ومن ذلك التحقق من هويتك قبل استلام مبلغ نقدي.
 
-Certain Services may request additional information when required by applicable law or by an independent Third-Party Provider.
+### حسابك ورصيدك
 
-### Wallet Information
+حسابك في شاهين موني ذاتي الحفظ. ولكي نعرض لك حسابك وننفّذ تعليماتك، قد نربطه بما يلي:
 
-When you create a wallet, we may associate your account with:
+- عنوان محفظتك العام أو عناوينها؛
+- شبكات البلوكتشين التي يستخدمها حسابك؛
+- تفضيلات حسابك؛
+- سجل معاملاتك كما يظهر في التطبيق.
 
-- Public wallet address(es)
-- Supported blockchain networks
-- Wallet preferences
-- Transaction history displayed within the application
+ولا نجمع مفاتيحك الخاصة ولا عبارة الاسترداد السرية ولا أي بيانات اعتماد أخرى تمنح سيطرةً مباشرة على حسابك، ولا نخزّنها، إلا إذا اخترت استخدام ميزة استرداد اختيارية تتطلب صراحةً معلوماتِ نسخٍ احتياطي محدودة ومشفّرة.
 
-Shaheen Money does not collect or store your private keys, secret recovery phrase, or other credentials that provide direct control over your self-custody wallet, except where you voluntarily use an optional recovery feature that expressly requires limited encrypted backup information.
+### معلومات عن جهازك
 
-### Device Information
+حفاظاً على أمان الخدمات وموثوقيتها، قد نجمع تلقائياً معلومات تقنية مثل:
 
-To improve security and reliability, we may automatically collect technical information such as:
+- نوع الجهاز ونظام التشغيل؛
+- إصدار التطبيق؛
+- إعدادات اللغة والمنطقة الزمنية؛
+- معرّفات الجهاز؛
+- عنوان IP؛
+- تقارير الأعطال؛
+- سجلات الأمان.
 
-- Device type
-- Operating system
-- App version
-- Language settings
-- Device identifiers
-- IP address
-- Time zone
-- Crash reports
-- Security logs
+وتساعدنا هذه المعلومات على تشخيص المشكلات التقنية، وحماية حسابك، ومنع الاحتيال، وتحسين الخدمات.
 
-This information helps us diagnose technical issues, prevent fraud, and improve the Services.
+### طريقة استخدامك للخدمات
 
-### Usage Information
+قد نجمع معلومات عن تفاعلك مع الخدمات، ومنها:
 
-We may collect information regarding how you interact with the Services, including:
+- الميزات التي تستخدمها والشاشات التي تتصفّحها؛
+- مدة الجلسة؛
+- المعاملات التي تطلبها؛
+- نشاط تسجيل الدخول؛
+- تفضيلات الإشعارات؛
+- محادثاتك مع خدمة العملاء.
 
-- Features accessed
-- Screens viewed
-- Session duration
-- Transaction requests
-- Login activity
-- Customer support interactions
-- Notification preferences
+### الموقع الجغرافي
 
-We use this information to improve user experience and platform performance.
+بإذنٍ منك، قد نجمع موقعك التقريبي أو الدقيق من أجل:
 
-### Location Information
+- عرض أقرب مواقع MoneyGram إليك لتسحب أموالك نقداً؛
+- المساعدة في كشف الاحتيال ومنعه؛
+- دعم الامتثال التنظيمي حيثما ينطبق.
 
-With your permission, we may collect approximate or precise location information to:
+ويمكنك إيقاف الوصول إلى الموقع في أي وقت من إعدادات جهازك. وقد تعمل بعض الميزات حينها بكفاءة أقل أو لا تعمل إطلاقاً، ومنها البحث عن أقرب موقع لـ MoneyGram.
 
-- locate nearby Connectors;
-- display participating merchants;
-- improve fraud detection;
-- support regulatory compliance where applicable.
+### عند تواصلك معنا
 
-You may disable location permissions through your device settings, although certain features may become unavailable.
+عندما تراسلنا عبر نموذج على موقعنا الإلكتروني أو عبر البريد الإلكتروني أو خدمة العملاء، نتلقّى ما ترسله، وهو عادةً اسمك وبيانات التواصل معك ورسالتك. وإذا تواصلت معنا نيابةً عن شركة، فإننا نتلقّى أيضاً ما تختار مشاركته من بيانات الشركة، مثل اسمها وبلدها.
 
-## 3. How We Use Information
+## 3. كيف نستخدم المعلومات
 
-We use personal information to:
+نستخدم المعلومات الشخصية من أجل:
 
-- provide and maintain the Services;
-- create and manage user accounts;
-- facilitate blockchain transactions;
-- connect users with participating merchants and Connectors;
-- improve platform performance;
-- authenticate users;
-- secure user accounts;
-- detect and prevent fraud;
-- respond to customer support requests;
-- communicate service updates;
-- comply with applicable legal obligations;
-- develop new products and features.
+- فتح حسابك وتشغيله وصيانته؛
+- تنفيذ تعليماتك، مثل استقبال الأموال وإرسالها والدفع بها؛
+- مساعدتك على سحب أموالك نقداً من أحد مواقع MoneyGram؛
+- التحقق من أنك أنت من يسجّل الدخول فعلاً؛
+- الحفاظ على أمان حسابك والخدمات؛
+- كشف الاحتيال وإساءة الاستخدام ومنعهما والتحقيق فيهما؛
+- الرد على أسئلتك وطلبات الدعم؛
+- إبلاغك بالتغييرات التي تطرأ على الخدمات وعلى حسابك؛
+- الوفاء بالتزاماتنا القانونية والتنظيمية؛
+- فهم طريقة استخدام الخدمات، وإصلاح المشكلات، وتطوير ميزات جديدة.
 
-We process only the information reasonably necessary for these purposes.
+ولا نعالج إلا المعلومات اللازمة بصورة معقولة لهذه الأغراض.
 
-## 4. Blockchain Information
+## 4. الاستقبال والإرسال والسحب النقدي
 
-Blockchain networks are public and decentralized.
+### استقبال الأموال وإرسالها
 
-Transactions conducted on supported blockchain networks may be permanently recorded on public ledgers that are not controlled by Shaheen Money.
+عندما تُرسَل إليك أموال أو ترسل أموالاً إلى شخص آخر، نعالج التفاصيل اللازمة لإتمام المعاملة: المرسِل أو المستلِم، والمبلغ، والوقت، والرقم المرجعي للمعاملة.
 
-Information visible on public blockchains may include:
+### السحب النقدي من MoneyGram
 
-- wallet addresses;
-- transaction amounts;
-- timestamps;
-- transaction hashes;
-- blockchain metadata.
+تقدّم MoneyGram خدمة الاستلام النقدي بوصفها مقدّم خدمات خارجياً مستقلاً. وعندما تختار سحب أموالك نقداً، لا نشارك مع MoneyGram إلا ما تحتاجه لتسليمك المبلغ، مثل اسمك والمبلغ والرقم المرجعي للمعاملة. وقد تطلب منك MoneyGram إبراز وثيقة هوية عند الاستلام، وتعالج تلك المعلومات وفق سياسة الخصوصية الخاصة بها والتزاماتها القانونية.
 
-Shaheen Money cannot modify, delete, or erase information recorded on public blockchain networks.
+## 5. معلومات البلوكتشين
 
-Users should understand that blockchain transactions may remain publicly accessible indefinitely.
+تنتقل الدولارات الرقمية على شبكات بلوكتشين عامة، ومنها شبكة Stellar. وهذه الشبكات عامة ولا مركزية، ولا تتحكم فيها شاهين موني.
 
-## 5. Third-Party Service Providers
+وقد تُسجَّل المعاملة على البلوكتشين العام تسجيلاً دائماً. وقد تتضمن المعلومات الظاهرة فيه:
 
-Certain regulated financial services are provided by independent Third-Party Providers.
+- عناوين المحافظ؛
+- مبالغ المعاملات؛
+- الطوابع الزمنية؛
+- معرّفات المعاملات (Hashes)؛
+- بيانات وصفية أخرى خاصة بالبلوكتشين.
 
-These services may include:
+ولا تستطيع شاهين موني تعديل المعلومات المسجّلة على البلوكتشين العام أو حذفها أو محوها. ويُرجى مراعاة أن معاملات البلوكتشين قد تبقى ظاهرةً للعموم إلى أجل غير مسمّى.
 
-- identity verification;
-- fiat deposits;
-- bank transfers;
-- debit card funding;
-- cash pickup;
-- cash withdrawals;
-- business onboarding;
-- payment processing;
-- settlement services;
-- compliance screening.
+## 6. مقدّمو الخدمات الخارجيون
 
-When you choose to use these services, the applicable Third-Party Provider may collect personal information directly from you in accordance with its own privacy policy and legal obligations.
+يقدّم بعضَ الخدمات المالية الخاضعة للتنظيم في شاهين موني مقدّمو خدمات خارجيون مستقلون. ومن شركائنا MoneyGram و OwlPay و Stellar.
 
-Depending on the service selected, Shaheen Money may share only the information reasonably necessary to facilitate your request, such as:
+وقد تشمل هذه الخدمات:
 
-- your name;
-- contact information;
-- wallet address;
-- transaction details;
-- other information required to complete the requested service.
+- التحقق من الهوية؛
+- الاستلام النقدي من مواقع MoneyGram؛
+- الإيداعات والتحويلات وتمويل البطاقات؛
+- معالجة المدفوعات وتسويتها؛
+- فحوص الامتثال؛
+- إعداد حسابات الشركات.
 
-Shaheen Money does not control the privacy practices of independent Third-Party Providers. We encourage you to review their privacy policies before using their services.
+وعند استخدامك إحدى هذه الخدمات، قد يجمع مقدّم الخدمة الخارجي معلوماتٍ شخصية منك مباشرةً وفق سياسة الخصوصية الخاصة به والتزاماته القانونية. وبحسب الخدمة، قد نشارك فقط المعلومات اللازمة بصورة معقولة لإتمام طلبك، مثل:
+
+- اسمك؛
+- بيانات التواصل معك؛
+- عنوان محفظتك؛
+- تفاصيل المعاملة؛
+- أي معلومات أخرى يحتاجها مقدّم الخدمة لإتمام الخدمة التي طلبتها.
+
+ولا نتحكم في ممارسات الخصوصية لدى مقدّمي الخدمات الخارجيين المستقلين، ونشجّعك على قراءة سياسات الخصوصية الخاصة بهم قبل استخدام خدماتهم.
+
+## 7. كيف نشارك المعلومات
+
+فضلاً عن مقدّمي الخدمات الخارجيين المذكورين في البند 6، لا نشارك المعلومات الشخصية إلا:
+
+- مع الشركات التي تساعدنا في تشغيل الخدمات نيابةً عنا، مثل الاستضافة والاتصالات وخدمة العملاء، ولهذا الغرض وحده؛
+- حين يقتضي القانون ذلك، أو استجابةً لطلب قانوني صحيح؛
+- حين يلزم ذلك لحماية حقوق مستخدمينا أو الجمهور أو شاهين موني أو سلامتهم أو أمنهم، ومن ذلك منع الاحتيال؛
+- بموافقتك، أو بناءً على توجيهك.
+
+## 8. موقعنا الإلكتروني
+
+لا يضع موقعنا الإلكتروني shaheen.money ملفات تعريف الارتباط، ولا يستخدم أدوات تتبّع إعلانية. وإذا قِسنا طريقة استخدام الموقع، فإننا نفعل ذلك بأداة تحليلات تحترم الخصوصية، لا تضع ملفات تعريف الارتباط ولا تتتبّعك عبر المواقع الأخرى. وقد تستخدم نماذج موقعنا فحصاً لمكافحة الرسائل المزعجة عند إرسالها، وذلك فقط للتمييز بين الأشخاص والاستخدام الآلي المسيء.
+
+وتجد التفاصيل في [سياسة ملفات تعريف الارتباط](/ar/legal/cookies).
+
+## 9. كيف نحمي المعلومات
+
+نستخدم تدابير تقنية وتنظيمية مصمَّمة لحماية المعلومات الشخصية من الفقدان وسوء الاستخدام والوصول أو الإفصاح أو التعديل غير المصرّح به.
+
+ولأن حسابك ذاتي الحفظ، فإن جزءاً من أمانه بين يديك. أبقِ جهازك مقفلاً، واحفظ معلومات الاسترداد الخاصة بك سرّاً، ولا تشاركها مع أحد، حتى مع من يدّعي أنه يعمل لدى شاهين موني. ولن نطلب منك أبداً مفاتيحك الخاصة أو عبارة الاسترداد السرية.
+
+ولا توجد وسيلة نقل أو تخزين آمنة تماماً، ولذلك لا يمكننا ضمان الأمان المطلق.
+
+## 10. مدة الاحتفاظ بالمعلومات
+
+نحتفظ بالمعلومات الشخصية ما دام حسابك مفتوحاً، ثم لا نحتفظ بها بعد ذلك إلا للمدة التي نحتاجها للأغراض الواردة في هذه السياسة، ومنها الوفاء بالتزاماتنا القانونية والتنظيمية والمحاسبية وتسوية النزاعات. أما المعلومات المسجّلة على البلوكتشين العام فلا يمكن إزالتها (انظر البند 5).
+
+## 11. نقل المعلومات دولياً
+
+تنقل شاهين موني الأموال عبر الحدود، وتُقدَّم الخدمات في أكثر من بلد. ولذلك قد تُعالَج معلوماتك في بلدان غير البلد الذي تقيم فيه، وقد تختلف فيها قواعد حماية البيانات. وعندما ننقل المعلومات، نتخذ خطواتٍ مصمَّمة للحفاظ على حمايتها على النحو الذي تبيّنه هذه السياسة.
+
+## 12. خياراتك وحقوقك
+
+بحسب مكان إقامتك، قد يحقّ لك:
+
+- طلب نسخة من المعلومات الشخصية التي نحتفظ بها عنك؛
+- طلب تصحيح المعلومات غير الصحيحة أو غير المكتملة؛
+- طلب حذف معلوماتك، مع مراعاة ما يلزمنا القانون بالاحتفاظ به وما هو مسجّل على البلوكتشين العام؛
+- الاعتراض على بعض استخدامات معلوماتك أو طلب تقييدها؛
+- سحب موافقةٍ سبق أن منحتنا إياها.
+
+ويمكنك أيضاً:
+
+- تشغيل الوصول إلى الموقع والإشعارات أو إيقافهما من إعدادات جهازك؛
+- تحديث بيانات حسابك من التطبيق.
+
+ولتقديم طلب، راسلنا على [hello@shaheen.money](mailto:hello@shaheen.money). وقد نحتاج إلى التحقق من هويتك قبل تنفيذ الطلب.
+
+## 13. الأطفال
+
+الخدمات غير موجّهة لمن هم دون 18 عاماً، أو دون سن الرشد القانوني في بلد إقامتهم. ولا نجمع عن علمٍ معلوماتٍ شخصية من الأطفال. وإذا كنت تعتقد أن طفلاً قدّم لنا معلومات شخصية، فيُرجى التواصل معنا وسنتخذ الإجراءات المناسبة.
+
+## 14. التغييرات على هذه السياسة
+
+قد نحدّث سياسة الخصوصية هذه مع تطوّر الخدمات أو بحسب ما يقتضيه القانون. ويحمل كل إصدار رقماً وتاريخ سريان في أعلى هذه الصفحة. وإذا أجرينا تغييراً جوهرياً، فسنبلغك به عبر التطبيق أو بوسيلة مناسبة أخرى قبل سريانه.
+
+## 15. تواصل معنا
+
+إذا كان لديك سؤال عن سياسة الخصوصية هذه أو عن طريقة تعاملنا مع معلوماتك، فراسلنا على [hello@shaheen.money](mailto:hello@shaheen.money) أو عبر [صفحة التواصل](/ar/contact).

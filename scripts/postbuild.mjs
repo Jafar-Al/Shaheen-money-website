@@ -33,7 +33,7 @@ const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, (ch) => `\\${ch}`);
 const routes = (config.routes ?? [])
   .filter((r) => r.__source !== marker)
   // Astro's per-page CSP routes are plain pathnames, added after Vercel's
-  // route normalisation. Anchor them so "/en" cannot match "/en/blog", and
+  // route normalisation. Anchor them so "/en" cannot match "/en/about", and
   // accept the trailing-slash form so "/en/" gets the same policy.
   .map((r) => {
     if (!r.headers?.['content-security-policy'] || !r.src || r.src.startsWith('^')) return r;

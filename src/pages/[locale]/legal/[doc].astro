@@ -50,7 +50,7 @@ const toc = (rendered?.headings ?? [])
   description={t.descriptions[doc]}
   noindex={!entry}
 >
-  <PageHero locale={locale} title={title} crumbs={[{ label: f.legal }, { label: title }]} seed={`legal-${doc}`} size="m">
+  <PageHero locale={locale} title={title} crumbs={[{ label: f.legal }, { label: title }]} size="m">
     {
       entry && (
         <p class="micro legal-meta">
@@ -101,7 +101,7 @@ const toc = (rendered?.headings ?? [])
                 </p>
               </Slip>
               <Gap
-                need={`${titles[doc]} (${locale}). Migrate the current document with \`npm run import:legacy\`.`}
+                need={`${titles[doc]} (${locale}).`}
                 where={`src/content/legal/${locale}/${doc}.md`}
               />
             </div>

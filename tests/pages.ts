@@ -7,8 +7,6 @@ export const allPaths = locales.flatMap((locale) => Object.values(pages).map((pa
 export const keyPaths = [
   '/en',
   '/ar',
-  '/en/business',
-  '/ar/business/apply',
   '/en/media',
   '/ar/about',
   '/ar/security',

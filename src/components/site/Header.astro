@@ -30,13 +30,11 @@ interface Props {
 const { locale, localeHrefs, temp = 'paper' } = Astro.props;
 const t = common[locale].nav;
 const current = pathWithoutLocale(Astro.url.pathname);
-/** `/business/apply` keeps Business marked as the current section. */
+/** A page under a section (e.g. `/media/pitch-deck`) keeps that section marked. */
 const isWithin = (key: PageKey) => current === pages[key] || current.startsWith(`${pages[key]}/`);
 
 const links: Array<{ key: PageKey; label: string; desc: string }> = [
   { key: 'about', label: t.about.title, desc: t.about.desc },
-  { key: 'business', label: t.business.title, desc: t.business.desc },
-  { key: 'blog', label: t.blog.title, desc: t.blog.desc },
   { key: 'contact', label: t.contact.title, desc: t.contact.desc },
 ];
 ---

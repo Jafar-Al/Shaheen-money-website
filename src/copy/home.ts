@@ -21,7 +21,7 @@ import { defineCopy } from './define';
  * not "without limits": there is no "no limits" claim anywhere.
  *
  * One idea per section, a sentence or two each. Anything longer lives on
- * its own page (About, Business, Security).
+ * its own page (About, Security).
  *
  * The sections marked (was …) carry the content of pages the site no longer
  * has. Their URLs still resolve (src/config/redirects.mjs).
@@ -35,16 +35,18 @@ export const home = defineCopy({
     },
     hero: {
       title: ['A digital dollar account,', 'without borders.'],
+      /* The one-paragraph summary, for the company profile and the pitch deck. */
       subtitle:
         'Your digital bank in dollars: one secure, global account. Receive money from abroad instantly and for free, cash it out at a MoneyGram near you, and pay or send anywhere for free.',
+      /* What the account does, three lines in this order, under the headline. */
+      points: ['Receive global payments instantly', 'Cash out locally with MoneyGram', 'Send money across borders for free'],
       /* The one call to action. The button still goes to the right
          store for the device; the account itself is opened in the app. */
-      cta: 'Open your account',
+      cta: 'Open your free account today',
       explore: 'How it works',
       evidence: {
         countries: (n: string) => `Live in ${n} countries`,
         minCashOut: (amount: string) => `Cash out from ${amount}`,
-        connectors: (n: string) => `${n} Connectors`,
         noFxMargin: 'No hidden exchange-rate margin',
         /* Only shown while the fee schedule (facts.pricing.schedule) says so. */
         noFees: 'No fees to receive, pay or send',
@@ -53,7 +55,7 @@ export const home = defineCopy({
     /* was /how-it-works */
     steps: {
       label: 'How it works',
-      title: 'Four steps, *one account.*',
+      title: 'Four steps, *one app.*',
       lead: 'From money arriving from abroad to cash in your hand. You choose where to stop.',
       items: [
         { title: 'Receive', body: 'Money comes from family, a client or an employer abroad, instantly and for free, and shows in your balance.' },
@@ -100,12 +102,12 @@ export const home = defineCopy({
         stages: ['Balance', 'Withdraw', 'Transfer', 'MoneyGram', 'Ready'],
       },
     },
-    /* The "Powered by" strip's label: Stellar, MoneyGram, OwlPay. */
+    /* The "Powered by" strip's label: Stellar, MoneyGram, OwlPay. It stays
+       in English on the Arabic pages too. */
     partners: {
       label: 'Powered by',
     },
-    /* was /cash-out. At home, cash is collected through MoneyGram; the
-       Connector path lives under network.merchant and on the business page. */
+    /* was /cash-out. Cash is always collected at a MoneyGram location. */
     cashOut: {
       label: 'The last step',
       title: 'From the app to *cash in hand.*',
@@ -137,21 +139,16 @@ export const home = defineCopy({
     },
     network: {
       label: 'The network',
-      title: 'Cities apart. *Connected* by Shaheen.',
+      title: 'Money without *borders.*',
       lead:
-        'One secure, global account takes money from the city where someone earns to the town where their family lives. A MoneyGram location or a Connector near home hands it over as cash.',
-      caption: 'Example corridors. Ask us about your country and we will tell you what is available today.',
-      figures: (connectors: string, countries: string, month: string) =>
-        `As of ${month}, ${connectors} active Connectors across ${countries} countries.`,
-      coverageCta: 'Ask about your country',
-      globeLabel: 'Globe showing example money corridors between cities',
-      merchant: {
-        label: 'For shop owners',
-        title: 'Run a shop? Become a Connector.',
-        body: 'Give your neighborhood a place to cash out, and earn on every transaction you handle.',
-        commission: (pct: string) => `Earn ${pct} on every cash-out.`,
-        cta: 'Become a Connector',
-      },
+        'One secure, global account connects the city where you earn to the town where your family lives. Money moves between them instantly and with no fees.',
+      points: [
+        { title: 'Send', body: 'Send dollars to anyone with Shaheen Money, instantly and with no fees.' },
+        { title: 'Receive', body: 'Money from abroad lands in your digital dollar account, free to receive.' },
+        { title: 'Cash out', body: 'Collect it as cash at a MoneyGram location near you.', partner: 'moneygram' as const },
+      ],
+      figures: (countries: string, month: string) => `As of ${month}, live in ${countries} countries.`,
+      globeLabel: 'Globe showing cities connected by Shaheen Money',
     },
     proof: {
       label: 'In their words',
@@ -187,11 +184,6 @@ export const home = defineCopy({
           link: 'contact' as const,
         },
         {
-          q: 'How do I become a Connector?',
-          a: 'Apply online from the business page. Our team reviews every application and contacts you on the number you give us.',
-          link: 'business' as const,
-        },
-        {
           q: 'Something went wrong with a transfer. What do I do?',
           a: 'Contact us and choose “Help with my account or a transfer”. Include the transaction reference from the app. Never send your password or PIN.',
           link: 'contact' as const,
@@ -207,7 +199,7 @@ export const home = defineCopy({
      * The cash-pickup slip on the Cash out section: a withdrawal at a
      * MoneyGram location. The screens follow the app's screenshots; the
      * amount, the code, the stamp and the place in the toast are an example,
-     * and the slip is stamped "Illustrative": it shows what the app does,
+     * and the hint under it says so: it shows what the app does,
      * never what anyone holds. Keep every value here an example.
      */
     app: {
@@ -237,28 +229,28 @@ export const home = defineCopy({
     meta: {
       title: 'شاهين موني | حساب بالدولار الرقمي، بلا حدود',
       description:
-        'بنكك الرقمي بالدولار. استقبل مصاريك من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
+        'بنكك الرقمي بالدولار. استقبل أموالك من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
     },
     hero: {
       title: ['حساب بالدولار الرقمي،', 'بلا حدود.'],
       subtitle:
-        'بنكك الرقمي بالدولار: حساب واحد آمن وعالمي. استقبل مصاريك من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
-      cta: 'افتح حسابك',
+        'بنكك الرقمي بالدولار: حساب واحد آمن وعالمي. استقبل أموالك من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
+      points: ['استقبل دفعات من كل العالم فوراً', 'اسحب كاش محلياً مع MoneyGram', 'أرسل الأموال عبر الحدود بلا رسوم'],
+      cta: 'افتح حسابك المجاني اليوم',
       explore: 'كيف بيشتغل',
       evidence: {
         countries: (n: string) => `متوفر في ${n} دولة`,
         minCashOut: (amount: string) => `سحب كاش ابتداءً من ${amount}`,
-        connectors: (n: string) => `${n} موصّل`,
         noFxMargin: 'بدون هامش مخفي على سعر الصرف',
         noFees: 'بدون رسوم على الاستقبال والدفع والإرسال',
       },
     },
     steps: {
       label: 'كيف بيشتغل',
-      title: 'أربع خطوات، *حساب واحد.*',
-      lead: 'من مصاري بتوصلك من برّا لكاش بإيدك، وإنت بتقرر وين بدك توقف.',
+      title: 'أربع خطوات، *تطبيق واحد.*',
+      lead: 'من أموال بتوصلك من برّا لكاش بإيدك، وإنت بتقرر وين بدك توقف.',
       items: [
-        { title: 'استقبل', body: 'بتوصلك المصاري من أهلك أو عميل أو شغلك برّا، فوراً وبدون رسوم، وبتظهر برصيدك.' },
+        { title: 'استقبل', body: 'بتوصلك الأموال من أهلك أو عميل أو شغلك برّا، فوراً وبدون رسوم، وبتظهر برصيدك.' },
         { title: 'احتفظ بالدولار', body: 'حسابك بالدولار الرقمي، مش بعملتك المحلية، وإنت بتقرر إمتى تستخدمه.' },
         { title: 'ادفع أو ابعت', body: 'ادفع أو ابعت لأي مكان، بدون حدود وبدون رسوم، مباشرة من التطبيق.' },
         { title: 'اسحب كاش', body: 'اطلب الكاش من التطبيق واستلمه من فرع MoneyGram قريب منك.', partner: 'moneygram' as const },
@@ -273,7 +265,7 @@ export const home = defineCopy({
     pickup: {
       badge: 'سحب كاش مع MoneyGram',
       title: 'رصيدك *كاش،* وين ما كنت.',
-      lead: 'اسحب من حسابك بشاهين واستلم المصاري كاش من MoneyGram قريب منك. بتبلّش من التطبيق، وبتستلم من الكاونتر.',
+      lead: 'اسحب من حسابك بشاهين واستلم الأموال كاش من MoneyGram قريب منك. بتبلّش من التطبيق، وبتستلم من الكاونتر.',
       steps: [
         { title: 'اختار السحب النقدي', body: 'من تطبيق شاهين، وحطّ المبلغ.' },
         { title: 'بيوصلك رمز السحب', body: 'أول ما تنبعت الحوالة.' },
@@ -294,7 +286,7 @@ export const home = defineCopy({
       },
     },
     partners: {
-      label: 'بدعم من',
+      label: 'Powered by',
     },
     cashOut: {
       label: 'الخطوة الأخيرة',
@@ -305,7 +297,7 @@ export const home = defineCopy({
       steps: [
         { title: 'اطلب الكاش', body: 'اختار المبلغ اللي بدك تسحبه مباشرة من تطبيق شاهين.' },
         { title: 'روح على MoneyGram', body: 'لاقي فرع MoneyGram مشارك قريب منك.' },
-        { title: 'استلم كاشك', body: 'ورّي رمز السحب واستلم مصاريك.' },
+        { title: 'استلم كاشك', body: 'ورّي رمز السحب واستلم أموالك.' },
       ],
       minimum: (amount: string) => `أقل مبلغ للسحب هو ${amount}.`,
     },
@@ -321,21 +313,16 @@ export const home = defineCopy({
     },
     network: {
       label: 'الشبكة',
-      title: 'مدن بعيدة، وشاهين *بيوصلها* ببعض.',
+      title: 'أموال بلا *حدود.*',
       lead:
-        'حساب واحد آمن وعالمي بيوصّل المصاري من المدينة اللي حدا بيشتغل فيها للبلد اللي أهله عايشين فيه، وفرع MoneyGram أو موصّل قريب من البيت بيسلّمها كاش.',
-      caption: 'أمثلة على مسارات التحويل. اسألنا عن بلدك ومنقلك شو المتاح اليوم.',
-      figures: (connectors: string, countries: string, month: string) =>
-        `حتى ${month}: ${connectors} موصّل فعّال في ${countries} دولة.`,
-      coverageCta: 'اسأل عن بلدك',
-      globeLabel: 'كرة أرضية عليها أمثلة لمسارات تحويل الأموال بين المدن',
-      merchant: {
-        label: 'لأصحاب المحلات',
-        title: 'عندك محل؟ صير موصّل.',
-        body: 'خلّي أهل حارتك يسحبوا مصاريهم عندك، واكسب من كل عملية بتنفّذها.',
-        commission: (pct: string) => `اكسب ${pct} من كل عملية سحب.`,
-        cta: 'صير موصّل',
-      },
+        'حساب واحد آمن وعالمي يصل المدينة التي تعمل فيها بالمدينة التي تعيش فيها عائلتك، وتنتقل الأموال بينهما فوراً وبلا رسوم.',
+      points: [
+        { title: 'أرسل', body: 'أرسل الدولارات إلى أي شخص لديه شاهين موني، فوراً وبلا رسوم.' },
+        { title: 'استلم', body: 'تصل الأموال من الخارج إلى حسابك بالدولار الرقمي، واستلامها مجاني.' },
+        { title: 'اسحب نقداً', body: 'استلمها نقداً من أقرب فرع MoneyGram إليك.', partner: 'moneygram' as const },
+      ],
+      figures: (countries: string, month: string) => `حتى ${month}: متوفر في ${countries} دولة.`,
+      globeLabel: 'كرة أرضية عليها مدن يوصلها شاهين موني ببعض',
     },
     proof: {
       label: 'بكلماتهم',
@@ -352,7 +339,7 @@ export const home = defineCopy({
       items: [
         {
           q: 'شو هو شاهين موني؟',
-          a: 'بنكك الرقمي بالدولار على موبايلك: حساب واحد آمن وعالمي بالدولار الرقمي. استقبل المصاري من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
+          a: 'بنكك الرقمي بالدولار على موبايلك: حساب واحد آمن وعالمي بالدولار الرقمي. استقبل الأموال من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
         },
         {
           q: 'شو يعني دولار رقمي؟',
@@ -368,11 +355,6 @@ export const home = defineCopy({
           q: 'بأي دول بيشتغل شاهين موني؟',
           a: 'عم نجهّز قائمة موثّقة بالدول. لحد ما تنشر، اسألنا عن بلدك ومنقلك شو المتاح.',
           link: 'contact' as const,
-        },
-        {
-          q: 'كيف بصير موصّل؟',
-          a: 'قدّم أونلاين من صفحة الأعمال. فريقنا بيراجع كل طلب وبيتواصل معك على الرقم اللي بتعطينا ياه.',
-          link: 'business' as const,
         },
         {
           q: 'صارت مشكلة بتحويل. شو بعمل؟',
@@ -404,7 +386,7 @@ export const home = defineCopy({
       label: 'التطبيق',
       title: 'ابدأ الآن. افتح *حسابك.*',
       lead: 'استقبل من برّا فوراً وبدون رسوم، اسحب كاش من MoneyGram قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
-      steps: ['حمّل التطبيق', 'افتح حسابك', 'استقبل مصاري من برّا'],
+      steps: ['حمّل التطبيق', 'افتح حسابك', 'استقبل أموال من برّا'],
       stepsLabel: 'كيف تبدأ',
     },
   },

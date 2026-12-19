@@ -796,16 +796,14 @@
 }
 
 /* ── Print ────────────────────────────────────────────────────────────── */
+/* A web page printed from the browser: ink on white, no chrome. The two
+   documents (html[data-print], PrintLayout.astro) are designed for paper
+   and print exactly as drawn. */
 @media print {
-  [data-site-header],
-  [data-site-strip],
-  [data-site-footer-nav],
-  [data-art],
-  [data-no-print] {
+  :root:not([data-print]) :is([data-site-header], [data-site-strip], [data-site-footer-nav], [data-art], [data-no-print]) {
     display: none !important;
   }
-  body,
-  .t-night {
+  :root:not([data-print]) :is(body, .t-night) {
     background: #fff !important;
     color: #000 !important;
   }
@@ -814,7 +812,7 @@
     opacity: 1 !important;
     transform: none !important;
   }
-  a[href^='http']::after {
+  :root:not([data-print]) a[href^='http']::after {
     content: ' (' attr(href) ')';
     font-size: 0.8em;
   }

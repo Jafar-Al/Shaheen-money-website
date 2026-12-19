@@ -34,7 +34,7 @@ const last = t.chapters.length - 1;
 ---
 
 <BaseLayout locale={locale} path="/about" title={t.meta.title} description={t.meta.description}>
-  <PageHero locale={locale} title={t.title} lead={t.lead} crumbs={[{ label: common[locale].nav.about.title }]} seed="about" />
+  <PageHero locale={locale} title={t.title} lead={t.lead} crumbs={[{ label: common[locale].nav.about.title }]} />
 
   <section class="t-paper about-story" data-temp="paper" aria-labelledby="story-title">
     <div class="page rhythm">
@@ -150,8 +150,6 @@ const last = t.chapters.length - 1;
 
   <section class="t-paper" data-temp="paper">
     <div class="page about-links">
-      <TextLink href={href(locale, 'blog')} size="lg">{t.blogCta}</TextLink>
-      <TextLink href={href(locale, 'business')} size="lg">{t.businessCta}</TextLink>
       <TextLink href={href(locale, 'contact')} size="lg">{t.contactCta}</TextLink>
     </div>
   </section>

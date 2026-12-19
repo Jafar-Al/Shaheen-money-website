@@ -7,7 +7,7 @@ import Button from '../../components/ui/Button.astro';
 import IndexRow from '../../components/ui/IndexRow.astro';
 import Icon from '../../components/ui/Icon.astro';
 import Device from '../../components/app/Device.astro';
-import { media } from '../../copy/business';
+import { media } from '../../copy/media';
 import { common } from '../../copy/common';
 import { brand, contact } from '../../config/site';
 import { facts } from '../../data/facts';
@@ -31,7 +31,7 @@ const founder = facts.team[0];
 ---
 
 <BaseLayout locale={locale} path="/media" title={t.meta.title} description={t.meta.description} bothScripts>
-  <PageHero locale={locale} title={t.title} lead={t.lead} crumbs={[{ label: common[locale].nav.media }]} seed="media" />
+  <PageHero locale={locale} title={t.title} lead={t.lead} crumbs={[{ label: common[locale].nav.media }]} />
 
   <!-- 1. The documents and the film: what most people come for. -->
   <section class="t-night grain m-sec" data-temp="night" aria-labelledby="docs-title">

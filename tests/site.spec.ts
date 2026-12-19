@@ -64,12 +64,12 @@ test('security headers on pages', async ({ request }) => {
 
 // ── Locale switching keeps the page ─────────────────────────
 test('language switch keeps the current page', async ({ page }) => {
-  await page.goto('/en/business');
+  await page.goto('/en/about');
   await page.locator('footer a[hreflang="ar"]').click();
-  await expect(page).toHaveURL(/\/ar\/business$/);
+  await expect(page).toHaveURL(/\/ar\/about$/);
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.locator('footer a[hreflang="en"]').click();
-  await expect(page).toHaveURL(/\/en\/business$/);
+  await expect(page).toHaveURL(/\/en\/about$/);
 });
 
 test('the Arabic logo stays in Arabic', async ({ page }) => {
@@ -101,21 +101,21 @@ test('mobile menu: opens, traps focus, closes on Escape and returns focus', asyn
   await expect(toggle).toBeFocused();
 });
 
-test('the desktop navigation is four plain links, reachable with the keyboard', async ({ page }) => {
+test('the desktop navigation is two plain links, reachable with the keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en/security');
   const nav = page.locator('header nav[data-nav="desktop"]');
-  await expect(nav.locator('a')).toHaveCount(4);
+  await expect(nav.locator('a')).toHaveCount(2);
   // No disclosure buttons left in the header navigation to open or trap focus.
   await expect(nav.locator('button')).toHaveCount(0);
-  await nav.getByRole('link', { name: 'Business' }).click();
-  await expect(page).toHaveURL(/\/en\/business$/);
+  await nav.getByRole('link', { name: 'About' }).click();
+  await expect(page).toHaveURL(/\/en\/about$/);
 });
 
 test('the current section is marked on a sub-page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/en/business/apply');
-  await expect(page.locator('header nav[data-nav="desktop"] a[aria-current="page"]')).toHaveText('Business');
+  await page.goto('/en/contact/sent');
+  await expect(page.locator('header nav[data-nav="desktop"] a[aria-current="page"]')).toHaveText('Contact');
 });
 
 // ── One download button that knows the device ───────────────────────────
@@ -149,7 +149,7 @@ test.describe('on an iPhone', () => {
     for (let i = 0; i < count; i++) {
       await expect(links.nth(i)).toHaveAttribute('href', /^https:\/\/apps\.apple\.com\//);
     }
-    await expect(page.locator(HERO_DOWNLOAD)).toHaveText(/^\s*Open your account\s*$/);
+    await expect(page.locator(HERO_DOWNLOAD)).toHaveText(/^\s*Open your free account today\s*$/);
     await expect(page.locator('html')).toHaveAttribute('data-platform', 'ios');
   });
 });
@@ -177,7 +177,7 @@ test.describe('on an Android phone', () => {
       }
       await expect(page.locator('html')).toHaveAttribute('data-platform', 'android');
       // The same plain label as everywhere else: the button never says Android.
-      await expect(page.locator(HERO_DOWNLOAD)).toHaveText(path === '/en' ? /^\s*Open your account\s*$/ : /^\s*افتح حسابك\s*$/);
+      await expect(page.locator(HERO_DOWNLOAD)).toHaveText(path === '/en' ? /^\s*Open your free account today\s*$/ : /^\s*افتح حسابك المجاني اليوم\s*$/);
     }
   });
 });
@@ -264,7 +264,7 @@ test.describe('the button reads the same on every device', () => {
       expect(labels.length).toBeGreaterThan(0);
       // Every control (the header's "Get the app" included) is platform-free.
       for (const label of labels) expect(label, 'a download control names a platform').not.toMatch(/iphone|android|ipad|app store|google play/i);
-      await expect(page.locator(HERO_DOWNLOAD)).toHaveText(/^\s*Open your account\s*$/);
+      await expect(page.locator(HERO_DOWNLOAD)).toHaveText(/^\s*Open your free account today\s*$/);
       await context.close();
     });
   }
@@ -310,16 +310,16 @@ test('the edge sends /download to the right store by user agent', async ({ playw
 });
 
 // ── The main pages are all there, and linked ─────────────
-test('the five pages are in the menu; Media and both documents are one click on', async ({ page }) => {
+test('the main pages are in the menu; Media and both documents are one click on', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en');
   const nav = page.locator('header nav').first();
-  for (const name of ['About', 'Business', 'Blog', 'Contact']) {
+  for (const name of ['About', 'Contact']) {
     await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
   }
   // The home page is the logo.
   await expect(page.locator('header a[href="/en"]').first()).toBeVisible();
-  for (const path of ['/en/about', '/en/business', '/en/blog', '/en/contact', '/en/media', '/ar/about', '/ar/business', '/ar/blog', '/ar/contact', '/ar/media']) {
+  for (const path of ['/en/about', '/en/contact', '/en/media', '/ar/about', '/ar/contact', '/ar/media']) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
   }
@@ -395,17 +395,34 @@ test('the hero atlas is hidden from assistive technology and still under reduced
   expect(running).toBe(0);
 });
 
-// ── The Arab capitals around Amman: named in the page's language ─────────
+// ── The capitals around Amman: named in the page's language ──────────────
 const CAPITALS = {
   en: ['Damascus', 'Beirut', 'Amman', 'Jerusalem', 'Cairo', 'Riyadh', 'Doha', 'Abu Dhabi', 'Dubai'],
   ar: ['دمشق', 'بيروت', 'عمّان', 'القدس', 'القاهرة', 'الرياض', 'الدوحة', 'أبوظبي', 'دبي'],
 } as const;
+// The map is the same in both languages.
+const FAR_CAPITALS = {
+  en: ['Rabat', 'Algiers', 'Tunis', 'Abuja', 'N’Djamena', 'Madrid', 'Rome', 'New Delhi', 'Islamabad'],
+  ar: ['الرباط', 'الجزائر', 'تونس', 'أبوجا', 'نجامينا', 'مدريد', 'روما', 'نيودلهي', 'إسلام آباد'],
+} as const;
+// Set on the screen rather than on the map (src/lib/pins.ts).
+const PINNED = {
+  en: ['Toronto', 'New York', 'Washington', 'Brasília', 'Moscow', 'Beijing', 'Khartoum'],
+  ar: ['تورونتو', 'نيويورك', 'واشنطن', 'برازيليا', 'موسكو', 'بكين', 'الخرطوم'],
+} as const;
+const PIN_NAMES = '.hero-pins .pin .capital-name';
+const ARAB = '.atlas-lines.atlas-wide .capital:not(.capital-far) .capital-name';
+const FAR = '.atlas-lines.atlas-wide .capital-far .capital-name';
 
-test('the hero map names all nine Arab capitals, in English and in Arabic', async ({ page }) => {
+test('the hero map names the nine Arab capitals and the ones further out, in English and in Arabic', async ({ page }) => {
   for (const locale of ['en', 'ar'] as const) {
     await page.goto(`/${locale}`);
-    const names = (await page.locator('.atlas-lines.atlas-wide .capital-name').allTextContents()).map((t) => t.trim());
-    expect(names.sort(), locale).toEqual([...CAPITALS[locale]].sort());
+    const arab = (await page.locator(ARAB).allTextContents()).map((t) => t.trim());
+    expect(arab.sort(), locale).toEqual([...CAPITALS[locale]].sort());
+    const far = (await page.locator(FAR).allTextContents()).map((t) => t.trim());
+    expect(far.sort(), locale).toEqual([...FAR_CAPITALS[locale]].sort());
+    const pinned = (await page.locator(PIN_NAMES).allTextContents()).map((t) => t.trim());
+    expect(pinned.sort(), locale).toEqual([...PINNED[locale]].sort());
   }
 });
 
@@ -422,9 +439,17 @@ for (const [width, height] of [
       await page.setViewportSize({ width, height });
       await page.goto(`/${locale}`);
       await page.waitForTimeout(400);
-      const title = await page.locator('#hero-title').boundingBox();
-      expect(title).not.toBeNull();
-      const names = page.locator('.atlas-lines.atlas-wide .capital-name');
+      // Each line of the headline, as set: a name may sit beside a short line.
+      const lines = await page.locator('#hero-title .hero-line-inner').evaluateAll((els) =>
+        els.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { x: r.x, y: r.y, width: r.width, height: r.height };
+        }),
+      );
+      expect(lines.length).toBeGreaterThan(0);
+      const clear = (box: { x: number; y: number; width: number; height: number }) =>
+        lines.every((t) => box.y + box.height <= t.y || box.y >= t.y + t.height || box.x + box.width <= t.x || box.x >= t.x + t.width);
+      const names = page.locator(ARAB);
       const count = await names.count();
       expect(count).toBe(9);
       for (let i = 0; i < count; i++) {
@@ -433,8 +458,51 @@ for (const [width, height] of [
         expect(box, label ?? '').not.toBeNull();
         expect(box!.x, `${label} runs off the left edge`).toBeGreaterThanOrEqual(0);
         expect(box!.x + box!.width, `${label} runs off the right edge`).toBeLessThanOrEqual(width);
-        const apart = box!.y + box!.height <= title!.y || box!.y >= title!.y + title!.height || box!.x + box!.width <= title!.x || box!.x >= title!.x + title!.width;
-        expect(apart, `${label} overlaps the headline`).toBe(true);
+        expect(clear(box!), `${label} overlaps the headline`).toBe(true);
+      }
+      // The capitals further out may run past the edge of a narrow screen
+      // (the map runs on past it), but never under the words.
+      const far = page.locator(FAR);
+      for (let i = 0; i < (await far.count()); i++) {
+        // A name the layout hides (an upright tablet drops a few) has no box.
+        if (!(await far.nth(i).evaluate((el) => el.getBoundingClientRect().width > 0))) continue;
+        const box = await far.nth(i).boundingBox();
+        if (!box) continue;
+        const label = await far.nth(i).textContent();
+        expect(clear(box), `${label} overlaps the headline`).toBe(true);
+      }
+      // The places set on the screen: fitted on it, clear of the headline,
+      // of each other, and each line ending at its dot.
+      await expect(page.locator('.hero-pins [data-pins]')).toHaveAttribute('data-laid', '');
+      const pins = await page.locator('.hero-pins g.pin').evaluateAll((gs) =>
+        (gs as SVGGElement[])
+          .map((g) => {
+            const t = g.querySelector('text')!.getBoundingClientRect();
+            const c = g.querySelector('circle')!.getBoundingClientRect();
+            const key = g.getAttribute('data-pin');
+            const line = g.ownerSVGElement!.querySelector<SVGPathElement>(`path[data-pin="${key}"]`);
+            const end = line && line.getPointAtLength(line.getTotalLength());
+            const m = g.ownerSVGElement!.getScreenCTM()!;
+            const p = end && new DOMPoint(end.x, end.y).matrixTransform(m);
+            return {
+              name: g.textContent!.trim(),
+              box: { x: t.x, y: t.y, width: t.width, height: t.height },
+              dot: { x: c.x + c.width / 2, y: c.y + c.height / 2 },
+              end: p && { x: p.x, y: p.y },
+            };
+          })
+          .filter((p) => p.box.width > 0),
+      );
+      for (const [i, p] of pins.entries()) {
+        expect(p.box.x, `${p.name} runs off the left edge`).toBeGreaterThanOrEqual(0);
+        expect(p.box.x + p.box.width, `${p.name} runs off the right edge`).toBeLessThanOrEqual(width);
+        expect(clear(p.box), `${p.name} overlaps the headline`).toBe(true);
+        for (const q of pins.slice(i + 1)) {
+          const apart =
+            p.box.y + p.box.height <= q.box.y || p.box.y >= q.box.y + q.box.height || p.box.x + p.box.width <= q.box.x || p.box.x >= q.box.x + q.box.width;
+          expect(apart, `${p.name} overlaps ${q.name}`).toBe(true);
+        }
+        if (p.end) expect(Math.hypot(p.end.x - p.dot.x, p.end.y - p.dot.y), `${p.name}'s line ends at its dot`).toBeLessThan(2);
       }
     });
   }

@@ -19,11 +19,11 @@ import type { Locale } from '../../i18n/config';
  * 02 — Cash out: digital money becoming physical, on Paper.
  *
  * The page turns from Night to Paper here, at a plain edge. Three zones on a
- * desktop (the text and the MoneyGram seal; the shopfront with the slip the
- * Connector works from and the "cash collected" toast; the three steps),
+ * desktop (the text and the MoneyGram seal; the MoneyGram shopfront with the
+ * withdrawal slip and the "cash collected" toast; the three steps),
  * one under the other on a phone. A single hairline comes down from the top
  * of the section into the shop's sign (src/scripts/home/cashout.ts measures
- * it); the slip is an example and says so (stamped Illustrative).
+ * it); the slip is an example and the hint under the stage says so.
  *
  * One reveal drives the art (the Land verb on the stage, the Draw verb on
  * the shop and the hairline), then, in order: the slip lands, its code's
@@ -127,7 +127,7 @@ for (let x = 0; x < 118; ) {
             <svg class="co-barcode" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               {bars.map((bar) => <rect x={bar.x} y="0" width={bar.w} height="22"></rect>)}
             </svg>
-            <Stamp locale={locale} kind="illustrative" text={app.stamp} tilt={-3} class="co-stamp" />
+            <Stamp locale={locale} kind="note" text={app.stamp} tilt={-3} class="co-stamp" />
           </div>
           <p class="co-note">{app.note}</p>
         </Slip>
@@ -145,7 +145,6 @@ for (let x = 0; x < 118; ) {
       </div>
 
       <p class="co-hint">
-        <Stamp locale={locale} kind="illustrative" tilt={-2} />
         <span class="label">{ui.illustrativeHint}</span>
       </p>
     </div>

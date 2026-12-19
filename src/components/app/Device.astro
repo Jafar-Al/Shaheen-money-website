@@ -1,7 +1,6 @@
 ---
 import type { ImageMetadata } from 'astro';
 import Photo from '../media/Photo.astro';
-import Stamp from '../ui/Stamp.astro';
 import { common } from '../../copy/common';
 import homeLight from '../../assets/app/home-light.webp';
 import homeDark from '../../assets/app/home-dark.webp';
@@ -33,7 +32,7 @@ import type { Locale } from '../../i18n/config';
  * the Arabic side menu behind
  * it, with its light and dark switch. The other screens exist in English
  * only, so they stay in English.
- * Stamped Illustrative: the recording uses the app's sample account, so the
+ * The caption says the recording uses the app's sample account, so the
  * names and amounts are examples.
  */
 type Screen = 'home' | 'home-dark' | 'menu' | 'pay' | 'withdraw' | 'cash-pickup';
@@ -102,7 +101,6 @@ const alts: Record<Screen, string> = {
         </div>
       )
     }
-    <Stamp locale={locale} kind="illustrative" tilt={-4} class="device-stamp" />
   </div>
   <figcaption class="device-caption label">{ui.illustrativeHint}</figcaption>
 </figure>
@@ -160,9 +158,6 @@ const alts: Record<Screen, string> = {
     inline-size: min(68%, 21rem);
     margin-inline-start: calc(min(68%, 21rem) * 0.3);
   }
-  .device-wrap-pair .device-stamp {
-    inset-inline-end: -0.75rem;
-  }
   .device-back {
     position: absolute;
     inset-block-start: 9%;
@@ -194,17 +189,6 @@ const alts: Record<Screen, string> = {
   }
   .device-flow + .device-flow {
     margin-block-start: 10%;
-  }
-  .device-wrap-flow .device-stamp {
-    inset-inline-end: -0.75rem;
-  }
-
-  .device-stamp {
-    position: absolute;
-    z-index: 2;
-    inset-block-start: 1.5rem;
-    inset-inline-end: -1.75rem;
-    background-color: var(--bg);
   }
   .device-caption {
     max-inline-size: 26ch;

@@ -118,9 +118,7 @@ export const about = defineCopy({
     leadershipTitle: 'Leadership',
     companyTitle: 'Company details',
     profileCta: 'Company profile (PDF)',
-    blogCta: 'Read our blog',
     contactCta: 'Contact us',
-    businessCta: 'Work with us',
   },
   ar: {
     meta: {
@@ -156,8 +154,6 @@ export const about = defineCopy({
     leadershipTitle: 'القيادة',
     companyTitle: 'بيانات الشركة',
     profileCta: 'الملف التعريفي للشركة (PDF)',
-    blogCta: 'اقرأ مدونتنا',
     contactCta: 'تواصل معنا',
-    businessCta: 'اشتغل معنا',
   },
 });

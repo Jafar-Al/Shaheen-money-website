@@ -20,8 +20,8 @@ export const otherLocale = (locale: Locale): Locale => (locale === 'en' ? 'ar' :
  * sitemap, OG images and the link checker all derive from this list, so a
  * page cannot exist in one locale and 404 in the other.
  *
- * The site is five destinations in the main navigation - home, about,
- * business, blog, contact - plus the media/press kit and the pages the
+ * The site is three destinations in the main navigation - home, about,
+ * contact - plus the media/press kit and the pages the
  * footer needs (download, security, legal, accessibility). Everything the
  * earlier tree split across /how-it-works, /cash-out, /coverage, /pricing
  * and /help now lives as a section of the homepage, and every old URL
@@ -30,9 +30,6 @@ export const otherLocale = (locale: Locale): Locale => (locale === 'en' ? 'ar' :
 export const pages = {
   home: '/',
   about: '/about',
-  business: '/business',
-  businessApply: '/business/apply',
-  blog: '/blog',
   media: '/media',
   contact: '/contact',
   getApp: '/get-the-app',
@@ -46,7 +43,6 @@ export type PageKey = keyof typeof pages;
 
 /** Confirmation pages reached only after a form post; never indexed. */
 export const utilityPages = {
-  applicationReceived: '/business/apply/received',
   messageSent: '/contact/sent',
   formError: '/form-error',
 } as const;
