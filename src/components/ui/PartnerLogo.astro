@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import stellar from '../../assets/partners/stellar.png';
 import owlpay from '../../assets/partners/owlpay.png';
 import moneygram from '../../assets/partners/moneygram.png';
@@ -16,7 +16,10 @@ import moneygramMark from '../../assets/partners/moneygram-mark.png';
  * its 2026 press kit, OwlPay's official lockup (the two owls over
  * the name). Their backgrounds were made transparent; nothing else changed.
  *
- * `height` is the rendered height in CSS pixels; the width follows the file.
+ * `height` is the largest height it is shown at, in CSS pixels; the width
+ * follows the file. One lossless PNG is made at three times that height and
+ * shown scaled down, so the edges stay sharp at every screen density and
+ * zoom (a browser only ever shrinks it; a lossy format would soften it).
  */
 const logos = {
   stellar: { src: stellar, alt: 'Stellar' },
@@ -35,18 +38,18 @@ interface Props {
 const { name, height = 28, decorative = false, class: className } = Astro.props;
 const logo = logos[name];
 const width = Math.round((logo.src.width / logo.src.height) * height);
+const file = await getImage({ src: logo.src, height: Math.min(height * 3, logo.src.height), format: 'png' });
 ---
 
 {/* Decorative copies keep their alt and are hidden from assistive tech
      instead: Astro writes an empty alt as a bare `alt`, which
      scripts/check-dist.mjs (rightly strict) does not accept. */}
-<Image
-  src={logo.src}
+<img
+  src={file.src}
   alt={logo.alt}
   aria-hidden={decorative ? 'true' : undefined}
   width={width}
   height={height}
-  densities={[1, 2]}
   loading="lazy"
   decoding="async"
   class:list={['partner-logo', className]}
