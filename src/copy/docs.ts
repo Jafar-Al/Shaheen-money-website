@@ -10,12 +10,12 @@ export const docs = defineCopy({
   en: {
     profile: {
       title: 'Company profile',
-      description: 'Shaheen Money, a digital bank with one digital dollar account: who we are, what it does, why it matters, and how to reach us.',
+      description: 'Shaheen Money, one digital dollar account: who we are, what it does, why it matters, and how to reach us.',
     },
     deck: {
       title: 'Pitch deck',
       description:
-        'Shaheen Money, a digital bank with one digital dollar account, in ten slides: the problem, the app, cash-out with MoneyGram, pricing, trust and the team.',
+        'Shaheen Money, one digital dollar account, in ten slides: the problem, the app, cash-out with MoneyGram, pricing, trust and the team.',
     },
     edition: 'December 2026',
     company: 'Bankey LLC, doing business as Shaheen Money',
@@ -54,12 +54,12 @@ export const docs = defineCopy({
   ar: {
     profile: {
       title: 'الملف التعريفي للشركة',
-      description: 'شاهين موني، بنك رقمي بحساب واحد بالدولار الرقمي: من نحن، وماذا يقدّم، ولماذا يهمّ، وكيف تتواصل معنا.',
+      description: 'شاهين موني، حساب واحد بالدولار الرقمي: من نحن، وماذا يقدّم، ولماذا يهمّ، وكيف تتواصل معنا.',
     },
     deck: {
       title: 'العرض التقديمي',
       description:
-        'شاهين موني، بنك رقمي بحساب واحد بالدولار الرقمي، في عشر شرائح: المشكلة، والتطبيق، والسحب النقدي مع MoneyGram، والأسعار، والثقة، والفريق.',
+        'شاهين موني، حساب واحد بالدولار الرقمي، في عشر شرائح: المشكلة، والتطبيق، والسحب النقدي مع MoneyGram، والأسعار، والثقة، والفريق.',
     },
     edition: 'كانون الأول 2026',
     company: 'Bankey LLC، وتعمل باسم شاهين موني',

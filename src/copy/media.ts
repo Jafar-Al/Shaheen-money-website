@@ -43,7 +43,7 @@ export const media = defineCopy({
     founded: 'Founder and CEO',
     description: 'What Shaheen Money is',
     descriptionBody:
-      'A neo digital bank, in partnership with MoneyGram, OwlPay and Stellar: one secure, global digital dollar account that lets people receive money from abroad instantly and for free, cash it out at a MoneyGram near them, and pay or send anywhere, without borders, for free.',
+      'One secure, global digital dollar account, in partnership with MoneyGram, OwlPay and Stellar. It lets people receive money from abroad instantly and for free, cash it out at a MoneyGram near them, and pay or send anywhere, without borders, for free.',
   },
   ar: {
     meta: {
@@ -87,6 +87,6 @@ export const media = defineCopy({
     founded:'المؤسس والرئيس التنفيذي',
     description: 'ما هو شاهين موني',
     descriptionBody:
-      'بنك رقمي من الجيل الجديد، بشراكة مع MoneyGram و OwlPay و Stellar: حساب واحد آمن وعالمي بالدولار الرقمي، بيخلّي الناس تستقبل أموالها من برّا فوراً وبدون رسوم، وتسحبها كاش من MoneyGram قريب منها، وتدفع أو تبعت لأي مكان، بدون حدود وبدون رسوم.',
+      'حساب واحد آمن وعالمي بالدولار الرقمي، بشراكة مع MoneyGram و OwlPay و Stellar، بيخلّي الناس تستقبل أموالها من برّا فوراً وبدون رسوم، وتسحبها كاش من MoneyGram قريب منها، وتدفع أو تبعت لأي مكان، بدون حدود وبدون رسوم.',
   },
 });

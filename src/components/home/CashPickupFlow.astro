@@ -63,7 +63,6 @@ const down = route([60, 4], [60, 158], 0.24, [7, 12], 11, 'pickup-down');
   <div class="pk-head">
     <div class="pk-intro">
       <p class="pk-badge label">
-        <PartnerLogo name="moneygram-mark" height={24} decorative class="pk-badge-mark" />
         <span>{t.badge}</span>
       </p>
       <h3 id="pickup-title" class="pk-title text-display-m font-display"><Emph text={t.title} /></h3>
@@ -218,16 +217,10 @@ const down = route([60, 4], [60, 158], 0.24, [7, 12], 11, 'pickup-down');
     align-items: center;
     gap: 0.625rem;
     padding-block: 0.3rem;
-    padding-inline: 0.3rem 1rem;
+    padding-inline: 1rem;
     border: 1px solid var(--line);
     border-radius: var(--radius-full);
     color: var(--fg-2);
-  }
-  /* MoneyGram's mark is drawn for a light ground: a white disc on Night. */
-  .pk-badge :global(.pk-badge-mark) {
-    padding: 3px;
-    background-color: var(--color-white);
-    border-radius: var(--radius-full);
   }
   .pk-title {
     max-inline-size: 20ch;

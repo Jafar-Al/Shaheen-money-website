@@ -77,13 +77,13 @@ export const security = defineCopy({
 export const about = defineCopy({
   en: {
     meta: {
-      title: 'About Shaheen Money: a digital bank in dollars',
+      title: 'About Shaheen Money: a global dollar account',
       description:
-        'Shaheen Money is a digital bank: one secure, global digital dollar account. Receive from abroad instantly and for free, cash out at a MoneyGram near you, pay or send anywhere.',
+        'Shaheen Money is one secure, global digital dollar account. Receive from abroad instantly and for free, cash out at a MoneyGram near you, pay or send anywhere.',
     },
-    title: 'Shaheen Money is a digital *bank.*',
+    title: 'Shaheen Money is your global dollar *account.*',
     lead:
-      'A neobank built around one thing: a secure, global digital dollar account. Receive money from abroad instantly and for free. Cash it out at a MoneyGram near you. Pay or send anywhere, without borders, for free.',
+      'Built around one thing: a secure, global digital dollar account. Receive money from abroad instantly and for free. Cash it out at a MoneyGram near you. Pay or send anywhere, without borders, for free.',
     storyTitle: 'How we got here',
     chapters: [
       { name: 'Bankey', body: 'Our first venture, built to make everyday banking simpler through a digital-first experience.' },
@@ -93,13 +93,13 @@ export const about = defineCopy({
       },
       {
         name: 'Shaheen Money',
-        body: 'As stablecoins and open payment networks matured, we set out to turn them into a digital bank people can use every day.',
+        body: 'As stablecoins and open payment networks matured, we set out to turn them into an account people can use every day.',
       },
     ],
     missionTitle: 'What we are building',
     mission: [
       'Not a wallet, and not another remittance app. One secure, global account in digital dollars, because everything in the world is priced in dollars. Everything we build revolves around it.',
-      'Our partnerships with MoneyGram, OwlPay and Stellar make Shaheen a neo digital bank. We build on regulated partners and open payment rails, and the cash is collected at a MoneyGram near you.',
+      'We work in partnership with MoneyGram, OwlPay and Stellar. We build on regulated partners and open payment rails, and the cash is collected at a MoneyGram near you.',
       'We do not set out to replace existing financial institutions. We connect to them, between North America, Europe and the Middle East, so that moving money across a border is as ordinary as sending a message.',
     ],
     principlesTitle: 'What we hold to',
@@ -122,23 +122,23 @@ export const about = defineCopy({
   },
   ar: {
     meta: {
-      title: 'من نحن | شاهين موني، بنك رقمي بالدولار',
+      title: 'من نحن | شاهين موني، حساب عالمي بالدولار',
       description:
-        'شاهين موني بنك رقمي: حساب واحد آمن وعالمي بالدولار الرقمي. استقبل من الخارج فوراً وبدون رسوم، واسحب كاش من MoneyGram قريب منك، وادفع أو أرسل لأي مكان.',
+        'شاهين موني حساب واحد آمن وعالمي بالدولار الرقمي. استقبل من الخارج فوراً وبدون رسوم، واسحب كاش من MoneyGram قريب منك، وادفع أو أرسل لأي مكان.',
     },
-    title: 'شاهين موني بنك *رقمي.*',
+    title: 'شاهين موني حسابك العالمي *بالدولار.*',
     lead:
-      'بنك رقمي مبني حول شيء واحد: حساب آمن وعالمي بالدولار الرقمي. استقبل أموالك من الخارج فوراً وبدون رسوم. اسحبها نقداً من MoneyGram قريب منك. ادفع أو أرسل لأي مكان، بدون حدود، وبدون رسوم.',
+      'شاهين موني مبني حول شيء واحد: حساب آمن وعالمي بالدولار الرقمي. استقبل أموالك من الخارج فوراً وبدون رسوم. اسحبها نقداً من MoneyGram قريب منك. ادفع أو أرسل لأي مكان، بدون حدود، وبدون رسوم.',
     storyTitle: 'كيف وصلنا إلى هنا',
     chapters: [
       { name: 'Bankey', body: 'مشروعنا الأول، هدفه تبسيط الخدمات المصرفية اليومية عبر تجربة رقمية أولاً.' },
       { name: 'Empowch', body: 'شركة قامت على الشمول المالي: تزويد الأفراد والمجتمعات بالأدوات التي تمكّنهم من المشاركة في الاقتصاد العالمي.' },
-      { name: 'شاهين موني', body: 'مع نضوج العملات المستقرة وشبكات الدفع المفتوحة، انطلقنا لنحوّلها إلى بنك رقمي يستخدمه الناس كل يوم.' },
+      { name: 'شاهين موني', body: 'مع نضوج العملات المستقرة وشبكات الدفع المفتوحة، انطلقنا لنحوّلها إلى حساب يستخدمه الناس كل يوم.' },
     ],
     missionTitle: 'ما الذي نبنيه',
     mission: [
       'لسنا محفظة، ولسنا تطبيق حوالات آخر. حساب واحد آمن وعالمي بالدولار الرقمي، لأن كل شيء في العالم مسعّر بالدولار. وكل ما نبنيه يتمحور حوله.',
-      'شراكاتنا مع MoneyGram و OwlPay و Stellar تجعل شاهين بنكاً رقمياً من الجيل الجديد. نبني على شركاء مرخّصين وأنظمة دفع مفتوحة، ويُستلم المال نقداً من MoneyGram قريب منك.',
+      'نعمل بشراكة مع MoneyGram و OwlPay و Stellar. نبني على شركاء مرخّصين وأنظمة دفع مفتوحة، ويُستلم المال نقداً من MoneyGram قريب منك.',
       'لا نسعى إلى أن نحلّ محلّ المؤسسات المالية القائمة، بل نتصل بها، بين أمريكا الشمالية وأوروبا والشرق الأوسط، ليصبح انتقال المال عبر الحدود أمراً عادياً كإرسال رسالة.',
     ],
     principlesTitle: 'ما نلتزم به',

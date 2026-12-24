@@ -9,9 +9,9 @@ export const brand = {
   name: 'Shaheen Money',
   nameAr: 'شاهين موني',
   /* Footer: the small line, then the large one: one digital dollar
-     account, without borders; Shaheen as a digital bank in dollars. */
+     account, without borders; then what kind of account it is. */
   taglinePrimary: { en: 'A digital dollar account, without borders.', ar: 'حساب بالدولار الرقمي، بلا حدود.' },
-  taglineSecondary: { en: 'Your digital bank in dollars.', ar: 'بنكك الرقمي بالدولار.' },
+  taglineSecondary: { en: 'One secure, global account.', ar: 'حساب واحد آمن وعالمي.' },
 } as const;
 
 export const stores = {

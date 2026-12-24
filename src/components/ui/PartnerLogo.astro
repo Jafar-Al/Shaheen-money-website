@@ -3,16 +3,15 @@ import { getImage } from 'astro:assets';
 import stellar from '../../assets/partners/stellar.png';
 import owlpay from '../../assets/partners/owlpay.png';
 import moneygram from '../../assets/partners/moneygram.png';
-import moneygramMark from '../../assets/partners/moneygram-mark.png';
 
 /**
  * A partner's logo, exactly as the partner draws it: never recoloured,
- * redrawn or locked up with the Shaheen mark beyond the MoneyGram handover.
+ * redrawn or locked up with the Shaheen mark.
  * Self-hosted (the CSP allows images from 'self' only).
  *
  * All three are the partners' official logos (src/assets/partners/SOURCE.md):
  * MoneyGram's official file (red mark, black wordmark, for a light
- * ground: on Night it sits on a paper plate or a white disc), Stellar's from
+ * ground: on Night it sits on a paper plate), Stellar's from
  * its 2026 press kit, OwlPay's official lockup (the two owls over
  * the name). Their backgrounds were made transparent; nothing else changed.
  *
@@ -25,7 +24,6 @@ const logos = {
   stellar: { src: stellar, alt: 'Stellar' },
   owlpay: { src: owlpay, alt: 'OwlPay' },
   moneygram: { src: moneygram, alt: 'MoneyGram' },
-  'moneygram-mark': { src: moneygramMark, alt: 'MoneyGram' },
 } as const;
 
 interface Props {
@@ -57,8 +55,9 @@ const file = await getImage({ src: logo.src, height: Math.min(height * 3, logo.s
 
 <style>
   .partner-logo {
+    /* No inline-size here: the width attribute sets the size. The file is
+       three times as large, so `auto` would show it at three times the size. */
     display: block;
-    inline-size: auto;
     flex: none;
   }
 </style>
