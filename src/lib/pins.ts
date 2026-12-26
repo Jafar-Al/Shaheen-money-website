@@ -1,7 +1,7 @@
 /**
  * The places the hero sets at a point on the screen rather than on the map:
  * Toronto and New York (two of the falcon's routes) and five capitals, each
- * with a line from Amman. `x` and `y` are fractions of the hero's width and
+ * with a line from where the falcon lands. `x` and `y` are fractions of the hero's width and
  * height: the middle of the place's dot and name. The browser puts each one
  * there, or as near as it is clear of the words, the header and the other
  * names (src/scripts/home/pins.ts); the server draws them for a 2:1 hero
@@ -13,8 +13,10 @@ export type PinKey = 'toronto' | 'newYork' | 'washington' | 'brasilia' | 'moscow
 
 export interface Pin {
   key: PinKey;
-  /** One of the falcon's routes (else a capital, with a line from Amman). */
+  /** One of the falcon's routes (else a capital, with a line from the hub). */
   route?: boolean;
+  /** The company's other city: its line and dot are as strong as a route's. */
+  base?: boolean;
   x: number;
   y: number;
 }
@@ -22,7 +24,7 @@ export interface Pin {
 export const PINS: readonly Pin[] = [
   { key: 'toronto', route: true, x: 0.082, y: 0.073 },
   { key: 'newYork', route: true, x: 0.105, y: 0.23 },
-  { key: 'washington', x: 0.03, y: 0.311 },
+  { key: 'washington', base: true, x: 0.03, y: 0.311 },
   { key: 'brasilia', x: 0.1, y: 0.808 },
   { key: 'moscow', x: 0.766, y: 0.085 },
   { key: 'beijing', x: 0.968, y: 0.233 },
@@ -54,7 +56,7 @@ function north(a: Pt, b: Pt): Pt {
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
-/** A line's control points: from Amman to a capital's dot (a quadratic),
+/** A line's control points: from the hub to a capital's dot (a quadratic),
  *  or a route's last stretch, on from where it leaves the falcon (j,
  *  heading g) to the city's dot without a corner (a cubic). */
 export function curve(a: Pt, b: Pt, bow: number, g?: Pt): Pt[] {

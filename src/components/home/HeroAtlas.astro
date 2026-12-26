@@ -5,7 +5,7 @@ import type { Locale } from '../../i18n/config';
 /**
  * One frame of the hero's atlas (see src/lib/atlas.ts): the map layer (the
  * land as a soft tone with a faint coastline) and the route layer (the five
- * feather routes, their packets, the cities they reach, Amman). Quiet on
+ * feather routes, their packets, the cities they reach, the hub). Quiet on
  * purpose: the falcon and its routes are the picture, the map the ground. The two layers are
  * separate so the pointer can move them a few pixels apart.
  *
@@ -50,6 +50,13 @@ const spokeCount = f.hub.spokes.length;
   part === 'pins' ? (
     <div class="atlas-layer atlas-pins" data-parallax="6" data-pins>
       <svg viewBox={vb} class="atlas-svg" focusable="false" direction="ltr">
+        <defs>
+          {/* This layer is over the falcon; its lines still pass under it. */}
+          <mask id="under-falcon" maskUnits="userSpaceOnUse" x={-f.w} y={-f.h} width={f.w * 3} height={f.h * 3}>
+            <rect x={-f.w} y={-f.h} width={f.w * 3} height={f.h * 3} fill="white" />
+            <path d={f.mark.d} transform={f.mark.transform} fill="black" />
+          </mask>
+        </defs>
         <g class="atlas-routes">
           {pinRoutes.map((r) => (
             <path class={`route route-${r.i}`} d={f.pins.find((p) => p.key === r.key)!.d} pathLength="1" data-pin={r.key} />
@@ -66,11 +73,11 @@ const spokeCount = f.hub.spokes.length;
             />
           ))}
         </g>
-        <g class="atlas-hub">
+        <g class="atlas-hub" mask="url(#under-falcon)">
           {f.pins
             .filter((p) => !p.route)
             .map((p, i) => (
-              <path class={`spoke spoke-${spokeCount + i} spoke-far`} d={p.d} pathLength="1" data-pin={p.key} />
+              <path class:list={['spoke', `spoke-${spokeCount + i}`, p.base ? 'spoke-base' : 'spoke-far']} d={p.d} pathLength="1" data-pin={p.key} />
             ))}
         </g>
         {f.pins.map((p) => (
@@ -82,7 +89,7 @@ const spokeCount = f.hub.spokes.length;
             data-from={p.from.join(' ')}
             data-g={p.g?.join(' ')}
           >
-            <circle cx={p.dot[0]} cy={p.dot[1]} r={2.6 * s} />
+            <circle cx={p.dot[0]} cy={p.dot[1]} r={(p.base ? 3.4 : 2.6) * s} />
             <text x={p.text[0]} y={p.text[1]} text-anchor={p.anchor} class="capital-name">
               {p.name}
             </text>
@@ -166,7 +173,7 @@ const spokeCount = f.hub.spokes.length;
           ))
       }
     </g>
-    {/* The capitals: a line from Amman to each far one, then the places and
+    {/* The capitals: a line from the hub to each far one, then the places and
          their names (in the page's language). */}
     <g class="atlas-hub">
       {f.hub.spokes.map((sp, i) => <path class:list={['spoke', `spoke-${i}`, `to-${sp.key}`, sp.far && 'spoke-far']} d={sp.d} pathLength="1" />)}
@@ -184,9 +191,9 @@ const spokeCount = f.hub.spokes.length;
         ))
       }
     </g>
-    <g class="atlas-amman">
-      <circle class="amman-ring" cx={f.amman.x} cy={f.amman.y} r={9 * s} />
-      <circle class="amman-dot" cx={f.amman.x} cy={f.amman.y} r={3.4 * s} />
+    <g class="atlas-base">
+      <circle class="hub-ring" cx={f.hub.x} cy={f.hub.y} r={9 * s} />
+      <circle class="hub-dot" cx={f.hub.x} cy={f.hub.y} r={3.4 * s} />
     </g>
   </svg>
 </div>
@@ -390,8 +397,8 @@ const spokeCount = f.hub.spokes.length;
     font-size: 11px;
   }
 
-  /* ── The Arab capitals: lines out of Amman, then their names ───────── */
-  /* After the feathers have drawn and the falcon has landed (Amman's ring,
+  /* ── The Arab capitals: lines out of the hub, then their names ───────── */
+  /* After the feathers have drawn and the falcon has landed (the hub's ring,
      3.35s): the lines fan out from the beak, then the names arrive. */
   .spoke {
     fill: none;
@@ -409,6 +416,11 @@ const spokeCount = f.hub.spokes.length;
   /* Further out, a step quieter, and after the Arab capitals. */
   .spoke-far {
     stroke-opacity: 0.24;
+  }
+  /* Washington: the company's other city. */
+  .spoke-base {
+    stroke-opacity: 0.7;
+    stroke-width: 1.25;
   }
   .spoke-5 { animation-delay: 3.575s; }
   .spoke-6 { animation-delay: 3.62s; }
@@ -467,34 +479,40 @@ const spokeCount = f.hub.spokes.length;
   }
 
   /* A tablet held upright magnifies the map: the headline sits over the
-     middle of Africa, Madrid and India run off its sides, and Washington and
-     Brasília would land on North Africa. Fewer names, so it stays calm. */
+     middle of Africa, Madrid and India run off its sides, and across the
+     Atlantic there is room for one city, Washington. Fewer names, so it
+     stays calm. */
   @media (width < 60rem) and (orientation: portrait) {
     .atlas-wide :is(.capital-abuja, .capital-ndjamena, .capital-madrid, .capital-islamabad, .capital-newDelhi),
-    .atlas-wide :is(.to-abuja, .to-ndjamena, .to-madrid, .to-islamabad, .to-newDelhi),
-    .atlas-pins :is(.capital-washington, .capital-brasilia, [data-pin='washington'], [data-pin='brasilia']) {
+    .atlas-wide :is(.to-abuja, .to-ndjamena, .to-madrid, .to-islamabad, .to-newDelhi, .route-head),
+    .atlas-pins :is([data-pin='toronto'], [data-pin='newYork'], [data-pin='brasilia']) {
       display: none;
     }
   }
-  /* A short phone has no room under the falcon for names: Cairo's stays. */
+  /* A short phone has no room for names: Cairo's stays. */
   @media (width < 48rem) and (height < 44rem) {
-    .atlas-tall .capital:not(.capital-cairo) .capital-name {
+    .atlas-tall .capital:not(.capital-cairo) .capital-name,
+    .atlas-tall :is(.city-name, .exit-name) {
       display: none;
     }
   }
   /* A phone on its side shows the map a few hundred pixels tall: names would
-     be 4px high. The five routes alone are the picture there. */
+     be 4px high, and the headline takes the Atlantic. The routes to Europe
+     alone are the picture there. */
   @media (orientation: landscape) and (height < 32rem) {
     .atlas-hub,
-    .pin {
+    .atlas-pins,
+    .route-head,
+    .city-name,
+    .exit-name {
       display: none;
     }
   }
 
-  .amman-dot {
+  .hub-dot {
     fill: var(--color-white);
   }
-  .amman-ring {
+  .hub-ring {
     fill: none;
     stroke: var(--color-signal);
     stroke-width: 1;
@@ -502,9 +520,9 @@ const spokeCount = f.hub.spokes.length;
     opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
-    animation: amman-land 1.4s var(--ease-out) 3.35s both;
+    animation: hub-land 1.4s var(--ease-out) 3.35s both;
   }
-  @keyframes amman-land {
+  @keyframes hub-land {
     0% {
       opacity: 1;
       scale: 0.4;

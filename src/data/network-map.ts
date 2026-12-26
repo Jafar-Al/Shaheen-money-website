@@ -68,14 +68,14 @@ export const corridors: Array<[CityKey, CityKey]> = [
 
 /**
  * The five routes the hero's falcon arrives on: each feather of the mark is
- * drawn out along the great circle from one of these cities to Amman. Only
+ * drawn out toward one of these cities. Only
  * cities already on the map (a new line between two of them is not a
  * coverage claim).
  */
 export const heroCorridors = ['toronto', 'newYork', 'london', 'paris', 'berlin'] as const satisfies readonly CityKey[];
 
 /**
- * The capitals the hero draws around Amman, named in both languages: the
+ * The capitals the hero draws around the falcon, named in both languages: the
  * Arab capitals (Damascus, Beirut, Riyadh, Cairo, Amman, Jerusalem, Dubai,
  * Abu Dhabi, Doha), and further out North Africa's (Rabat, Algiers, Tunis),
  * Africa's (Abuja, N'Djamena, Khartoum), Europe's (Madrid, Rome, Moscow),
@@ -83,8 +83,8 @@ export const heroCorridors = ['toronto', 'newYork', 'london', 'paris', 'berlin']
  * Brasília). Kept apart from `cities` on
  * purpose: the globe draws every entry of `cities`, and it stays as it is.
  * Coordinates are city centres (WGS84, 2 decimals). The hero draws them as
- * places on the map, with a line from Amman to every one that is not within
- * a few kilometres of it; it claims nothing about where the service works.
+ * places on the map, with a line from Abu Dhabi, where the falcon lands, to
+ * every one that is not within a few kilometres of it; it claims nothing about where the service works.
  */
 export const capitals = {
   damascus: { name: { en: 'Damascus', ar: 'دمشق' }, lon: 36.29, lat: 33.51 },

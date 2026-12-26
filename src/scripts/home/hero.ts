@@ -11,7 +11,7 @@ const hero = document.querySelector<HTMLElement>('[data-hero]');
 // The places set on the screen: fitted before the map draws them.
 if (hero) initPins(hero);
 // Set up after the headline has painted: the map leans with the pointer,
-// and closes in on Amman as the hero scrolls away.
+// and closes in on the falcon as the hero scrolls away.
 if (hero)
   afterFirstPaint(() => {
     initParallax(hero);

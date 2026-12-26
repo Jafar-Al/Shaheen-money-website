@@ -15,9 +15,9 @@ import { href, type Locale } from '../../i18n/config';
  * The first screen: "The Unfurl".
  *
  * The falcon (FalconFlight.astro, untouched) stoops in from the upper left
- * and lands on Amman on a quiet map: the land a soft tone on navy, only the
+ * and lands on Abu Dhabi on a quiet map: the land a soft tone on navy, only the
  * five corridor cities named. As it settles, each of its five feathers
- * draws out into the great circle it flew in on (Toronto, New York, London,
+ * draws out into the route it flew in on (Toronto, New York, London,
  * Paris, Berlin) and a first transfer runs down a route into the falcon.
  *
  * The headline, the sentences under it and both controls are in the HTML
@@ -43,7 +43,7 @@ const t = home[locale].hero;
 
 /* The falcon's box is set in CSS below in round percentages of each frame;
    these must be the same numbers as src/lib/atlas.ts FRAMES. */
-const CSS_FALCON = { wide: { x: 50, y: 17, w: 15 }, tall: { x: 30, y: 14, w: 46 } };
+const CSS_FALCON = { wide: { x: 65.6, y: 33.2, w: 11 }, tall: { x: 47.4, y: 20.4, w: 32 } };
 for (const id of ['wide', 'tall'] as const) {
   const a = FRAMES[id].falcon;
   const b = CSS_FALCON[id];
@@ -168,7 +168,7 @@ const split = (line: string) => {
     transform-origin: var(--ox) var(--oy);
   }
   /* Over the art, under the words. Closes in with the map: the script sets
-     its origin on Amman. */
+     its origin on the hub. */
   .hero-pins {
     position: absolute;
     inset: 0;
@@ -177,7 +177,7 @@ const split = (line: string) => {
   .hero[data-zoom] .hero-pins {
     scale: calc(1 + var(--p, 0) * 0.25);
   }
-  /* Scroll-out: the map closes in on Amman as the hero leaves (--p from the
+  /* Scroll-out: the map closes in on the falcon as the hero leaves (--p from the
      exit scene); every layer scales together, so the routes stay on their
      cities and the falcon on its city. The scale is only applied while the
      hero is actually leaving: at rest it is `none`, which also makes
@@ -190,7 +190,7 @@ const split = (line: string) => {
   /*
    * The stages. Each has its frame's aspect ratio. On a tablet and up the
    * stage is sized by the hero's height (so the falcon sits at the same
-   * height on every screen) and slid sideways so Amman is at 66% of the
+   * height on every screen) and slid sideways so its anchor is at 66% of the
    * width; the map, the routes and the graticule run on past the stage's
    * edges (overflow: visible), so wider screens simply see more of the
    * world. The map, the routes and the falcon share one stage box, so a
@@ -201,20 +201,21 @@ const split = (line: string) => {
     --H: calc(100cqh * 1.05);
     --W: calc(var(--H) * 1.6);
     position: absolute;
-    /* 0.628125 is Amman's x in the wide frame (src/lib/atlas.ts); --ax is
-       where in the hero Amman is put. */
+    /* 0.628125 is MAP_ANCHOR in src/lib/atlas.ts; --ax is where in the hero
+       that point of the map is put. */
     left: calc(var(--ax) - var(--W) * 0.628125);
     top: calc(100cqh * -0.025);
     inline-size: var(--W);
     block-size: var(--H);
   }
   .hero-zoom {
-    /* Amman, in the hero: 66% across (the words are on the left), and 39.6%
-       down a stage that starts 2.5% above the top and is 105% tall. The
-       same in Arabic: the map and the falcon never move or mirror. */
+    /* The map's anchor is 66% across the hero (the words are on the left),
+       the same in Arabic: the map and the falcon never move or mirror. The
+       hub, where the falcon lands and the zoom closes in, is at 75% × 49.8%
+       of a stage that starts 2.5% above the top and is 105% tall. */
     --ax: 66cqw;
-    --ox: var(--ax);
-    --oy: calc(100cqh * (0.396 * 1.05 - 0.025));
+    --ox: calc(var(--ax) + 100cqh * 1.68 * (0.75 - 0.628125));
+    --oy: calc(100cqh * (0.498 * 1.05 - 0.025));
   }
   .stage-tall {
     display: none;
@@ -222,9 +223,9 @@ const split = (line: string) => {
   /* Falcon: the same round numbers as FRAMES.wide.falcon in src/lib/atlas.ts. */
   .hero-falcon {
     position: absolute;
-    left: 50%;
-    top: 17%;
-    inline-size: 15%;
+    left: 65.6%;
+    top: 33.2%;
+    inline-size: 11%;
     transition: translate 1.2s var(--ease-out);
   }
   .hero-falcon :global(.falcon-stage) {
@@ -246,14 +247,14 @@ const split = (line: string) => {
       top: calc((100cqh - var(--H)) / 2.6);
     }
     .hero-zoom {
-      --ox: calc((100cqw - max(100cqw, 46.51cqh)) / 2 + max(100cqw, 46.51cqh) * 0.6929);
-      --oy: calc((100cqh - max(100cqw, 46.51cqh) * 2.15) / 2.6 + max(100cqw, 46.51cqh) * 2.15 * 0.3415);
+      --ox: calc((100cqw - max(100cqw, 46.51cqh)) / 2 + max(100cqw, 46.51cqh) * 0.7473);
+      --oy: calc((100cqh - max(100cqw, 46.51cqh) * 2.15) / 2.6 + max(100cqw, 46.51cqh) * 2.15 * 0.3441);
     }
     /* Falcon: FRAMES.tall.falcon. */
     .hero-falcon {
-      left: 30%;
-      top: 14%;
-      inline-size: 46%;
+      left: 47.4%;
+      top: 20.4%;
+      inline-size: 32%;
     }
   }
 
@@ -324,7 +325,7 @@ const split = (line: string) => {
   }
   @media (width >= 48rem) and (orientation: portrait) {
     /* The stage is sized by the hero's height, which here is the long side:
-       the map is magnified, so Amman moves toward the middle to keep the
+       the map is magnified, so its anchor moves toward the middle to keep the
        Gulf's capitals on screen. */
     .hero-zoom {
       --ax: 54cqw;
@@ -452,7 +453,7 @@ const split = (line: string) => {
     }
   }
   /* A phone on its side: the hero fits the screen instead of a 40rem
-     minimum. The wide map, with Amman pushed to the far right, so the
+     minimum. The wide map, with the falcon pushed to the far right, so the
      headline, kept to the other 58%, never meets
      the falcon. The line under it and the buttons sit below the falcon and
      may run wider. */
@@ -468,10 +469,10 @@ const split = (line: string) => {
       display: none;
     }
     .hero-zoom {
-      /* Amman's place across the hero. */
-      --ax: 78cqw;
-      --ox: var(--ax);
-      --oy: calc(100cqh * (0.396 * 1.05 - 0.025));
+      /* The map's anchor across the hero. */
+      --ax: 72cqw;
+      --ox: calc(var(--ax) + 100cqh * 1.68 * (0.75 - 0.628125));
+      --oy: calc(100cqh * (0.498 * 1.05 - 0.025));
     }
     .hero-stage {
       --H: calc(100cqh * 1.05);
@@ -480,9 +481,9 @@ const split = (line: string) => {
       top: calc(100cqh * -0.025);
     }
     .hero-falcon {
-      left: 50%;
-      top: 17%;
-      inline-size: 15%;
+      left: 65.6%;
+      top: 33.2%;
+      inline-size: 11%;
     }
     .hero-content {
       grid-template-rows: 1fr auto;

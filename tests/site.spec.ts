@@ -427,7 +427,7 @@ test('the hero atlas is hidden from assistive technology and still under reduced
   expect(running).toBe(0);
 });
 
-// ── The capitals around Amman: named in the page's language ──────────────
+// ── The capitals around the falcon: named in the page's language ──────────────
 const CAPITALS = {
   en: ['Damascus', 'Beirut', 'Amman', 'Jerusalem', 'Cairo', 'Riyadh', 'Doha', 'Abu Dhabi', 'Dubai'],
   ar: ['دمشق', 'بيروت', 'عمّان', 'القدس', 'القاهرة', 'الرياض', 'الدوحة', 'أبوظبي', 'دبي'],
@@ -538,6 +538,29 @@ for (const [width, height] of [
       }
     });
   }
+}
+
+// The beak's tip in the mark's own 240-unit box (falcon.svg).
+const BEAK = [205 / 240, 226 / 240] as const;
+
+for (const [width, height, frame] of [
+  [1920, 1080, 'wide'],
+  [1024, 768, 'wide'],
+  [768, 1024, 'wide'],
+  [844, 390, 'wide'],
+  [390, 844, 'tall'],
+  [320, 640, 'tall'],
+] as const) {
+  test(`the falcon's beak rests on the city its lines start from: ${width}x${height}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height });
+    await page.goto('/en');
+    const falcon = (await page.locator('.hero-falcon').boundingBox())!;
+    const hub = (await page.locator(`.atlas-${frame} .hub-dot`).first().boundingBox())!;
+    const beak = { x: falcon.x + falcon.width * BEAK[0], y: falcon.y + falcon.height * BEAK[1] };
+    const gap = Math.hypot(hub.x + hub.width / 2 - beak.x, hub.y + hub.height / 2 - beak.y);
+    expect(gap).toBeLessThan(falcon.width * 0.03);
+  });
 }
 
 test('the hero headline is not hidden behind an entrance (it is the LCP)', async ({ page }) => {

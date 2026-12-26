@@ -2,24 +2,23 @@
  * Build-time geometry for the hero atlas (only the resulting path data and
  * label positions reach the browser).
  *
- * The idea: the falcon lands on Amman, and every one of its feathers is a
- * route. The mark's five feather strokes all run from upper left to lower
- * right, and every origin city in the corridor data that sends to Amman
- * from the west (Toronto, New York, London, Paris, Berlin) lies north-west
- * of it: the great circles from those cities arrive at Amman inside a
- * 15° fan (bearings 314°–328°). So each feather is drawn out, from its tip,
- * along the real great circle it would have flown in on.
+ * The idea: the falcon lands on Abu Dhabi, one of the two cities the
+ * company works from, and every one of its feathers is a route. The mark's
+ * five feather strokes all run from upper left to lower right, and every
+ * origin city in the corridor data that sends from the west (Toronto, New
+ * York, London, Paris, Berlin) lies on that side of it. So each feather is
+ * drawn out, from its tip, toward the city it flew in from.
  *
  * Projection: Equal Earth, whose parallels are straight, so the engraved
  * hatching of the land runs along lines of latitude. Natural Earth 1:110m
  * land (public domain, via world-atlas); no country borders. Coordinates are
  * city centres from src/data/network-map.ts; nothing is hard-coded here.
  *
- * Around Amman, the Arab capitals: each is a place on the map with its name
- * in the page's language, and a line runs from Amman (where the beak lands)
- * to every one that is far enough away to need it. Names that would collide
- * are set apart by hand (see `capitals` in each frame), because a cluster
- * of capitals within a few millimetres cannot be placed by a rule.
+ * Around it, the Arab capitals: each is a place on the map with its name in
+ * the page's language, and a line runs from where the beak lands to every
+ * one that is far enough away to need it. Names that would collide are set
+ * apart by hand (see `capitals` in each frame), because a cluster of
+ * capitals within a few millimetres cannot be placed by a rule.
  *
  * Two frames, because a phone is not a small desktop: `wide` (1600×1000)
  * for tablets and up, `tall` (400×860) for phones, each with its own
@@ -47,9 +46,9 @@ interface CapitalPlace {
   anchor: 'start' | 'middle' | 'end';
   /** A hairline from the dot to the name, for names set apart from it. */
   leader?: boolean;
-  /** A line from Amman to this capital. */
+  /** A line from the hub to this capital. */
   spoke?: boolean;
-  /** The dot is already drawn (Amman's). */
+  /** The dot is already drawn (the hub's). */
   noDot?: boolean;
   /** The dot only: where a name would collide with its neighbours. */
   noName?: boolean;
@@ -81,23 +80,24 @@ export const FRAMES: Record<FrameId, FrameSpec> = {
   wide: {
     w: 1600,
     h: 1000,
-    falcon: { x: 50, y: 17, w: 15 },
+    falcon: { x: 65.6, y: 33.2, w: 11 },
     centreLon: 24,
     scale: 720,
     corridors: heroCorridors,
     named: ['london', 'paris', 'berlin'],
-    // Offsets are from each dot. The Levant three sit under the falcon's head
-    // and within 30 units of Amman, so their names stand to its right.
+    // Offsets are from each dot. The Levant's four are within 30 units of
+    // each other, so their names stand apart, clear of the falcon's wing
+    // on one side and of the Atlantic's lines under them.
     capitals: {
-      amman: { dx: 16, dy: 5, anchor: 'start', noDot: true },
-      damascus: { dx: 14, dy: -4, anchor: 'start' },
-      beirut: { dx: 22, dy: -22, anchor: 'start', leader: true },
-      jerusalem: { dx: -12, dy: -3, anchor: 'end' },
+      amman: { dx: 12, dy: 12, anchor: 'start', spoke: true },
+      damascus: { dx: 2, dy: -21, anchor: 'middle', spoke: true },
+      beirut: { dx: -10, dy: 0, anchor: 'end', spoke: true },
+      jerusalem: { dx: -9, dy: -9, anchor: 'end', spoke: true },
       cairo: { dx: -9, dy: 15, anchor: 'end', spoke: true },
       riyadh: { dx: 0, dy: 20, anchor: 'middle', spoke: true },
       doha: { dx: 0, dy: 20, anchor: 'middle', spoke: true },
-      abuDhabi: { dx: 10, dy: 16, anchor: 'start', spoke: true },
-      dubai: { dx: 10, dy: -6, anchor: 'start', spoke: true },
+      abuDhabi: { dx: 14, dy: 16, anchor: 'start', noDot: true },
+      dubai: { dx: 10, dy: -4, anchor: 'start' },
       // Further out, a step quieter. North Africa's three sit along one fan
       // across the Mediterranean: Algiers and Tunis named above their dots,
       // clear of the lines running under them.
@@ -120,28 +120,38 @@ export const FRAMES: Record<FrameId, FrameSpec> = {
   tall: {
     w: 400,
     h: 860,
-    falcon: { x: 30, y: 14, w: 46 },
+    falcon: { x: 47.4, y: 20.4, w: 32 },
     centreLon: 30,
-    scale: 330,
+    scale: 380,
     corridors: ['london', 'berlin', 'toronto'],
-    named: ['london', 'berlin'],
-    // A phone is 390px wide: the Levant three sit under the falcon (so they
-    // are not drawn) and Abu Dhabi's name would land on Riyadh's (a dot
-    // without a name). Every name is on the wider frame, from a tablet up.
+    named: ['berlin'],
+    // A phone is 390px wide: one name for the Levant, and Doha's would land
+    // on Riyadh's (a dot without a name). Every name is on the wider frame,
+    // from a tablet up.
     capitals: {
-      cairo: { dx: -6, dy: 3, anchor: 'end', spoke: true },
-      riyadh: { dx: -6, dy: 12, anchor: 'end', spoke: true },
-      doha: { dx: -4, dy: -7, anchor: 'end', spoke: true },
-      abuDhabi: { dx: 0, dy: 0, anchor: 'start', spoke: true, noName: true },
-      dubai: { dx: 5, dy: -7, anchor: 'middle', spoke: true },
+      amman: { dx: -6, dy: 0, anchor: 'end', spoke: true },
+      cairo: { dx: -6, dy: 6, anchor: 'end', spoke: true },
+      riyadh: { dx: 0, dy: 13, anchor: 'middle', spoke: true },
+      doha: { dx: 0, dy: 0, anchor: 'start', spoke: true, noName: true },
+      abuDhabi: { dx: 7, dy: 12, anchor: 'start', noDot: true },
+      dubai: { dx: 7, dy: -4, anchor: 'start' },
     },
   },
 };
 
-/** The falcon mark's beak tip, in its own 240-unit box: it lands on Amman. */
+/** Where the falcon lands, and every line starts: the company's city in the
+ *  Gulf (the other is Washington; see `Places.astro`). */
+const HUB = capitals.abuDhabi;
+
+/** The point of the wide frame, across, that the hero keeps at 66% of its
+ *  width (Hero.astro's CSS uses the same number): the map stays where it is
+ *  whatever the screen, and the words keep the open half. */
+export const MAP_ANCHOR = 0.628125;
+
+/** The falcon mark's beak tip, in its own 240-unit box: it lands on the hub. */
 const BEAK: Pt = [205, 226];
 /** The mark's third stroke is the head and beak (FalconFlight.astro lists
- *  the strokes in the same order): it reaches Amman and carries no route. */
+ *  the strokes in the same order): it reaches the hub and carries no route. */
 const BEAK_STROKE = 2;
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -169,13 +179,18 @@ function strokes() {
     });
 }
 
-function bearingFromAmman(key: CityKey): number {
-  const a = cities.amman;
-  const c = cities[key];
-  const [l1, p1, l2, p2] = [a.lon, a.lat, c.lon, c.lat].map((v) => (v * Math.PI) / 180) as [number, number, number, number];
-  const y = Math.sin(l2 - l1) * Math.cos(p2);
-  const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(l2 - l1);
-  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+/** A route's first stretch: out of the feather's tip T along its direction,
+ *  into the heading g at J. */
+function headControls(T: Pt, dir: Pt, J: Pt, g: Pt): [Pt, Pt] {
+  const span = Math.hypot(J[0] - T[0], J[1] - T[1]);
+  return [
+    [T[0] + dir[0] * span * 0.5, T[1] + dir[1] * span * 0.5],
+    [J[0] - g[0] * span * 0.35, J[1] - g[1] * span * 0.35],
+  ];
+}
+function headPath(T: Pt, dir: Pt, J: Pt, g: Pt): string {
+  const [c1, c2] = headControls(T, dir, J, g);
+  return `M${r1(T[0])} ${r1(T[1])}C${r1(c1[0])} ${r1(c1[1])} ${r1(c2[0])} ${r1(c2[1])} ${r1(J[0])} ${r1(J[1])}`;
 }
 
 export interface HeroRoute {
@@ -210,7 +225,7 @@ export interface HeroSpoke {
 
 export interface HeroPlace {
   key: CapitalKey;
-  /** The dot (absent for Amman, whose dot and ring are drawn separately). */
+  /** The dot (absent for the hub, whose dot and ring are drawn separately). */
   dot?: { x: number; y: number } | undefined;
   name?: string | undefined;
   tx: number;
@@ -225,7 +240,8 @@ export interface HeroPin {
   key: PinKey;
   name: string;
   route: boolean;
-  /** Where its line starts: Amman, or where its route leaves the falcon
+  base: boolean;
+  /** Where its line starts: the hub, or where its route leaves the falcon
    *  (heading g; the stretch from the feather's tip is the route's `head`,
    *  drawn under the falcon with the map). */
   from: [number, number];
@@ -247,12 +263,14 @@ export interface HeroFrame {
   land: string;
   routes: HeroRoute[];
   cities: HeroCity[];
-  /** The capitals: lines out of Amman and the places they reach. */
-  hub: { spokes: HeroSpoke[]; places: HeroPlace[] };
+  /** The capitals: the hub's own point, the lines out of it and the places
+   *  they reach. */
+  hub: { x: number; y: number; spokes: HeroSpoke[]; places: HeroPlace[] };
   /** The places set on the screen rather than on the map. */
   pins: HeroPin[];
-  amman: { x: number; y: number; name: string; coords: string };
   falcon: FrameSpec['falcon'];
+  /** The falcon at rest, in frame units: what a line above it is cut by. */
+  mark: { d: string; transform: string };
 }
 
 const cache = new Map<string, HeroFrame>();
@@ -263,13 +281,13 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
   const spec = FRAMES[id];
   const { w: W, h: H } = spec;
 
-  // Falcon box in frame units; Amman is where its beak lands.
+  // Falcon box in frame units; the hub is where its beak lands.
   const fb = { x: (spec.falcon.x / 100) * W, y: (spec.falcon.y / 100) * H, w: (spec.falcon.w / 100) * W };
   const A: Pt = [fb.x + (BEAK[0] / 240) * fb.w, fb.y + (BEAK[1] / 240) * fb.w];
   const fromFalcon = ([fx, fy]: Pt): Pt => [fb.x + (fx / 240) * fb.w, fb.y + (fy / 240) * fb.w];
 
   const projection = geoEqualEarth().rotate([-spec.centreLon, 0]).scale(spec.scale).translate([0, 0]).precision(0.6);
-  const [ax, ay] = projection([cities.amman.lon, cities.amman.lat])!;
+  const [ax, ay] = projection([HUB.lon, HUB.lat])!;
   projection.translate([A[0] - ax, A[1] - ay]);
   // Keep land past the frame only where a screen can see it. The wide stage
   // slides sideways and wider screens see more of the world beside it, but
@@ -286,49 +304,71 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
   const project = (lon: number, lat: number) => projection([lon, lat]) as Pt;
 
   // Feathers ordered across the fan (by where their tip sits across the
-  // mark's axis), corridors by the bearing they arrive on: paired in that
-  // order, no two routes cross.
+  // mark's axis), corridors by the angle at which each city is seen from the
+  // hub: paired in that order, no two routes cross.
   const feathers = strokes()
     .filter((_, i) => i !== BEAK_STROKE)
     .map((s) => ({ ...s, across: s.tip[0] * 0.75 - s.tip[1] * 0.66 }))
     .sort((a, b) => a.across - b.across);
-  const byBearing = [...heroCorridors].sort((a, b) => bearingFromAmman(a) - bearingFromAmman(b));
-
   // A place of src/lib/pins.ts, for a 2:1 hero: the hero's stage is 1.05
-  // of its height tall, starts 2.5% above it and puts Amman at 66% across
-  // (Hero.astro), so a hero height is W / 1.68 frame units.
+  // of its height tall, starts 2.5% above it and puts MAP_ANCHOR at 66%
+  // across (Hero.astro), so a hero height is W / 1.68 frame units.
   const U = W / 1.68;
-  const pinAt = (x: number, y: number): Pt => [A[0] + (x - 0.66) * 2 * U, (y + 0.025) * U];
+  const pinAt = (x: number, y: number): Pt => [MAP_ANCHOR * W + (x - 0.66) * 2 * U, (y + 0.025) * U];
   const pinFor = (key: string) => (spec.pins ? PINS.find((p) => p.key === key) : undefined);
   const pinned = new Map<string, { head: string; j: Pt; g: Pt; d: string }>();
 
-  const routes: HeroRoute[] = byBearing
+  const target = (key: CityKey): Pt => {
+    const pin = pinFor(key);
+    return pin ? pinAt(pin.x, pin.y) : project(cities[key].lon, cities[key].lat);
+  };
+  const angle = (key: CityKey) => {
+    const [x, y] = target(key);
+    return Math.atan2(A[1] - y, A[0] - x);
+  };
+  const byAngle = [...heroCorridors].sort((a, b) => angle(a) - angle(b));
+
+  const routes: HeroRoute[] = byAngle
     .map((key, i) => ({ key, feather: feathers[i]! }))
     .filter(({ key }) => spec.corridors.includes(key))
     .map(({ key, feather }) => {
       const T = fromFalcon(feather.tip);
       const c = cities[key];
-      const interpolate = geoInterpolate([cities.amman.lon, cities.amman.lat], [c.lon, c.lat]);
+      const m = fb.w * 0.04;
+      const offFalcon = ([x, y]: Pt) => x < fb.x - m || x > fb.x + fb.w + m || y < fb.y - m || y > fb.y + fb.w + m;
+
+      // A pinned route heads straight for its place on the screen. It goes
+      // on in the layer above the falcon from J, so J is outside its box.
+      const pin = pinFor(key);
+      if (pin) {
+        const P = pinAt(pin.x, pin.y);
+        const length = Math.hypot(P[0] - T[0], P[1] - T[1]);
+        const g: Pt = [(P[0] - T[0]) / length, (P[1] - T[1]) / length];
+        let span = fb.w * 0.3;
+        const at = (s: number): Pt => [T[0] + g[0] * s, T[1] + g[1] * s];
+        while (!offFalcon(at(span))) span += 2;
+        const J = at(span);
+        const head = headPath(T, feather.dir, J, g);
+        const d = head + tailPath(J, g, P, 0.12);
+        pinned.set(key, { head, j: J, g, d });
+        return { key, name: c.name[locale], d, length: Math.round(length), exit: undefined, pinned: true, head };
+      }
+
+      const interpolate = geoInterpolate([HUB.lon, HUB.lat], [c.lon, c.lat]);
       const samples: Pt[] = Array.from({ length: 97 }, (_, k) => {
         const [lon, lat] = interpolate(k / 96);
         return project(lon, lat);
       });
       // Join the great circle clear of the falcon, with room for the
-      // feather to turn into the route. A pinned route goes on in the layer
-      // above the falcon from there, so it joins outside the falcon's box.
+      // feather to turn into the route.
       const reach = Math.hypot(T[0] - A[0], T[1] - A[1]);
-      const m = fb.w * 0.04;
-      const offFalcon = ([x, y]: Pt) => x < fb.x - m || x > fb.x + fb.w + m || y < fb.y - m || y > fb.y + fb.w + m;
-      const pinnedRoute = Boolean(pinFor(key));
-      let j = samples.findIndex((p) => Math.hypot(p[0] - A[0], p[1] - A[1]) > reach + fb.w * 0.3 && (!pinnedRoute || offFalcon(p)));
+      let j = samples.findIndex((p) => Math.hypot(p[0] - A[0], p[1] - A[1]) > reach + fb.w * 0.3);
       if (j < 1) j = Math.min(6, samples.length - 2);
       const J = samples[j]!;
       const next = samples[j + 1]!;
       const gl = Math.hypot(next[0] - J[0], next[1] - J[1]) || 1;
       const g: Pt = [(next[0] - J[0]) / gl, (next[1] - J[1]) / gl];
-      const span = Math.hypot(J[0] - T[0], J[1] - T[1]);
-      const c1: Pt = [T[0] + feather.dir[0] * span * 0.5, T[1] + feather.dir[1] * span * 0.5];
-      const c2: Pt = [J[0] - g[0] * span * 0.35, J[1] - g[1] * span * 0.35];
+      const [c1, c2] = headControls(T, feather.dir, J, g);
       const rest = samples.slice(j + 1);
 
       let length = 0;
@@ -348,15 +388,7 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
         prev = p;
       }
 
-      const head = `M${r1(T[0])} ${r1(T[1])}C${r1(c1[0])} ${r1(c1[1])} ${r1(c2[0])} ${r1(c2[1])} ${r1(J[0])} ${r1(J[1])}`;
-      const pin = pinFor(key);
-      if (pin) {
-        const P = pinAt(pin.x, pin.y);
-        const d = head + tailPath(J, g, P, 0.12);
-        pinned.set(key, { head, j: J, g, d });
-        return { key, name: c.name[locale], d, length: Math.round(length), exit: undefined, pinned: true, head };
-      }
-
+      const head = headPath(T, feather.dir, J, g);
       const end = samples[samples.length - 1]!;
       const inside = (p: Pt) => p[0] >= 0 && p[0] <= W && p[1] >= 0 && p[1] <= H;
       let exit: HeroRoute['exit'];
@@ -385,7 +417,7 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
   const underFalcon = ([x, y]: Pt) => x > fb.x - pad && x < fb.x + fb.w + pad && y > fb.y - pad && y < fb.y + fb.w + pad;
   const margin = W * 0.03;
   const shown: HeroCity[] = (Object.keys(cities) as CityKey[])
-    .filter((key) => key !== 'amman' && spec.corridors.includes(key))
+    .filter((key) => spec.corridors.includes(key))
     .map((key) => ({ key, p: project(cities[key].lon, cities[key].lat) }))
     .filter(({ p }) => p[0] > margin && p[0] < W - margin && p[1] > margin && p[1] < H - margin && !underFalcon(p))
     .map(({ key, p }) => {
@@ -401,15 +433,15 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
       };
     });
 
-  // The capitals. Each line is the real great circle from Amman, so the
-  // Gulf's three run almost together, as the cities do.
+  // The capitals. Each line is the real great circle from the hub, so the
+  // Levant's four run almost together, as the cities do.
   const hubSpokes: HeroSpoke[] = [];
   const hubPlaces: HeroPlace[] = [];
   for (const key of Object.keys(spec.capitals) as CapitalKey[]) {
     const place = spec.capitals[key]!;
     if (place.skip?.includes(locale)) continue;
     const c = capitals[key];
-    const interpolate = geoInterpolate([cities.amman.lon, cities.amman.lat], [c.lon, c.lat]);
+    const interpolate = geoInterpolate([HUB.lon, HUB.lat], [c.lon, c.lat]);
     const [px, py] = project(c.lon, c.lat);
     const anchor = place.anchor;
     const tx = r1(px + place.dx);
@@ -448,6 +480,7 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
         key: pin.key,
         name,
         route: Boolean(pin.route),
+        base: Boolean(pin.base),
         from: [r1(from[0]), r1(from[1])],
         g: route && [r1(route.g[0] * 1000) / 1000, r1(route.g[1] * 1000) / 1000],
         x: pin.x,
@@ -468,10 +501,10 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
     land: path(feature(landTopo, landTopo.objects.land)) ?? '',
     routes,
     cities: shown,
-    hub: { spokes: hubSpokes, places: hubPlaces },
+    hub: { x: r1(A[0]), y: r1(A[1]), spokes: hubSpokes, places: hubPlaces },
     pins,
-    amman: { x: r1(A[0]), y: r1(A[1]), name: cities.amman.name[locale], coords: coords(cities.amman.lon, cities.amman.lat) },
     falcon: spec.falcon,
+    mark: { d: falconSvg.match(/ d="([^"]+)"/)?.[1] ?? '', transform: `translate(${r1(fb.x)} ${r1(fb.y)}) scale(${fb.w / 240})` },
   };
   cache.set(`${id}:${locale}`, frame);
   return frame;

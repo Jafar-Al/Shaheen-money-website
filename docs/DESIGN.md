@@ -7,13 +7,14 @@ decisions that are not obvious from the code. Values live in
 
 ## The idea
 
-**The falcon lands on Amman, and its feathers become the routes.** The hero
+**The falcon lands on Abu Dhabi, and its feathers become the routes.** The hero
 is a quiet atlas (the land a soft tone on the brand navy, only the corridor
 cities named); the Shaheen falcon flies in and lands on the city, and
-each of its feathers runs out as a route to a city people send from. Around
-Amman, thin lines run out to the capitals: the Arab capitals first, then,
-a step quieter, Africa's, Europe's, Asia's and the Americas'. The inner pages, the
-footer and the 404 carry no feather drawing: the falcon is the one mark.
+each of its feathers runs out as a route to a city people send from. From
+there, thin lines run out to the capitals: the Arab capitals first, then,
+a step quieter, Africa's, Europe's, Asia's and the Americas'. Washington, the
+company's other city, has a line as strong as a feather's. The inner pages,
+the footer and the 404 carry no feather drawing: the falcon is the one mark.
 
 **Two temperatures.** *Night* is the digital world: the wallet, the network,
 the app. *Paper* is the physical world: cash in a hand, a receipt, the shop
@@ -151,7 +152,7 @@ in Arabic, and only the legibility mask moves to the other side.
 
 | Component | What it is |
 | --- | --- |
-| `home/Hero`, `home/HeroAtlas` | Equal Earth atlas (d3-geo, world-atlas 110m): the land a soft tone on navy, no grid lines; the five feather routes to Toronto, New York, London, Paris and Berlin, and, around Amman, the nine Arab capitals (Damascus, Beirut, Amman, Jerusalem, Cairo, Riyadh, Doha, Abu Dhabi, Dubai) named in the page's language, with a real great-circle line from Amman to each of the five that are far from it, and, a step quieter and after them, Rabat, Algiers, Tunis, Abuja, N'Djamena, Madrid, Rome, Islamabad and New Delhi. Every place's dot is white, and its line starts there. Seven places are set on the screen rather than on the map (`src/lib/pins.ts`): Toronto, New York, Washington and Brasília on the left, Moscow and Beijing on the right, Khartoum under Cairo, each centred where the design puts it or, on a screen where that spot is taken, at the nearest spot clear of the words, the header, the falcon and the other names, its line bowed only as far as it must be to stay off them (`src/scripts/home/pins.ts`). They have their own layer, over the masks that quieten the map. The map, the falcon and the words keep the same places in both languages. An upright tablet drops the middle of Africa's names, Madrid, India's two, Washington and Brasília. Three compositions: wide (Amman at 66%, the words on the left: the map itself never mirrors), tall (phones: fewer names, since the Levant three sit under the falcon and Abu Dhabi's would land on Riyadh's; on a short phone only Cairo's stays), and a phone on its side (the routes only: the map is a few hundred pixels tall there) (Amman moved to the far right, so the headline never meets the falcon) |
+| `home/Hero`, `home/HeroAtlas` | Equal Earth atlas (d3-geo, world-atlas 110m): the land a soft tone on navy, no grid lines; the five feather routes to Toronto, New York, London, Paris and Berlin, and, around Abu Dhabi, where the beak lands, the nine Arab capitals (Damascus, Beirut, Amman, Jerusalem, Cairo, Riyadh, Doha, Abu Dhabi, Dubai) named in the page's language, with a real great-circle line to each that is far enough to need one, and, a step quieter and after them, Rabat, Algiers, Tunis, Abuja, N'Djamena, Madrid, Rome, Islamabad and New Delhi. Every place's dot is white, and its line starts there. Seven places are set on the screen rather than on the map (`src/lib/pins.ts`): Toronto, New York, Washington and Brasília on the left, Moscow and Beijing on the right, Khartoum under Cairo, each centred where the design puts it or, on a screen where that spot is taken, at the nearest spot clear of the words, the header, the falcon and the other names, its line bowed only as far as it must be to stay off them (`src/scripts/home/pins.ts`). They have their own layer, over the masks that quieten the map. The map, the falcon and the words keep the same places in both languages. Every line passes under the falcon. An upright tablet drops the middle of Africa's names, Madrid, Islamabad, New Delhi and, across the Atlantic, all but Washington. Three compositions: wide (the falcon at three quarters across, the words on the left: the map itself never mirrors), tall (phones: fewer names, one for the Levant, and Doha's would land on Riyadh's; on a short phone only Cairo's stays), and a phone on its side (the routes to Europe only: the map is a few hundred pixels tall there, with the falcon moved to the far right, so the headline never meets it) |
 | `art/MoneyGramShop` | the MoneyGram storefront in the same engraving; the real logo sits on its sign in HTML, never redrawn |
 | `home/CashPickupFlow` | Night: the MoneyGram cash pickup in five stages (Balance, Withdraw, Transfer, MoneyGram, Ready) along a feather line; its amount and code are an example |
 | `home/PoweredBy` | Stellar, MoneyGram and OwlPay on a paper slip in the hero's open corner (under the first screen on a phone); it lands at the end of the hero's entrance, the logos in turn, in CSS alone (static under reduced motion) |
@@ -208,7 +209,7 @@ homepage, gzipped. There is no GSAP. Scrolling is native.
 
 - **The falcon and the logo are untouched.** The project rules keep both
   exactly as they are, so the new hero is built *around* the falcon: the
-  atlas behind it is new, the falcon's own flight lands it on Amman, and its
+  atlas behind it is new, the falcon's own flight lands it on Abu Dhabi, and its
   feathers become the routes. The globe keeps its geography, projection and
   animation: a night plate in the Network chapter, its routes in signal.
   Redrawing the falcon would be a separate, deliberate change to those

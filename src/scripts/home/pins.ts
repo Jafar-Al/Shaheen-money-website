@@ -182,7 +182,7 @@ export function initPins(hero: HTMLElement): void {
       text.setAttribute('y', t[1].toFixed(1));
       text.setAttribute('text-anchor', best.anchor);
       // A route's line starts where it leaves the falcon (its stretch over
-      // the falcon is drawn under it, with the map); a capital's at Amman.
+      // the falcon is drawn under it, with the map); a capital's at the hub.
       const path = pathOf(curve(from, d, bow, heading), heading && `M${from[0].toFixed(1)} ${from[1].toFixed(1)}`);
       for (const line of lines) {
         line.setAttribute('d', path);
@@ -190,9 +190,9 @@ export function initPins(hero: HTMLElement): void {
       }
     }
 
-    // The layer closes in on Amman with the map as the hero scrolls away.
-    const amman = hero.querySelector('.atlas-wide .amman-dot');
-    const ab = amman && box(amman);
+    // The layer closes in on the hub with the map as the hero scrolls away.
+    const hub = hero.querySelector('.atlas-wide .hub-dot');
+    const ab = hub && box(hub);
     if (ab) layer.parentElement!.style.transformOrigin = `${(ab.left + ab.right) / 2}px ${(ab.top + ab.bottom) / 2}px`;
     layer.toggleAttribute('data-laid', true);
   };

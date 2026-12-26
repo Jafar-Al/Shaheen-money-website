@@ -18,7 +18,7 @@ import { localeStaticPaths, type Locale } from '../../../i18n/config';
 /**
  * The pitch deck, ten 1280 × 720 slides, printed to
  * public/media/shaheen-money-pitch-deck-<locale>.pdf by scripts/build-docs.mjs.
- * The cover is the homepage's first screen: the falcon landing on Amman on
+ * The cover is the homepage's first screen: the falcon landing on Abu Dhabi on
  * the same map. Everything else is the site's copy and sourced facts; no
  * market sizes, traction or projections are stated, because none have been
  * supplied.
@@ -322,9 +322,9 @@ const lastWord = (line: string) => {
   }
   .s-falcon {
     position: absolute;
-    left: 50%;
-    top: 17%;
-    inline-size: 15%;
+    left: 65.6%;
+    top: 33.2%;
+    inline-size: 11%;
   }
   .s-falcon :global(.falcon-stage) {
     inline-size: 100%;
@@ -345,6 +345,15 @@ const lastWord = (line: string) => {
     display: flex;
     flex-direction: column;
     gap: 18px;
+  }
+  /* The map never mirrors, so in Arabic too the words keep its open half, on
+     the left; Moscow's line would run into the logo on the right. */
+  :global(:lang(ar)) .s-cover-copy {
+    inline-size: fit-content;
+    margin-inline-start: auto;
+  }
+  :global(:lang(ar)) .s-stage :global([data-pin='moscow']) {
+    display: none;
   }
   .s-cover-title {
     font-size: 76px;
