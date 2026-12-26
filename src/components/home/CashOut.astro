@@ -6,9 +6,9 @@ import Slip from '../ui/Slip.astro';
 import Stamp from '../ui/Stamp.astro';
 import Gap from '../ui/Gap.astro';
 import SourceNote from '../ui/SourceNote.astro';
+import PartnerLogo from '../ui/PartnerLogo.astro';
 import MoneyGramShop from '../art/MoneyGramShop.astro';
 import { home } from '../../copy/home';
-import { common } from '../../copy/common';
 import { facts } from '../../data/facts';
 import { formatUsd } from '../../lib/format';
 import { figureHTML } from '../../lib/figure';
@@ -18,7 +18,7 @@ import type { Locale } from '../../i18n/config';
  * 02 — Cash out: digital money becoming physical, on Paper.
  *
  * The page turns from Night to Paper here, at a plain edge. Three zones on a
- * desktop (the text and the line crediting MoneyGram; the MoneyGram shopfront with the
+ * desktop (the text and the MoneyGram seal; the MoneyGram shopfront with the
  * withdrawal slip and the "cash collected" toast; the three steps),
  * one under the other on a phone. A single hairline comes down from the top
  * of the section into the shop's sign (src/scripts/home/cashout.ts measures
@@ -37,7 +37,6 @@ interface Props {
 const { locale, n } = Astro.props;
 const t = home[locale].cashOut;
 const app = home[locale].app.collect;
-const ui = common[locale].ui;
 const minimum = facts.pricing.minCashOutUsd;
 
 // "482 719" → two groups of digit cells, each a counter wheel (aria-hidden;
@@ -70,7 +69,16 @@ for (let x = 0; x < 118; ) {
       <p class="lead">{t.lead}</p>
       <div class="co-rule" aria-hidden="true"></div>
       <p class="co-powered" data-reveal>
-        {t.powered}
+        <span class="co-seal" role="img" aria-label={t.handover}>
+          <span class="co-seal-line" aria-hidden="true"></span>
+          <span class="co-disc co-disc-shaheen" aria-hidden="true">
+            <svg viewBox="0 0 240 240" focusable="false"><use href="#falcon-mark"></use></svg>
+          </span>
+          <span class="co-disc co-disc-mg" aria-hidden="true">
+            <PartnerLogo name="moneygram-mark" height={40} decorative class="co-mg-mark" />
+          </span>
+        </span>
+        <span class="co-powered-text">{t.powered}</span>
       </p>
     </header>
 
@@ -134,9 +142,6 @@ for (let x = 0; x < 118; ) {
         </div>
       </div>
 
-      <p class="co-hint">
-        <span class="label">{ui.illustrativeHint}</span>
-      </p>
     </div>
 
     <div class="co-steps">
@@ -193,11 +198,84 @@ for (let x = 0; x < 118; ) {
     font-size: var(--text-h3);
   }
 
-  /* ── The line that credits MoneyGram ─────────────────────────────── */
+  /* ── The handover seal: Shaheen and MoneyGram, interlocked ─────────── */
   .co-powered {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
     color: var(--fg-2);
     font-size: var(--text-body-s);
     line-height: var(--lh-body-s);
+  }
+  .co-seal {
+    --disc: 2.5rem;
+    --lap: calc(var(--disc) / 3);
+    position: relative;
+    flex: none;
+    inline-size: calc(var(--disc) * 2 - var(--lap));
+    block-size: var(--disc);
+  }
+  .co-disc {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: var(--disc);
+    block-size: var(--disc);
+    border-radius: var(--radius-full);
+  }
+  .co-disc-shaheen {
+    inset-inline-start: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    background-color: var(--raised);
+    border: 1px solid var(--line-strong);
+    color: var(--fg);
+  }
+  .co-disc-shaheen svg {
+    inline-size: 56%;
+    block-size: 56%;
+    fill: currentColor;
+  }
+  /* MoneyGram's mark as it comes, on a white disc (the way the app shows
+     it), on top, ringed in paper so the two read as interlocked rather than
+     merged. */
+  .co-disc-mg {
+    inset-inline-start: calc(var(--disc) - var(--lap));
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    background-color: var(--color-white);
+    border: 1px solid var(--line-strong);
+    outline: 2px solid var(--bg);
+  }
+  .co-disc-mg :global(.co-mg-mark) {
+    inline-size: 62%;
+    block-size: 62%;
+    object-fit: contain;
+  }
+  /* The short feather hairline that joins them while they are apart; the
+     discs cover it once they are together. */
+  .co-seal-line {
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
+    inset-block-start: 50%;
+    inline-size: 1.0625rem;
+    block-size: 1px;
+    background-color: var(--accent);
+  }
+  .co-powered[data-revealed] .co-disc-shaheen {
+    animation: co-slide-in 1000ms var(--ease-in-out) 500ms both;
+    --from: calc(var(--dir, 1) * -13px);
+  }
+  .co-powered[data-revealed] .co-disc-mg {
+    animation: co-slide-in 1000ms var(--ease-in-out) 500ms both;
+    --from: calc(var(--dir, 1) * 13px);
+  }
+  @keyframes co-slide-in {
+    from {
+      translate: var(--from) 0;
+    }
   }
 
   /* ── The art: shopfront, slip and toast on one stage ────────────────── */
@@ -507,17 +585,6 @@ for (let x = 0; x < 118; ) {
     }
   }
 
-  /* The honest line under the art. */
-  .co-hint {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.875rem;
-    max-inline-size: 30rem;
-    inline-size: 100%;
-    margin-inline: auto;
-    color: var(--fg-3);
-  }
 
   /* A phone's stage is narrow: the slip takes more of it and its header
      gives up some size, so nothing collides. */
@@ -564,6 +631,7 @@ for (let x = 0; x < 118; ) {
   }
 
   /* Lite motion: reveals without the extras. */
+  :global(html[data-motion='lite']) .co-powered .co-disc,
   :global(html[data-motion='lite']) .co-strip,
   :global(html[data-motion='lite']) .co-stage :global(.co-slip),
   :global(html[data-motion='lite']) .co-stage :global(.co-stamp),
@@ -580,6 +648,9 @@ for (let x = 0; x < 118; ) {
 
   @media (forced-colors: active) {
     .co-toast {
+      border-color: CanvasText;
+    }
+    .co-disc-shaheen {
       border-color: CanvasText;
     }
   }

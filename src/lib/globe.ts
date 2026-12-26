@@ -4,9 +4,7 @@
  * Real geography: Natural Earth 1:110m land and country borders (public
  * domain, via world-atlas) in an orthographic projection, so continents,
  * cities and routes sit exactly where they are. Routes follow great circles,
- * the shortest path a real flight or transfer "travels". The land is
- * coloured as it looks from space: green, with the desert and steppe
- * countries sand-coloured and the ice sheets white.
+ * the shortest path a real flight or transfer "travels".
  */
 import { geoDistance, geoGraticule, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo';
 import { feature, mesh } from 'topojson-client';
@@ -35,20 +33,6 @@ const centre: [number, number] = [globeCenter.lon, globeCenter.lat];
 const landTopo = land110 as unknown as Topology<{ land: GeometryCollection }>;
 const countriesTopo = countries110 as unknown as Topology<{ countries: GeometryCollection }>;
 
-/** Countries that are mostly desert or dry steppe (ISO 3166 numeric, as
- *  world-atlas numbers them): Sahara, the Sahel's north, Arabia, Iran to
- *  Central Asia and Mongolia, the Horn, the Kalahari and Namib, Australia. */
-const DRY = new Set([
-  '732', '478', '466', '012', '434', '818', '562', '148', '729', '682', '887', '512', '784', '634', '414', '400', '368',
-  '760', '364', '004', '586', '795', '860', '398', '496', '706', '262', '232', '516', '072', '036',
-]);
-/** The ice sheets: Greenland and Antarctica. */
-const ICE = new Set(['304', '010']);
-const countriesIn = (ids: Set<string>) => ({
-  type: 'GeometryCollection' as const,
-  geometries: countriesTopo.objects.countries.geometries.filter((g) => ids.has(String(g.id))),
-});
-
 export interface GlobeCity {
   key: CityKey;
   x: number;
@@ -62,9 +46,6 @@ export interface GlobeGeometry {
   sphere: string;
   graticule: string;
   land: string;
-  /** The desert and steppe countries, and the ice sheets, over the land. */
-  dry: string;
-  ice: string;
   borders: string;
   routes: string[];
   cities: GlobeCity[];
@@ -92,8 +73,6 @@ export function globeGeometry(locale: Locale): GlobeGeometry {
     sphere: path({ type: 'Sphere' }) ?? '',
     graticule: path(geoGraticule10()) ?? '',
     land: path(feature(landTopo, landTopo.objects.land)) ?? '',
-    dry: path(feature(countriesTopo, countriesIn(DRY))) ?? '',
-    ice: path(feature(countriesTopo, countriesIn(ICE))) ?? '',
     borders: path(mesh(countriesTopo, countriesTopo.objects.countries, (a, b) => a !== b)) ?? '',
     routes: corridors.map(([a, b]) =>
       path({

@@ -22,7 +22,7 @@ as its story moves from a transfer abroad to cash in your hand; the header
 takes the temperature of whatever is under it.
 
 **Honesty as an object.** What the site cannot yet prove is marked, and the
-marks are designed, not apologetic: a rubber stamp for a *Note*, and a plain caption under every sample screen; numbered mono footnotes with a dated source
+marks are designed, not apologetic: a rubber stamp for a *Note*, numbered mono footnotes with a dated source
 under every figure; the app shown as it is (the app's own screenshots, or
 screens rebuilt from them), never invented. A figure without a source cannot render
 (`src/data/facts.ts`, `Sourced<T>`).
@@ -158,7 +158,7 @@ in Arabic, and only the legibility mask moves to the other side.
 | `ui/PartnerLogo` | partners' logos, self-hosted and never recoloured (`src/assets/partners/`, see SOURCE.md there) |
 | `app/AppIcon` | the app icon |
 | `media/Film` | the ten-second brand film as a quiet inline player: silent, looping, playing only while on screen and never under reduced motion or Data Saver, with a pause button; nothing is fetched until it plays |
-| `app/Device` | real stills from the app's screen recording (`src/assets/app/`) in the site's handset: one phone, a front-and-back pair, or two phones as a flow (Withdraw, then Cash pickup); the Arabic pages show the Arabic dark screens; a caption says the names and amounts are examples |
+| `app/Device` | real stills from the app's screen recording (`src/assets/app/`) in the site's handset: one phone, a front-and-back pair, or two phones as a flow (Withdraw, then Cash pickup); the Arabic pages show the Arabic dark screens |
 | `layouts/PrintLayout`, `pages/[locale]/media/company-profile`, `…/pitch-deck` | the company profile (A4, five pages) and the pitch deck (16:9, ten slides), made of the site's own components and copy and printed to PDF by `npm run docs` |
 | `ui/Chapter`, `ui/PageHero` | the homepage chapter frame; the inner-page hero: breadcrumb, headline, lead |
 | `ui/Slip`, `ui/Stamp` | the paper slip; the rubber stamp (Note, Sourced, Mock data) |
@@ -167,7 +167,8 @@ in Arabic, and only the legibility mask moves to the other side.
 | `ui/Accordion` | native `details`/`summary`, animated with `::details-content` |
 | `ui/Button`, `ui/TextLink` | pill buttons (solid is the temperature's inverse, never blue) and underlined text links |
 | `ui/Gap` | a dev-only marker for missing content (`?todo=1`); production renders nothing |
-| `site/Header`, `site/Footer`, `site/LocaleSwitch` | header that takes the temperature under it; footer with the plume and the official-links slip; the EN / ع segmented switch |
+| `site/Header`, `site/Footer`, `site/LocaleSwitch` | header that takes the temperature under it; footer with the plume and the official-links slip; the language menu: a pill with the current language, and every language of the site under it, in its own name |
+| `site/Places` | the two cities the company works from: a location pin each, joined by a route (footer, contact page) |
 
 ## Motion
 
@@ -209,17 +210,15 @@ homepage, gzipped. There is no GSAP. Scrolling is native.
   exactly as they are, so the new hero is built *around* the falcon: the
   atlas behind it is new, the falcon's own flight lands it on Amman, and its
   feathers become the routes. The globe keeps its geography, projection and
-  animation; since December 2026 it is coloured as the Earth looks from
-  space (sea, green land, sand-coloured desert and steppe countries, white
-  ice, lit from the upper left; the `globe-*` tokens), a light plate in the
-  Network chapter. Redrawing the falcon would be a separate, deliberate
-  change to those rules.
+  animation: a night plate in the Network chapter, its routes in signal.
+  Redrawing the falcon would be a separate, deliberate change to those
+  rules.
 - **The app is shown, never mocked.** The phones (`app/Device`) show real
   stills from the team's screen recording of the app 3.0 (the home screen in
   light and dark, the falcon button's menu, Withdraw and Cash pickup), each
-  the median of the still frames of its moment, never redrawn. Their
-  caption says the recording uses the app's sample account. The cash slip
-  shows the example $200.00 and code 482 719, with the same caption. The homepage's closing section shows the
+  the median of the still frames of its moment, never redrawn. The
+  recording uses the app's sample account, and the cash slip shows the
+  example $200.00 and code 482 719. The homepage's closing section shows the
   falcon button's menu.
 - **Simple on purpose.** The first redesign was crowded and hard to
   follow. The homepage went from nine chapters and about 19,000 px (1440

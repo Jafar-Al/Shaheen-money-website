@@ -1,110 +1,148 @@
 ---
 // In the browser: src/scripts/locale-switch.ts (part of BaseLayout's one script).
+import Icon from '../ui/Icon.astro';
 import { common } from '../../copy/common';
-import { localeMeta, type Locale } from '../../i18n/config';
+import { localeMeta, locales, type Locale } from '../../i18n/config';
 
 /**
- * The language switch, always visible: a two-state segmented
- * control, EN | ع, with an indicator under the current language that slides
- * across when the other is chosen. The other language is a link to the
- * same page in that language, never to its homepage. Where the browser
- * supports cross-document view transitions the pages cross-fade.
+ * The language menu: the current language on a pill, and every language of
+ * the site in the list under it, each in its own name. It reads the
+ * registry (src/i18n/config.ts), so a new language appears here as soon as
+ * it is added there. Each one links to the same page in that language,
+ * never to its homepage.
+ *
+ * Native <details>: it opens without JavaScript; the script adds closing on
+ * Escape and on a click elsewhere. `up` opens it above the pill (the
+ * footer). A narrow phone shows the short mark in place of the name.
  */
 interface Props {
   locale: Locale;
   /** Same page in each locale. */
   hrefs: Record<Locale, string>;
+  up?: boolean;
   class?: string;
 }
 
-const { locale, hrefs, class: className } = Astro.props;
-const t = common[locale].nav;
-const order: Locale[] = ['en', 'ar'];
-const short: Record<Locale, string> = { en: 'EN', ar: 'ع' };
+const { locale, hrefs, up = false, class: className } = Astro.props;
+const label = common[locale].footer.language;
 ---
 
-<div
-  class:list={['lang-switch', locale === 'ar' && 'is-ar', className]}
-  role="group"
-  aria-label={common[locale].footer.language}
-  dir="ltr"
-  data-locale-switch
->
-  <span class="lang-indicator" aria-hidden="true"></span>
-  {
-    order.map((l) =>
-      l === locale ? (
-        <span class="lang-seg is-current" lang={l} aria-current="true">
-          <span aria-hidden="true">{short[l]}</span>
-          <span class="sr-only">{localeMeta[l].name}</span>
-        </span>
-      ) : (
-        <a class="lang-seg" href={hrefs[l]} hreflang={l} lang={l} title={t.switchLanguage} data-lang-link>
-          <span aria-hidden="true">{short[l]}</span>
-          <span class="sr-only">{localeMeta[l].name}</span>
-        </a>
-      ),
-    )
-  }
-</div>
+<details class:list={['lang', up && 'lang-up', className]} data-lang-menu>
+  <summary class="lang-pill">
+    <span class="sr-only">{label}: {localeMeta[locale].name}</span>
+    <span class="lang-name" aria-hidden="true">{localeMeta[locale].name}</span>
+    <span class="lang-short" aria-hidden="true">{localeMeta[locale].short}</span>
+    <Icon name="chevron-down" size={16} class="lang-chevron" />
+  </summary>
+  <ul class="lang-list" role="list" aria-label={label}>
+    {
+      locales.map((l) => (
+        <li>
+          {l === locale ? (
+            <span class="lang-item is-current" lang={l} dir={localeMeta[l].dir} aria-current="true">
+              {localeMeta[l].name}
+              <Icon name="check" size={16} />
+            </span>
+          ) : (
+            <a class="lang-item" href={hrefs[l]} hreflang={l} lang={l} dir={localeMeta[l].dir}>
+              {localeMeta[l].name}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</details>
 
 <style>
-  .lang-switch {
+  .lang {
     position: relative;
-    display: inline-grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    inline-size: 5.5rem;
-    block-size: 2.75rem;
-    padding: 3px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-full);
-  }
-  .lang-seg {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    block-size: 100%;
-    border-radius: var(--radius-full);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    color: var(--fg-2);
-    transition: color var(--motion-hover) var(--ease-hover);
-  }
-  .lang-seg[lang='ar'] {
-    font-family: var(--font-plex-arabic), var(--font-sans);
-    font-size: 1rem;
-    letter-spacing: 0;
+    font-size: var(--text-nav);
     line-height: 1;
   }
-  .lang-seg.is-current {
-    color: var(--inverse-fg);
+  .lang-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    padding-inline: 1.125rem 0.875rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-full);
+    color: var(--fg);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: border-color var(--motion-hover) var(--ease-hover);
   }
-  a.lang-seg:hover {
+  .lang-pill::-webkit-details-marker {
+    display: none;
+  }
+  .lang-pill:hover,
+  .lang[open] .lang-pill {
+    border-color: currentColor;
+  }
+  .lang-short {
+    display: none;
+  }
+  .lang-pill :global(.lang-chevron) {
+    transition: rotate var(--motion-standard) var(--ease-out);
+  }
+  .lang[open] .lang-pill :global(.lang-chevron) {
+    rotate: 180deg;
+  }
+
+  .lang-list {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    min-inline-size: 11rem;
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    background-color: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+  }
+  .lang-up .lang-list {
+    inset-block: auto calc(100% + 0.5rem);
+    inset-inline: 0 auto;
+  }
+  .lang-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: var(--target-min);
+    padding-inline: 0.875rem;
+    border-radius: var(--radius);
+    color: var(--fg-2);
+    font-weight: 500;
+  }
+  .lang-item[lang='ar'] {
+    font-family: var(--font-plex-arabic), var(--font-sans);
+  }
+  .lang-item.is-current {
     color: var(--fg);
   }
-  .lang-indicator {
-    position: absolute;
-    inset-block: 3px;
-    inset-inline-start: 3px;
-    inline-size: calc(50% - 3px);
-    border-radius: var(--radius-full);
-    background-color: var(--inverse-bg);
-    transition: translate var(--motion-standard) var(--ease-out);
+  a.lang-item:hover {
+    color: var(--fg);
+    background-color: var(--line);
   }
-  .is-ar .lang-indicator {
-    translate: 100% 0;
-  }
-  /* Chosen: the indicator crosses before the next page arrives. */
-  .lang-switch.is-switching .lang-indicator {
-    translate: 100% 0;
-  }
-  .is-ar.is-switching .lang-indicator {
-    translate: 0 0;
-  }
-  .lang-switch.is-switching .lang-seg.is-current {
-    color: var(--fg-2);
+
+  /* In the header of a narrow phone the pill keeps to the short mark. */
+  @media (width < 30rem) {
+    .lang:not(.lang-up) .lang-pill {
+      gap: 0.25rem;
+      padding-inline: 0.75rem 0.5rem;
+    }
+    .lang:not(.lang-up) .lang-name {
+      display: none;
+    }
+    .lang:not(.lang-up) .lang-short {
+      display: inline;
+    }
   }
 </style>

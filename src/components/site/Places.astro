@@ -1,0 +1,92 @@
+---
+import Icon from '../ui/Icon.astro';
+import { common } from '../../copy/common';
+import type { Locale } from '../../i18n/config';
+
+/**
+ * The two cities the company works from: a location pin each, joined by a
+ * route the way the hero's map joins its cities. Used in the footer and on
+ * the contact page.
+ */
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+const { locale, class: className } = Astro.props;
+const { places } = common[locale].footer;
+---
+
+<div class:list={['places', className]}>
+  <ul class="places-list" role="list">
+    {
+      places.map((place) => (
+        <li class="place">
+          <Icon name="pin" size={28} class="place-pin" />
+          <span class="place-city font-display">{place.city}</span>
+          <span class="place-country label">{place.country}</span>
+          <svg class="place-route" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 19Q50 -17 100 19" />
+          </svg>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  /* Sized by the column it stands in: the footer's full width, or a narrow
+     aside, where each name still keeps to one line. */
+  .places {
+    container-type: inline-size;
+  }
+  .places-list {
+    --gap: clamp(1rem, 6cqi, 5rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 14rem));
+    column-gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .place {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .place :global(.place-pin) {
+    margin-inline-start: -0.3125rem;
+    color: var(--accent);
+  }
+  .place-city {
+    margin-block-start: 0.75rem;
+    font-size: min(var(--text-h3), 7.5cqi);
+    line-height: var(--lh-h3);
+    white-space: nowrap;
+    color: var(--fg);
+  }
+  :global(:lang(ar)) .place-city {
+    font-weight: 500;
+  }
+  .place-country {
+    margin-block-start: 0.25rem;
+    color: var(--fg-2);
+  }
+  /* From one pin to the next, clear of both. */
+  .place-route {
+    position: absolute;
+    inset-block-start: 0.125rem;
+    inset-inline-start: 1.875rem;
+    inline-size: calc(100% + var(--gap) - 2.375rem);
+    block-size: 1.125rem;
+    fill: none;
+    stroke: var(--accent);
+    stroke-opacity: 0.6;
+  }
+  .place-route path {
+    vector-effect: non-scaling-stroke;
+  }
+  .place:last-child .place-route {
+    display: none;
+  }
+</style>

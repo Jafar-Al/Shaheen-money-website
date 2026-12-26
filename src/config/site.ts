@@ -29,6 +29,12 @@ export const contact = {
   securityEmail: 'hello@shaheen.money',
 } as const;
 
+/** Partners' own pages the site points to. */
+export const partnerLinks = {
+  /** MoneyGram Ramps: the countries it covers, live, with those that offer cash-in as well as cash-out marked. */
+  moneygramCountries: 'https://xramps.moneygram.com/#coverage',
+} as const;
+
 export type SocialNetwork = 'instagram' | 'facebook' | 'linkedin' | 'tiktok' | 'youtube' | 'whatsapp';
 
 export const socials: ReadonlyArray<{ network: SocialNetwork; label: string; href: string }> = [

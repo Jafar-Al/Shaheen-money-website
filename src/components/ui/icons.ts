@@ -14,6 +14,7 @@ export const icons = {
   'arrow-right': `${shaftH}<path d="M13.25 6.75 18.5 12l-5.25 5.25"/>`,
   'arrow-down': `${shaftV}<path d="M6.75 13.25 12 18.5l5.25-5.25"/>`,
   'arrow-up-right': '<path fill="currentColor" stroke="none" d="M6.47 16.47 16.2 6.74l1.06 1.06-9.73 9.73-1.25.19z"/><path d="M9.25 6.75h8v8"/>',
+  'chevron-down': '<path d="m6.5 9.5 5.5 5.5 5.5-5.5"/>',
   plus: '<path d="M12 4.5v15M4.5 12h15"/>',
   minus: '<path d="M4.5 12h15"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',

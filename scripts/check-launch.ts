@@ -32,7 +32,7 @@ if (!facts.digitalDollar) add('BLOCKER', 'What a digital dollar is and what back
 
 // ── Homepage sections that are empty without data ──────────────────────
 if (!facts.pricing.schedule) add('BLOCKER', 'Fee schedule for the homepage "What it costs" section ("Low fees" must be substantiated)');
-if (!facts.coverage) add('SHOULD', 'Verified country list. The globe shows example corridors and the FAQ tells people to ask us; a published list is better');
+if (!facts.coverage) add('SHOULD', 'Verified country list. The FAQ and the network section link to MoneyGram\'s live list; our own is better');
 // Fees: receiving, sending and paying at zero commission, and nothing else.
 // No comparison table, no further rows.
 if (!facts.pricing.minCashOutUsd) add('SHOULD', 'Minimum cash-out amount (homepage "Cash out", hero evidence row)');

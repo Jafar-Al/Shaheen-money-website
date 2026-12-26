@@ -20,15 +20,14 @@ import { href, type Locale } from '../../i18n/config';
  * draws out into the great circle it flew in on (Toronto, New York, London,
  * Paris, Berlin) and a first transfer runs down a route into the falcon.
  *
- * The headline, the three lines under it and both controls are in the HTML
+ * The headline, the sentences under it and both controls are in the HTML
  * and visible from the first frame (no script, no wait on the art): LCP is
  * the headline. Everything behind them is decorative, aria-hidden, and
  * dropped in forced colours. Reduced motion renders the final state.
  *
  * The entrance, in order and in CSS alone (transform and opacity, nothing
- * moves around it): the headline's two lines rise, then the three lines
- * under it; as the falcon lands (1.6s) a short feather line draws before
- * each of the three; from 1.1s the Powered by slip lands beside them
+ * moves around it): the headline's two lines rise, then the text under
+ * it; from 1.1s the Powered by slip lands beside them
  * (PoweredBy.astro, which follows the hero in the source).
  *
  * Composition: art across the top band, words across the bottom left. In
@@ -74,24 +73,24 @@ const split = (line: string) => {
 <section class="hero t-night under-header" data-temp="night" aria-labelledby="hero-title" data-hero>
   <div class="page hero-content">
     <div class="hero-copy">
-      <h1 id="hero-title" class="hero-title">
-        {
-          t.title.map((line, i) => {
-            const [lead, word] = split(line);
-            return (
-              <span class={`hero-line hero-line-${i}`}>
-                <span class="hero-line-inner">
-                  {lead}
-                  <em class="emph">{word}</em>
-                </span>{' '}
-              </span>
-            );
-          })
-        }
-      </h1>
-      <ul class="hero-points" role="list">
-        {t.points.map((point) => <li class="hero-point">{point}</li>)}
-      </ul>
+      <div class="hero-words">
+        <h1 id="hero-title" class="hero-title">
+          {
+            t.title.map((line, i) => {
+              const [lead, word] = split(line);
+              return (
+                <span class={`hero-line hero-line-${i}`}>
+                  <span class="hero-line-inner">
+                    {lead}
+                    <em class="emph">{word}</em>
+                  </span>{' '}
+                </span>
+              );
+            })
+          }
+        </h1>
+        <p class="hero-sub">{t.points.join(' ')}</p>
+      </div>
       <div class="hero-actions">
         <DownloadButton locale={locale} label={t.cta} />
         <Button href="#how" variant="line" arrow="down">{t.explore}</Button>
@@ -282,11 +281,28 @@ const split = (line: string) => {
     align-items: flex-start;
     gap: 1.5rem;
   }
+  .hero-words {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: inherit;
+  }
   /* From a tablet up the words sit on the left in Arabic too, under the
      open half of the map, each line set right to left. */
   @media (width >= 48rem) {
     :global([dir='rtl']) .hero-copy {
       align-items: flex-end;
+    }
+    /* The text is as wide as the headline over it, so both start on the
+       same edge. */
+    :global([dir='rtl']) .hero-words {
+      align-self: flex-end;
+      inline-size: fit-content;
+    }
+    :global([dir='rtl']) .hero-sub {
+      inline-size: 0;
+      min-inline-size: min(100%, 34rem);
     }
   }
   .hero-title {
@@ -343,54 +359,14 @@ const split = (line: string) => {
       translate: 0 0;
     }
   }
-  .hero-points {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+  /* Rises into place after the headline, the way the headline does: visible
+     from the first frame, never appearing from nothing. */
+  .hero-sub {
     max-inline-size: 34rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
     font-size: var(--text-body-l);
     line-height: var(--lh-body-l);
-    color: var(--fg);
-  }
-  /* Each line rises into place after the headline, the way the headline
-     does: visible from the first frame, never appearing from nothing. */
-  .hero-point {
-    --i: 0;
-    display: grid;
-    grid-template-columns: 1.125rem minmax(0, 1fr);
-    column-gap: 0.75rem;
-    animation: line-up 1s var(--ease-out) both;
-    animation-delay: calc(0.24s + var(--i) * 0.12s);
-  }
-  .hero-point:nth-child(2) {
-    --i: 1;
-  }
-  .hero-point:nth-child(3) {
-    --i: 2;
-  }
-  /* The feather line before each: a signal hairline that draws itself in,
-     from the start of the line, as the falcon lands. Centred on the first
-     line of text. */
-  .hero-point::before {
-    content: '';
-    align-self: start;
-    block-size: 1.5px;
-    margin-block-start: calc(var(--lh-body-l) * 0.5em - 0.75px);
-    background-color: var(--accent);
-    transform-origin: calc(50% - 50% * var(--dir)) 50%;
-    animation: feather-draw 0.6s var(--ease-in-out) both;
-    animation-delay: calc(1.6s + var(--i) * 0.14s);
-  }
-  @keyframes feather-draw {
-    from {
-      scale: 0 1;
-    }
-    to {
-      scale: 1 1;
-    }
+    color: var(--fg-2);
+    animation: line-up 1s var(--ease-out) 0.24s both;
   }
   .hero-actions {
     display: flex;
@@ -409,7 +385,7 @@ const split = (line: string) => {
      query): the lines, the buttons and the evidence keep clear of it. The
      headline sits above the slip and keeps its full measure. */
   @media (width >= 64rem) and (height >= 32rem) {
-    .hero-points,
+    .hero-sub,
     .hero-actions,
     .hero-evidence {
       /* The slip is 15.48 × its --pb-s wide; 2rem between. */
@@ -446,7 +422,7 @@ const split = (line: string) => {
     .hero-copy {
       gap: 1.125rem;
     }
-    .hero-points {
+    .hero-sub {
       font-size: var(--text-body);
     }
     .hero-actions {
@@ -525,7 +501,7 @@ const split = (line: string) => {
     .hero-line {
       display: block;
     }
-    .hero-points {
+    .hero-sub {
       max-inline-size: 34em;
       font-size: var(--text-body-s);
     }

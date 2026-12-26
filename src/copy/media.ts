@@ -34,7 +34,7 @@ export const media = defineCopy({
     licence: 'Licence',
     docsTitle: 'Company documents',
     appTitle: 'The app',
-    appLead: 'The app as it shows itself, in light mode and dark: the home screen, the falcon button and its three options, and a withdrawal to cash at MoneyGram. Use these rather than a photo of a phone; the names and amounts are examples.',
+    appLead: 'The app as it shows itself, in light mode and dark: the home screen, the falcon button and its three options, and a withdrawal to cash at MoneyGram®. Use these rather than a photo of a phone; the names and amounts are examples.',
     pressTitle: 'Press enquiries',
     pressBody: 'For interviews, comment or anything else, write to us and say it is a press enquiry.',
     pressCta: 'Contact us',
@@ -43,7 +43,7 @@ export const media = defineCopy({
     founded: 'Founder and CEO',
     description: 'What Shaheen Money is',
     descriptionBody:
-      'One secure, global digital dollar account, in partnership with MoneyGram, OwlPay and Stellar. It lets people receive money from abroad instantly and for free, cash it out at a MoneyGram near them, and pay or send anywhere, without borders, for free.',
+      'One secure, global digital dollar account, in partnership with MoneyGram®, OwlPay and Stellar. It lets people receive money from abroad instantly and for free, cash it out at a MoneyGram® near them, and pay or send anywhere, without borders, for free.',
   },
   ar: {
     meta: {
@@ -78,7 +78,7 @@ export const media = defineCopy({
     licence: 'الترخيص',
     docsTitle: 'ملفات الشركة',
     appTitle: 'التطبيق',
-    appLead: 'التطبيق كما يعرض نفسه، بالوضع الفاتح والداكن: الشاشة الرئيسية، وزر الصقر وخياراته الثلاثة، والسحب نقداً من MoneyGram. استخدمها بدل تصوير شاشة الهاتف، والأسماء والمبالغ الظاهرة أمثلة فقط.',
+    appLead: 'التطبيق كما يعرض نفسه، بالوضع الفاتح والداكن: الشاشة الرئيسية، وزر الصقر وخياراته الثلاثة، والسحب نقداً من MoneyGram®\u200e. استخدمها بدل تصوير شاشة الهاتف، والأسماء والمبالغ الظاهرة أمثلة فقط.',
     pressTitle: 'الاستفسارات الصحفية',
     pressBody: 'للمقابلات أو التعليقات أو أي شيء آخر، راسلنا واذكر أن الاستفسار صحفي.',
     pressCta: 'تواصل معنا',
@@ -87,6 +87,6 @@ export const media = defineCopy({
     founded:'المؤسس والرئيس التنفيذي',
     description: 'ما هو شاهين موني',
     descriptionBody:
-      'حساب واحد آمن وعالمي بالدولار الرقمي، بشراكة مع MoneyGram و OwlPay و Stellar، بيخلّي الناس تستقبل أموالها من برّا فوراً وبدون رسوم، وتسحبها كاش من MoneyGram قريب منها، وتدفع أو تبعت لأي مكان، بدون حدود وبدون رسوم.',
+      'حساب واحد آمن وعالمي بالدولار الرقمي، بشراكة مع MoneyGram®\u200e و OwlPay و Stellar، بيخلّي الناس تستقبل أموالها من برّا فوراً وبدون رسوم، وتسحبها كاش من MoneyGram®\u200e قريب منها، وتدفع أو تبعت لأي مكان، بدون حدود وبدون رسوم.',
   },
 });

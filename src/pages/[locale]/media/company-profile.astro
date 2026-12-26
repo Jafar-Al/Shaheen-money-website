@@ -33,7 +33,7 @@ const locale = Astro.params.locale as Locale;
 const d = docs[locale];
 const a = about[locale];
 const h = home[locale];
-const cities = common[locale].footer.cities;
+const cities = common[locale].footer.places.map((place) => place.city).join(' · ');
 const founder = facts.team[0];
 const fees = facts.pricing.schedule;
 const figures = ['global-cost', 'sdg-target'].map((id) => problemStats.find((s) => s.id === id)).filter((s) => s !== undefined);

@@ -132,8 +132,8 @@ export const documentSlots: DownloadSlot[] = [
     id: 'pitch-deck',
     title: { en: 'Pitch deck', ar: 'العرض التقديمي' },
     description: {
-      en: 'One digital dollar account, in ten slides: the problem, the app, cash-out with MoneyGram, pricing, trust and the team.',
-      ar: 'حساب واحد بالدولار الرقمي، في عشر شرائح: المشكلة، والتطبيق، والسحب النقدي مع MoneyGram، والأسعار، والثقة، والفريق.',
+      en: 'One digital dollar account, in ten slides: the problem, the app, cash-out with MoneyGram®, pricing, trust and the team.',
+      ar: 'حساب واحد بالدولار الرقمي، في عشر شرائح: المشكلة، والتطبيق، والسحب النقدي مع MoneyGram®\u200e، والأسعار، والثقة، والفريق.',
     },
     file: { en: '/media/shaheen-money-pitch-deck-en.pdf', ar: '/media/shaheen-money-pitch-deck-ar.pdf' },
   },
@@ -192,7 +192,7 @@ export const appScreens: DownloadFile[] = [
   describe('/media/shaheen-money-app-home-dark-ar.png', { en: 'Home screen in Arabic, dark mode (PNG)', ar: 'الشاشة الرئيسية بالعربي، الوضع الداكن (PNG)' }),
   describe('/media/shaheen-money-app-menu-dark-ar.png', { en: 'Side menu in Arabic, dark mode (PNG)', ar: 'القائمة الجانبية بالعربي، الوضع الداكن (PNG)' }),
   describe('/media/shaheen-money-app-pay-menu.png', { en: 'The falcon button: Get paid, Send, Scan to pay (PNG)', ar: 'زر الصقر: استلام، إرسال، دفع بالمسح (PNG)' }),
-  describe('/media/shaheen-money-app-withdraw.png', { en: 'Withdraw: cash pickup with MoneyGram (PNG)', ar: 'السحب: استلام نقدي من MoneyGram (PNG)' }),
+  describe('/media/shaheen-money-app-withdraw.png', { en: 'Withdraw: cash pickup with MoneyGram®\u200e (PNG)', ar: 'السحب: استلام نقدي من MoneyGram®\u200e (PNG)' }),
   describe('/media/shaheen-money-app-cash-pickup.png', { en: 'Cash pickup: the amount (PNG)', ar: 'الاستلام النقدي: المبلغ (PNG)' }),
 ];
 

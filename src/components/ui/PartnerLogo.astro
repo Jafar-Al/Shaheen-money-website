@@ -3,10 +3,11 @@ import { getImage } from 'astro:assets';
 import stellar from '../../assets/partners/stellar.png';
 import owlpay from '../../assets/partners/owlpay.png';
 import moneygram from '../../assets/partners/moneygram.png';
+import moneygramMark from '../../assets/partners/moneygram-mark.png';
 
 /**
  * A partner's logo, exactly as the partner draws it: never recoloured,
- * redrawn or locked up with the Shaheen mark.
+ * redrawn or locked up with the Shaheen mark beyond the MoneyGram handover.
  * Self-hosted (the CSP allows images from 'self' only).
  *
  * All three are the partners' official logos (src/assets/partners/SOURCE.md):
@@ -14,6 +15,8 @@ import moneygram from '../../assets/partners/moneygram.png';
  * ground: on Night it sits on a paper plate), Stellar's from
  * its 2026 press kit, OwlPay's official lockup (the two owls over
  * the name). Their backgrounds were made transparent; nothing else changed.
+ * `moneygram-mark` is MoneyGram's mark alone, cropped from that same file,
+ * for the round seal beside the Shaheen mark (CashOut.astro).
  *
  * `height` is the largest height it is shown at, in CSS pixels; the width
  * follows the file. One lossless PNG is made at three times that height and
@@ -23,7 +26,8 @@ import moneygram from '../../assets/partners/moneygram.png';
 const logos = {
   stellar: { src: stellar, alt: 'Stellar' },
   owlpay: { src: owlpay, alt: 'OwlPay' },
-  moneygram: { src: moneygram, alt: 'MoneyGram' },
+  moneygram: { src: moneygram, alt: 'MoneyGram®' },
+  'moneygram-mark': { src: moneygramMark, alt: 'MoneyGram®' },
 } as const;
 
 interface Props {

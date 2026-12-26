@@ -8,8 +8,14 @@ import Icon from './Icon.astro';
  * HTML whether or not anyone opens it. Where the browser can animate to
  * `auto` (interpolate-size), the answer unfolds; elsewhere it simply opens.
  */
+interface AccLink {
+  href: string;
+  label: string;
+  /** Opens another site in a new tab; the text read out to say so. */
+  external?: string;
+}
 interface Props {
-  items: Array<{ q: string; a: string; link?: { href: string; label: string } | undefined }>;
+  items: Array<{ q: string; a: string; link?: AccLink | undefined }>;
   class?: string;
 }
 const { items, class: className } = Astro.props;
@@ -33,9 +39,15 @@ const { items, class: className } = Astro.props;
           <p>{item.a}</p>
           {item.link && (
             <p>
-              <a href={item.link.href} class="acc-link">
+              <a
+                href={item.link.href}
+                class="acc-link"
+                target={item.link.external ? '_blank' : undefined}
+                rel={item.link.external ? 'noopener noreferrer' : undefined}
+              >
                 {item.link.label}
-                <Icon name="arrow-right" size={16} directional />
+                {item.link.external && <span class="sr-only">{item.link.external}</span>}
+                <Icon name={item.link.external ? 'arrow-up-right' : 'arrow-right'} size={16} directional={!item.link.external} />
               </a>
             </p>
           )}

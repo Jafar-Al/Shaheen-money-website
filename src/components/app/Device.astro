@@ -32,8 +32,8 @@ import type { Locale } from '../../i18n/config';
  * the Arabic side menu behind
  * it, with its light and dark switch. The other screens exist in English
  * only, so they stay in English.
- * The caption says the recording uses the app's sample account, so the
- * names and amounts are examples.
+ * The recording uses the app's sample account: the names and amounts are
+ * examples.
  */
 type Screen = 'home' | 'home-dark' | 'menu' | 'pay' | 'withdraw' | 'cash-pickup';
 
@@ -102,7 +102,6 @@ const alts: Record<Screen, string> = {
       )
     }
   </div>
-  <figcaption class="device-caption label">{ui.illustrativeHint}</figcaption>
 </figure>
 
 <style>
@@ -189,11 +188,6 @@ const alts: Record<Screen, string> = {
   }
   .device-flow + .device-flow {
     margin-block-start: 10%;
-  }
-  .device-caption {
-    max-inline-size: 26ch;
-    text-align: center;
-    color: var(--fg-2);
   }
   @media (width < 48rem) {
     .device-stage {

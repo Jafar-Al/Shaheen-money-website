@@ -4,9 +4,11 @@ export const locales = ['en', 'ar'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
 
-export const localeMeta: Record<Locale, { dir: 'ltr' | 'rtl'; name: string; ogLocale: string }> = {
-  en: { dir: 'ltr', name: 'English', ogLocale: 'en_US' },
-  ar: { dir: 'rtl', name: 'العربية', ogLocale: 'ar_AR' },
+/** `name` is the language's own name for itself and `short` its mark on a
+ *  phone: both are what the language menu shows. */
+export const localeMeta: Record<Locale, { dir: 'ltr' | 'rtl'; name: string; short: string; ogLocale: string }> = {
+  en: { dir: 'ltr', name: 'English', short: 'EN', ogLocale: 'en_US' },
+  ar: { dir: 'rtl', name: 'العربية', short: 'ع', ogLocale: 'ar_AR' },
 };
 
 export function isLocale(value: unknown): value is Locale {

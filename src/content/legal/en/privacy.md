@@ -10,7 +10,7 @@ Effective Date: December 18, 2026
 
 This Privacy Policy explains how Bankey LLC, doing business as Shaheen Money ("Shaheen Money," "we," "our," or "us"), collects, uses, shares, stores, and protects personal information when you use the Shaheen Money mobile application, website, APIs, and related services (collectively, the "Services").
 
-Shaheen Money gives you one secure, global account in digital dollars: you can receive money from abroad, cash it out at a MoneyGram location near you, and pay or send it on. Shaheen Money is a financial technology company, not a bank. Your account is self-custodial: we never hold your money, and your balance stays under your control.
+Shaheen Money gives you one secure, global account in digital dollars: you can receive money from abroad, cash it out at a MoneyGram® location near you, and pay or send it on. Shaheen Money is a financial technology company, not a bank. Your account is self-custodial: we never hold your money, and your balance stays under your control.
 
 We wrote this policy to be read, not skimmed past. It tells you what we collect, why, who we share it with, and the choices you have.
 
@@ -84,11 +84,11 @@ We may collect information about how you interact with the Services, including:
 
 With your permission, we may collect your approximate or precise location to:
 
-- show you the MoneyGram locations nearest to you where you can cash out;
+- show you the MoneyGram® locations nearest to you where you can cash out;
 - help detect and prevent fraud;
 - support regulatory compliance where it applies.
 
-You can turn location access off at any time in your device settings. Some features, such as finding the nearest MoneyGram location, may then work less well or not at all.
+You can turn location access off at any time in your device settings. Some features, such as finding the nearest MoneyGram® location, may then work less well or not at all.
 
 ### When you contact us
 
@@ -100,7 +100,7 @@ We use personal information to:
 
 - open, run, and maintain your account;
 - carry out your instructions, such as receiving, sending, and paying money;
-- help you cash out at a MoneyGram location;
+- help you cash out at a MoneyGram® location;
 - verify that it is really you who is signing in;
 - keep your account and the Services secure;
 - detect, prevent, and investigate fraud and abuse;
@@ -117,9 +117,9 @@ We process only the information reasonably necessary for these purposes.
 
 When money is sent to you or you send money to someone, we process the details needed to complete the transaction: who it is from or to, the amount, the time, and the transaction reference.
 
-### Cashing out at MoneyGram
+### Cashing out at MoneyGram®
 
-Cash pickup is provided by MoneyGram, an independent Third-Party Provider. When you choose to cash out, we share with MoneyGram only what it needs to pay you, such as your name, the amount, and the transaction reference. MoneyGram may ask you for identification at the counter and processes that information under its own privacy policy and legal obligations.
+Cash pickup is provided by MoneyGram®, an independent Third-Party Provider. When you choose to cash out, we share with MoneyGram® only what it needs to pay you, such as your name, the amount, and the transaction reference. MoneyGram® may ask you for identification at the counter and processes that information under its own privacy policy and legal obligations.
 
 ## 5. Blockchain Information
 
@@ -137,12 +137,12 @@ Shaheen Money cannot change, delete, or erase information recorded on a public b
 
 ## 6. Third-Party Providers
 
-Some regulated financial services in Shaheen Money are provided by independent Third-Party Providers. Our partners include MoneyGram, OwlPay, and Stellar.
+Some regulated financial services in Shaheen Money are provided by independent Third-Party Providers. Our partners include MoneyGram®, OwlPay, and Stellar.
 
 These services may include:
 
 - identity verification;
-- cash pickup at MoneyGram locations;
+- cash pickup at MoneyGram® locations;
 - deposits, transfers, and card funding;
 - payment processing and settlement;
 - compliance screening;

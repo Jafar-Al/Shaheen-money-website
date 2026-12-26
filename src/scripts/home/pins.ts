@@ -73,7 +73,7 @@ export function initPins(hero: HTMLElement): void {
       [...root.querySelectorAll(sel)].map(measure).filter((b): b is Box => Boolean(b));
     // What a line must not cross: the words, as one block (nothing is set
     // in the gaps between their lines), and the Powered by slip.
-    const copy = boxes('#hero-title .hero-line-inner, .hero-point, .hero-actions > *, .hero-evidence', hero, still);
+    const copy = boxes('#hero-title .hero-line-inner, .hero-sub, .hero-actions > *, .hero-evidence', hero, still);
     const words = [
       ...(copy.length
         ? [
@@ -91,7 +91,7 @@ export function initPins(hero: HTMLElement): void {
     // map's other names.
     const falcon = hero.querySelector('.hero-falcon');
     const fb = falcon && still(falcon);
-    const header = boxes('[data-site-header] :is(.header-home, .nav-link, .header-lang, .header-cta, .menu-toggle)', document);
+    const header = boxes('[data-site-header] :is(.header-home, .lang-pill, .header-cta)', document);
     const taken = [
       ...words,
       ...header,

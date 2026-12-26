@@ -5,6 +5,7 @@ import TextLink from '../../components/ui/TextLink.astro';
 import Slip from '../../components/ui/Slip.astro';
 import Ledger from '../../components/ui/Ledger.astro';
 import Emph from '../../components/ui/Emph.astro';
+import Places from '../../components/site/Places.astro';
 import SocialLinks from '../../components/site/SocialLinks.astro';
 import FormShell from '../../components/forms/FormShell.astro';
 import TextField from '../../components/forms/TextField.astro';
@@ -28,7 +29,7 @@ const m = formMessages[locale];
 ---
 
 <BaseLayout locale={locale} path="/contact" title={t.meta.title} description={t.meta.description}>
-  <PageHero locale={locale} title={t.title} lead={t.lead} crumbs={[{ label: common[locale].nav.contact.title }]} />
+  <PageHero locale={locale} title={t.title} lead={t.lead} crumbs={[{ label: common[locale].nav.contact }]} />
 
   <section class="t-paper grain contact" data-temp="paper">
     <div class="page rhythm contact-grid">
@@ -81,7 +82,7 @@ const m = formMessages[locale];
         </section>
         <section class="contact-block">
           <h2 class="label contact-label">{t.placesTitle}</h2>
-          <p class="contact-places">{common[locale].footer.cities}</p>
+          <Places locale={locale} />
         </section>
         <section class="contact-block">
           <h2 class="label contact-label">{t.channelsTitle}</h2>
@@ -157,9 +158,6 @@ const m = formMessages[locale];
   .contact-block-ruled {
     padding-block-start: 2rem;
     border-block-start: 1px solid var(--line);
-  }
-  .contact-places {
-    font-size: var(--text-body-l);
   }
   .contact-meta {
     font-size: var(--text-body-s);

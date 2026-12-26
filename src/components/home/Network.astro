@@ -4,8 +4,11 @@ import Emph from '../ui/Emph.astro';
 import Gap from '../ui/Gap.astro';
 import Ledger from '../ui/Ledger.astro';
 import SourceNote from '../ui/SourceNote.astro';
+import TextLink from '../ui/TextLink.astro';
 import Globe from './Globe.astro';
+import { common } from '../../copy/common';
 import { home } from '../../copy/home';
+import { partnerLinks } from '../../config/site';
 import { facts } from '../../data/facts';
 import { formatAsOf, formatNumber } from '../../lib/format';
 import type { Locale } from '../../i18n/config';
@@ -13,10 +16,11 @@ import type { Locale } from '../../i18n/config';
 /**
  * 04 — The network, on Paper.
  *
- * The globe (Globe.astro), coloured as the Earth looks from space, with the
- * cities the money moves between. Beside it, the title, one sentence and
- * what moves along the lines: send, receive, cash out. Keeps the id
- * "network" so old links land.
+ * The globe (Globe.astro) is a night plate set into the paper page, with
+ * the cities the money moves between. Beside it, the title, one sentence,
+ * what moves along the lines (send, receive, cash in and out) and the way
+ * to MoneyGram's live list of countries. Keeps the id "network" so old
+ * links land.
  */
 interface Props {
   locale: Locale;
@@ -34,6 +38,9 @@ const { countries } = facts.network;
       <h2 id="network-title" class="text-display-l font-display"><Emph text={t.title} /></h2>
       <p class="lead">{t.lead}</p>
       <Ledger items={[...t.points]} numbered={false} as="ul" titleFace="sans" class="net-points" />
+      <TextLink href={partnerLinks.moneygramCountries} external>
+        {t.countriesCta}<span class="sr-only"> {common[locale].ui.opensNewTab}</span>
+      </TextLink>
       {
         countries ? (
           <div class="net-figures">

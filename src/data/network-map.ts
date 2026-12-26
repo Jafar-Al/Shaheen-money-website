@@ -36,7 +36,7 @@ export const cities = {
   beirut: { name: { en: 'Beirut', ar: 'بيروت' }, lon: 35.5, lat: 33.89, label: 'nw', minor: true },
   amman: { name: { en: 'Amman', ar: 'عمّان' }, lon: 35.93, lat: 31.95, label: 'e' },
   riyadh: { name: { en: 'Riyadh', ar: 'الرياض' }, lon: 46.68, lat: 24.71, label: 's', minor: true },
-  dubai: { name: { en: 'Dubai', ar: 'دبي' }, lon: 55.27, lat: 25.2, label: 'n' },
+  dubai: { name: { en: 'Dubai', ar: 'دبي' }, lon: 55.27, lat: 25.2, label: 'se' },
   nairobi: { name: { en: 'Nairobi', ar: 'نيروبي' }, lon: 36.82, lat: -1.29, label: 'e' },
   mumbai: { name: { en: 'Mumbai', ar: 'مومباي' }, lon: 72.88, lat: 19.08, label: 'n' },
 } satisfies Record<string, City>;

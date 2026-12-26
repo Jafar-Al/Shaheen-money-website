@@ -18,7 +18,7 @@ for (const path of ['/en', '/ar']) {
   test(`hero download button above the fold on a phone: ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
-    const box = await page.locator('#hero-title ~ div a[data-smart-download]').boundingBox();
+    const box = await page.locator('[data-hero] a[data-smart-download]').boundingBox();
     expect(box).not.toBeNull();
     expect(box!.y + box!.height).toBeLessThanOrEqual(844);
   });
@@ -63,12 +63,14 @@ test('security headers on pages', async ({ request }) => {
 });
 
 // ── Locale switching keeps the page ─────────────────────────
-test('language switch keeps the current page', async ({ page }) => {
+test('language switch keeps the current page, from the header and from the footer', async ({ page }) => {
   await page.goto('/en/about');
+  await page.locator('footer [data-lang-menu] summary').click();
   await page.locator('footer a[hreflang="ar"]').click();
   await expect(page).toHaveURL(/\/ar\/about$/);
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await page.locator('footer a[hreflang="en"]').click();
+  await page.locator('header.site-header [data-lang-menu] summary').click();
+  await page.locator('header.site-header a[hreflang="en"]').click();
   await expect(page).toHaveURL(/\/en\/about$/);
 });
 
@@ -88,35 +90,53 @@ test('skip link moves focus to the main content', async ({ page }) => {
   await expect(page.locator('#main')).toBeFocused();
 });
 
-test('mobile menu: opens, traps focus, closes on Escape and returns focus', async ({ page }) => {
+test('the language menu names every language, and closes on Escape and on a click elsewhere', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/en');
-  const toggle = page.locator('[data-menu-toggle]');
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('#mobile-menu')).toBeVisible();
+  const menu = page.locator('header.site-header [data-lang-menu]');
+  const pill = menu.locator('summary');
+  const list = menu.locator('.lang-list');
+  await expect(list).toBeHidden();
+  await pill.focus();
+  await page.keyboard.press('Enter');
+  await expect(list).toBeVisible();
+  await expect(list.getByRole('listitem')).toHaveText(['English', 'العربية']);
+  await expect(list.locator('[aria-current="true"]')).toHaveText('English');
   await page.keyboard.press('Escape');
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('#mobile-menu')).toBeHidden();
-  await expect(toggle).toBeFocused();
+  await expect(list).toBeHidden();
+  await expect(pill).toBeFocused();
+  await pill.click();
+  await expect(list).toBeVisible();
+  await page.mouse.click(20, 500);
+  await expect(list).toBeHidden();
 });
 
-test('the desktop navigation is two plain links, reachable with the keyboard', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/en/security');
-  const nav = page.locator('header nav[data-nav="desktop"]');
-  await expect(nav.locator('a')).toHaveCount(2);
-  // No disclosure buttons left in the header navigation to open or trap focus.
-  await expect(nav.locator('button')).toHaveCount(0);
-  await nav.getByRole('link', { name: 'About' }).click();
-  await expect(page).toHaveURL(/\/en\/about$/);
-});
-
-test('the current section is marked on a sub-page', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/en/contact/sent');
-  await expect(page.locator('header nav[data-nav="desktop"] a[aria-current="page"]')).toHaveText('Contact');
-});
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+  [320, 640],
+] as const) {
+  for (const locale of ['en', 'ar'] as const) {
+    test(`the header is the logo, the language and one action, all on screen: ${locale} ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(`/${locale}`);
+      const header = page.locator('header.site-header');
+      await expect(header.locator('nav')).toHaveCount(0);
+      const parts = [header.locator('.header-home'), header.locator('.lang-pill'), header.locator('.header-cta')];
+      const boxes = [];
+      for (const part of parts) {
+        await expect(part).toBeVisible();
+        const box = (await part.boundingBox())!;
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+        boxes.push(box);
+      }
+      boxes.sort((a, b) => a.x - b.x);
+      for (let i = 1; i < boxes.length; i++) expect(boxes[i]!.x).toBeGreaterThanOrEqual(boxes[i - 1]!.x + boxes[i - 1]!.width);
+      await expect(header.locator('.header-cta')).toHaveAccessibleName(/\S/);
+    });
+  }
+}
 
 // ── One download button that knows the device ───────────────────────────
 //
@@ -131,7 +151,7 @@ test('the current section is marked on a sub-page', async ({ page }) => {
 
 /** Every download control rendered on the homepage. */
 const DOWNLOAD_CONTROLS = 'a[data-smart-download]';
-const HERO_DOWNLOAD = '#hero-title ~ div a[data-smart-download]';
+const HERO_DOWNLOAD = '[data-hero] a[data-smart-download]';
 
 const IOS_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const IPADOS_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
@@ -309,15 +329,27 @@ test('the edge sends /download to the right store by user agent', async ({ playw
   }
 });
 
+// ── MoneyGram is a registered trademark: every mention carries the sign ──
+test('every mention of MoneyGram carries the registered sign', async ({ page }) => {
+  for (const path of ['/en', '/ar', '/en/about', '/ar/about', '/en/contact', '/ar/contact', '/en/media', '/ar/media', '/en/security', '/ar/security', '/en/legal/privacy', '/ar/legal/privacy']) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+    const bare = await page.evaluate(() => {
+      const said = [document.body.textContent ?? '', document.title, ...[...document.querySelectorAll('[alt], [aria-label]')].map((e) => `${e.getAttribute('alt') ?? ''} ${e.getAttribute('aria-label') ?? ''}`)];
+      return said.flatMap((t) => t.match(/.{0,30}MoneyGram(?!®).{0,20}/g) ?? []);
+    });
+    expect(bare, path).toEqual([]);
+  }
+});
+
 // ── The main pages are all there, and linked ─────────────
-test('the main pages are in the menu; Media and both documents are one click on', async ({ page }) => {
+test('the main pages are linked from the footer; the home page is the logo', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en');
-  const nav = page.locator('header nav').first();
+  const footer = page.locator('footer.site-footer');
   for (const name of ['About', 'Contact']) {
-    await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+    await expect(footer.getByRole('link', { name, exact: true })).toBeVisible();
   }
-  // The home page is the logo.
   await expect(page.locator('header a[href="/en"]').first()).toBeVisible();
   for (const path of ['/en/about', '/en/contact', '/en/media', '/ar/about', '/ar/contact', '/ar/media']) {
     const response = await page.goto(path);

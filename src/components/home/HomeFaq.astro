@@ -5,6 +5,7 @@ import Accordion from '../ui/Accordion.astro';
 import TextLink from '../ui/TextLink.astro';
 import { home } from '../../copy/home';
 import { common } from '../../copy/common';
+import { partnerLinks } from '../../config/site';
 import { href, type Locale, type PageKey } from '../../i18n/config';
 
 /**
@@ -27,13 +28,18 @@ const nav = common[locale].nav;
 const labels: Record<'security' | 'getApp' | 'contact', string> = {
   security: nav.security,
   getApp: nav.getApp,
-  contact: nav.contact.title,
+  contact: nav.contact,
 };
 
 const items = t.items.map((item) => ({
   q: item.q,
   a: item.a,
-  link: 'link' in item && item.link ? { href: href(locale, item.link as PageKey), label: labels[item.link] } : undefined,
+  link:
+    !('link' in item) || !item.link
+      ? undefined
+      : item.link === 'countries'
+        ? { href: partnerLinks.moneygramCountries, label: home[locale].network.countriesCta, external: common[locale].ui.opensNewTab }
+        : { href: href(locale, item.link as PageKey), label: labels[item.link] },
 }));
 ---
 

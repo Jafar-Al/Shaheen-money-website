@@ -3,6 +3,7 @@ import Logo from './Logo.astro';
 import StoreBadges from './StoreBadges.astro';
 import SocialLinks from './SocialLinks.astro';
 import LocaleSwitch from './LocaleSwitch.astro';
+import Places from './Places.astro';
 import Slip from '../ui/Slip.astro';
 import Stamp from '../ui/Stamp.astro';
 import { brand } from '../../config/site';
@@ -46,8 +47,8 @@ const columns: Array<{ title: string; links: Array<{ label: string; href: string
     title: f.company,
     links: (
       [
-        ['about', n.about.title],
-        ['contact', n.contact.title],
+        ['about', n.about],
+        ['contact', n.contact],
       ] as Array<[PageKey, string]>
     ).map(([k, label]) => ({ label, href: href(locale, k) })),
   },
@@ -113,10 +114,12 @@ const year = new Date().getUTCFullYear();
       }
     </nav>
 
-    <p class="footer-cities">{f.cities}</p>
+    <div class="footer-places">
+      <Places locale={locale} />
+    </div>
 
     <div class="footer-bottom">
-      <LocaleSwitch locale={locale} hrefs={localeHrefs} />
+      <LocaleSwitch locale={locale} hrefs={localeHrefs} up />
       <SocialLinks locale={locale} />
       <p class="micro footer-copy">© {year} {locale === 'ar' ? brand.nameAr : brand.name}. {f.rights}</p>
     </div>
@@ -220,11 +223,9 @@ const year = new Date().getUTCFullYear();
     text-underline-offset: 0.3em;
   }
 
-  .footer-cities {
-    padding-block-start: 2rem;
+  .footer-places {
+    padding-block-start: 2.5rem;
     border-block-start: 1px solid var(--line);
-    font-size: var(--text-body-s);
-    color: var(--fg-2);
   }
 
   .footer-bottom {

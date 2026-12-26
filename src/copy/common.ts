@@ -3,28 +3,20 @@ import { defineCopy } from './define';
 /**
  * Chrome shared by every page.
  *
- * The navigation is four destinations and one action. There are no
- * dropdowns: a menu that has to be opened to be read is a menu the visitor
- * has to work out before they can use it, and with four items there is
- * nothing to hide. What used to sit behind "Product" is now sections of the
- * homepage, so `homeSections` links into it by anchor.
+ * The header holds the logo, the language and one action. The other pages
+ * are linked from the footer, and `homeSections` links into the homepage
+ * from there by anchor.
  */
 export const common = defineCopy({
   en: {
     skipToContent: 'Skip to content',
     homeLabel: 'Shaheen Money home',
     nav: {
-      label: 'Primary',
-      about: { title: 'About', desc: 'Who we are and what we do' },
-      contact: { title: 'Contact', desc: 'Reach the right team' },
+      about: 'About',
+      contact: 'Contact',
       media: 'Media & brand',
       security: 'Security',
       getApp: 'Open your free account today',
-      openMenu: 'Open menu',
-      closeMenu: 'Close menu',
-      menu: 'Menu',
-      switchLanguage: 'اقرأ هذه الصفحة بالعربية',
-      switchLanguageShort: 'العربية',
     },
     /** Sections of the homepage, linked by anchor from the footer. */
     homeSections: {
@@ -48,7 +40,10 @@ export const common = defineCopy({
       cookies: 'Cookies',
       language: 'Language',
       social: 'Shaheen Money on social media',
-      cities: 'Washington DC · Abu Dhabi',
+      places: [
+        { city: 'Washington DC', country: 'United States' },
+        { city: 'Abu Dhabi', country: 'United Arab Emirates' },
+      ],
       officialApps: 'Only install Shaheen Money from the App Store or Google Play links on shaheen.money.',
       rights: 'All rights reserved.',
     },
@@ -74,15 +69,14 @@ export const common = defineCopy({
       android: { kicker: 'Get it on', name: 'Google Play' },
     },
     ui: {
-      illustrativeHint: 'Sample screen. Names and amounts are examples.',
       /* Alt text for the app's screens (src/components/app/Device.astro). */
       screens: {
         home: 'The Shaheen Money app, home screen in light mode: the balance in USDC, Add money and Withdraw, and the latest activity.',
         homeDark: 'The same home screen in dark mode.',
         menu: 'The side menu in dark mode: Profile & settings, History, Help & support, Legal & privacy, the language, and the switch between Light and Dark.',
         pay: 'The Shaheen Money app after a tap on the falcon button: three options, Get paid, Send and Scan to pay.',
-        withdraw: 'Withdraw in the Shaheen Money app: the way to choose is Cash pickup with MoneyGram, in minutes.',
-        cashPickup: 'Cash pickup in the app: the amount, $200, and the button Continue to MoneyGram.',
+        withdraw: 'Withdraw in the Shaheen Money app: the way to choose is Cash pickup with MoneyGram®, in minutes.',
+        cashPickup: 'Cash pickup in the app: the amount, $200, and the button Continue to MoneyGram®.',
       },
       /* Rubber-stamp labels: the honesty layer as a designed object. */
       stamp: {
@@ -111,17 +105,11 @@ export const common = defineCopy({
     skipToContent: 'انتقل إلى المحتوى',
     homeLabel: 'الصفحة الرئيسية لشاهين موني',
     nav: {
-      label: 'التنقل الرئيسي',
-      about: { title: 'من نحن', desc: 'من نحن وماذا نعمل' },
-      contact: { title: 'تواصل معنا', desc: 'وصّل رسالتك للفريق المناسب' },
+      about: 'من نحن',
+      contact: 'تواصل معنا',
       media: 'الإعلام والهوية',
       security: 'الأمان',
       getApp: 'افتح حسابك المجاني اليوم',
-      openMenu: 'افتح القائمة',
-      closeMenu: 'أغلق القائمة',
-      menu: 'القائمة',
-      switchLanguage: 'Read this page in English',
-      switchLanguageShort: 'English',
     },
     homeSections: {
       howItWorks: 'كيف بيشتغل',
@@ -144,7 +132,10 @@ export const common = defineCopy({
       cookies: 'ملفات تعريف الارتباط',
       language: 'اللغة',
       social: 'شاهين موني على وسائل التواصل',
-      cities: 'واشنطن العاصمة · أبوظبي',
+      places: [
+        { city: 'واشنطن العاصمة', country: 'الولايات المتحدة' },
+        { city: 'أبوظبي', country: 'الإمارات العربية المتحدة' },
+      ],
       officialApps: 'ثبّت تطبيق شاهين موني فقط من روابط App Store أو Google Play الموجودة على shaheen.money.',
       rights: 'جميع الحقوق محفوظة.',
     },
@@ -165,14 +156,13 @@ export const common = defineCopy({
       android: { kicker: 'احصل عليه من', name: 'Google Play' },
     },
     ui: {
-      illustrativeHint: 'شاشة نموذجية. الأسماء والمبالغ أمثلة فقط.',
       screens: {
         home: 'تطبيق شاهين موني بالعربي، الشاشة الرئيسية بالوضع الداكن: الرصيد بعملة USDC، وزرّا إضافة الأموال والسحب، وآخر العمليات.',
         homeDark: 'الشاشة الرئيسية بالعربي بالوضع الداكن.',
         menu: 'القائمة الجانبية بالعربي بالوضع الداكن: الملف الشخصي والإعدادات، والسجل، والمساعدة والدعم، والشؤون القانونية والخصوصية، واللغة، ومفتاح التبديل بين الفاتح والداكن.',
         pay: 'تطبيق شاهين موني بعد الضغط على زر الصقر: ثلاثة خيارات، الاستلام والإرسال والدفع بمسح الرمز.',
-        withdraw: 'السحب في تطبيق شاهين موني: الطريقة هي الاستلام النقدي من MoneyGram، خلال دقائق.',
-        cashPickup: 'الاستلام النقدي في التطبيق: المبلغ 200 دولار، وزر المتابعة إلى MoneyGram.',
+        withdraw: 'السحب في تطبيق شاهين موني: الطريقة هي الاستلام النقدي من MoneyGram®\u200e، خلال دقائق.',
+        cashPickup: 'الاستلام النقدي في التطبيق: المبلغ 200 دولار، وزر المتابعة إلى MoneyGram®\u200e.',
       },
       stamp: {
         sourced: 'بمصدر موثّق',

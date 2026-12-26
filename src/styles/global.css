@@ -85,10 +85,6 @@
     display: none !important;
   }
 
-  html.menu-open {
-    overflow: hidden;
-  }
-
   /* Amounts, codes and coordinates keep their own order inside Arabic. */
   bdi {
     unicode-bidi: isolate;
@@ -417,6 +413,13 @@
       color var(--motion-hover) var(--ease-hover),
       scale var(--motion-micro) var(--ease-out),
       translate var(--motion-standard) var(--ease-out);
+  }
+  /* The narrowest phones: the longest label still fits the page's margins. */
+  @media (width < 22.5rem) {
+    .btn {
+      gap: 0.5rem;
+      padding-inline-start: 1rem;
+    }
   }
   .btn-plain {
     padding-inline: 1.5rem;

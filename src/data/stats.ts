@@ -51,8 +51,8 @@ export const problemStats: ProblemStat[] = [
     value: 77,
     display: '77%',
     label: {
-      en: 'of adults in Lebanon have no account at a bank or mobile-money provider',
-      ar: 'من البالغين في لبنان لا يملكون حساباً في بنك أو لدى مزوّد محفظة إلكترونية',
+      en: 'of adults in Lebanon have no account at a financial institution or mobile-money provider',
+      ar: 'من البالغين في لبنان لا يملكون حساباً في مؤسسة مالية أو لدى مزوّد محفظة إلكترونية',
     },
     source: {
       name: { en: 'World Bank, Global Findex 2025', ar: 'البنك الدولي، قاعدة بيانات Global Findex لعام 2025' },
