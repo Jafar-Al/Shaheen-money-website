@@ -6,6 +6,12 @@ Every release of the website, newest first. Each one is a git tag
 Versions are `major.minor.patch`: a new site is a major version, new or
 changed content and design a minor one, and a correction a patch.
 
+## 1.2.1 (2026-12-27)
+
+### Removed
+
+- The last mention of example names and amounts, on the media page.
+
 ## 1.2.0 (2026-12-26)
 
 ### Added

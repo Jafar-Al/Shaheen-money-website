@@ -201,9 +201,9 @@ export const home = defineCopy({
     /**
      * The cash-pickup slip on the Cash out section: a withdrawal at a
      * MoneyGram location. The screens follow the app's screenshots; the
-     * amount, the code, the stamp and the place in the toast are an example,
-     * and the hint under it says so: it shows what the app does,
-     * never what anyone holds. Keep every value here an example.
+     * amount, the code, the stamp and the place in the toast are an example:
+     * it shows what the app does, never what anyone holds. Keep every value
+     * here an example.
      */
     app: {
       collect: {
