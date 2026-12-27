@@ -75,9 +75,9 @@ const spokeCount = f.hub.spokes.length;
         </g>
         <g class="atlas-hub" mask="url(#under-falcon)">
           {f.pins
-            .filter((p) => !p.route)
+            .filter((p) => !p.route && !p.base)
             .map((p, i) => (
-              <path class:list={['spoke', `spoke-${spokeCount + i}`, p.base ? 'spoke-base' : 'spoke-far']} d={p.d} pathLength="1" data-pin={p.key} />
+              <path class:list={['spoke', `spoke-${spokeCount + i}`, 'spoke-far']} d={p.d} pathLength="1" data-pin={p.key} />
             ))}
         </g>
         {f.pins.map((p) => (
@@ -416,11 +416,6 @@ const spokeCount = f.hub.spokes.length;
   /* Further out, a step quieter, and after the Arab capitals. */
   .spoke-far {
     stroke-opacity: 0.24;
-  }
-  /* Washington: the company's other city. */
-  .spoke-base {
-    stroke-opacity: 0.7;
-    stroke-width: 1.25;
   }
   .spoke-5 { animation-delay: 3.575s; }
   .spoke-6 { animation-delay: 3.62s; }

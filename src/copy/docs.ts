@@ -23,7 +23,7 @@ export const docs = defineCopy({
     product: 'What it does',
     whyItMatters: 'Why it matters',
     people: 'People and principles',
-    principlesContact: 'Principles and contact',
+    valuesContact: 'Values and contact',
     founderTitle: 'From our founder',
     reachLabels: { email: 'Email', web: 'Web', cities: 'Cities', follow: 'Follow' },
     dollarNote:
@@ -67,7 +67,7 @@ export const docs = defineCopy({
     product: 'ماذا يقدّم',
     whyItMatters: 'لماذا يهمّ هذا',
     people: 'الفريق والمبادئ',
-    principlesContact: 'المبادئ والتواصل',
+    valuesContact: 'القيم والتواصل',
     founderTitle: 'كلمة المؤسس',
     reachLabels: { email: 'البريد', web: 'الموقع', cities: 'المدن', follow: 'تابعنا' },
     dollarNote:

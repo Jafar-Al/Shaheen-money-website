@@ -2,9 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/home/Hero.astro';
 import HowItWorks from '../../components/home/HowItWorks.astro';
-import CashOut from '../../components/home/CashOut.astro';
+import Ways from '../../components/home/Ways.astro';
 import PoweredBy from '../../components/home/PoweredBy.astro';
-import Network from '../../components/home/Network.astro';
 import Cost from '../../components/home/Cost.astro';
 import Proof from '../../components/home/Proof.astro';
 import HomeFaq from '../../components/home/HomeFaq.astro';
@@ -22,7 +21,7 @@ const t = home[locale];
 // The page is one short story in numbered chapters. A chapter only exists
 // when it has something true to show.
 const hasVoices = facts.testimonials.length > 0 || Boolean(facts.ratings.ios || facts.ratings.android);
-const order = ['how', 'cashOut', 'cost', 'network', ...(hasVoices ? ['voices'] : []), 'faq', 'download'];
+const order = ['how', 'ways', 'cost', ...(hasVoices ? ['voices'] : []), 'faq', 'download'];
 const ch = (key: string) => order.indexOf(key) + 1;
 
 const ratings = [facts.ratings.ios, facts.ratings.android].filter((r) => r !== null);
@@ -87,9 +86,8 @@ const jsonLd = [
   <PoweredBy locale={locale} />
   <!-- 2. For the visitor who wants to understand first, in the order they ask. -->
   <HowItWorks locale={locale} n={ch('how')} />
-  <CashOut locale={locale} n={ch('cashOut')} />
+  <Ways locale={locale} n={ch('ways')} />
   <Cost locale={locale} n={ch('cost')} />
-  <Network locale={locale} n={ch('network')} />
   <Proof locale={locale} n={ch('voices')} />
   <HomeFaq locale={locale} n={ch('faq')} />
   <FinalCta locale={locale} n={ch('download')} />

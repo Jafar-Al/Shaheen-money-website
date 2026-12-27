@@ -1,12 +1,11 @@
 ---
-// In the browser: src/scripts/home/film.ts and pickup.ts (loaded once by the homepage).
+// In the browser: src/scripts/home/film.ts (loaded once by the homepage).
 import Chapter from '../ui/Chapter.astro';
 import Emph from '../ui/Emph.astro';
 import Ledger from '../ui/Ledger.astro';
 import SourceNote from '../ui/SourceNote.astro';
 import Gap from '../ui/Gap.astro';
 import Film from '../media/Film.astro';
-import CashPickupFlow from './CashPickupFlow.astro';
 import { home } from '../../copy/home';
 import { common } from '../../copy/common';
 import { facts } from '../../data/facts';
@@ -22,10 +21,6 @@ import type { Locale } from '../../i18n/config';
  * sourced paragraph (src/data/facts.ts) stays in the page for anyone who
  * wants it, without putting a wall of text in the way of everyone who does
  * not.
- *
- * At the foot of the chapter, across all twelve columns, the cash pickup
- * with MoneyGram (CashPickupFlow.astro): a block of this chapter, not a
- * chapter of its own.
  */
 interface Props {
   locale: Locale;
@@ -76,8 +71,6 @@ const dollar = facts.digitalDollar;
         <Gap need="What a digital dollar is and what backs it, in one paragraph, in both languages." />
       )
     }
-
-    <CashPickupFlow locale={locale} />
   </div>
 </section>
 
@@ -170,11 +163,6 @@ const dollar = facts.digitalDollar;
     max-inline-size: var(--measure);
     color: var(--fg-2);
   }
-  /* The cash pickup closes the chapter, on a phone as well. */
-  .how-grid :global(.pickup) {
-    order: 4;
-  }
-
   @media (width < 64rem) {
     .how-head,
     .how-steps,

@@ -8,8 +8,6 @@ import homeDarkAr from '../../assets/app/home-dark-ar.webp';
 import menuDark from '../../assets/app/menu-dark.webp';
 import menuDarkAr from '../../assets/app/menu-dark-ar.webp';
 import payMenu from '../../assets/app/pay-menu.webp';
-import withdraw from '../../assets/app/withdraw.webp';
-import cashPickup from '../../assets/app/cash-pickup.webp';
 import type { Locale } from '../../i18n/config';
 
 /**
@@ -22,10 +20,8 @@ import type { Locale } from '../../i18n/config';
  *
  * Set in the site's handset: a matte frame, thin, no gloss, no reflections.
  * One phone; or a pair, `back` a step behind, to the reading-start side
- * (`pair` alone puts the dark home screen behind the light one); or `flow`,
- * two screens of one task side by side in reading order, both whole
- * (Withdraw, then Cash pickup). On a precise pointer the stage leans a few
- * pixels.
+ * (`pair` alone puts the dark home screen behind the light one). On a
+ * precise pointer the stage leans a few pixels.
  *
  * On the Arabic pages the app is in Arabic: the home screen is the Arabic
  * one, in dark mode (the recording has Arabic only in dark), and `pair` puts
@@ -35,7 +31,7 @@ import type { Locale } from '../../i18n/config';
  * The recording uses the app's sample account: the names and amounts are
  * examples.
  */
-type Screen = 'home' | 'home-dark' | 'menu' | 'pay' | 'withdraw' | 'cash-pickup';
+type Screen = 'home' | 'home-dark' | 'menu' | 'pay';
 
 interface Props {
   locale: Locale;
@@ -45,13 +41,11 @@ interface Props {
   back?: Screen;
   /** The light and the dark home screen together. */
   pair?: boolean;
-  /** Two screens of one task, side by side, in reading order. */
-  flow?: [Screen, Screen];
   class?: string;
 }
-const { locale, front = 'home', pair = false, flow, class: className } = Astro.props;
+const { locale, front = 'home', pair = false, class: className } = Astro.props;
 const ar = locale === 'ar';
-const back: Screen | undefined = flow ? undefined : (Astro.props.back ?? (pair ? (ar ? 'menu' : 'home-dark') : undefined));
+const back: Screen | undefined = Astro.props.back ?? (pair ? (ar ? 'menu' : 'home-dark') : undefined);
 const ui = common[locale].ui;
 
 const files: Record<Screen, ImageMetadata> = {
@@ -59,30 +53,17 @@ const files: Record<Screen, ImageMetadata> = {
   'home-dark': ar ? homeDarkAr : homeDark,
   menu: ar ? menuDarkAr : menuDark,
   pay: payMenu,
-  withdraw,
-  'cash-pickup': cashPickup,
 };
 const alts: Record<Screen, string> = {
   home: ui.screens.home,
   'home-dark': ui.screens.homeDark,
   menu: ui.screens.menu,
   pay: ui.screens.pay,
-  withdraw: ui.screens.withdraw,
-  'cash-pickup': ui.screens.cashPickup,
 };
 ---
 
-<figure class:list={['device-wrap', back && 'device-wrap-pair', flow && 'device-wrap-flow', className]}>
+<figure class:list={['device-wrap', back && 'device-wrap-pair', className]}>
   <div class="device-stage" data-parallax="-8">
-    {
-      flow?.map((screen) => (
-        <div class="device device-flow">
-          <div class="device-screen">
-            <Photo src={files[screen]} alt={alts[screen]} width={240} sizes="(width < 48rem) 45vw, 15rem" />
-          </div>
-        </div>
-      ))
-    }
     {
       back && (
         <div class="device device-back">
@@ -92,15 +73,11 @@ const alts: Record<Screen, string> = {
         </div>
       )
     }
-    {
-      !flow && (
-        <div class="device device-front">
-          <div class="device-screen">
-            <Photo src={files[front]} alt={alts[front]} width={336} sizes="(width < 48rem) 17rem, 21rem" />
-          </div>
-        </div>
-      )
-    }
+    <div class="device device-front">
+      <div class="device-screen">
+        <Photo src={files[front]} alt={alts[front]} width={336} sizes="(width < 48rem) 17rem, 21rem" />
+      </div>
+    </div>
   </div>
 </figure>
 
@@ -172,23 +149,6 @@ const alts: Record<Screen, string> = {
     rotate: 5deg;
   }
 
-  /* The flow: two phones the same size, the second a step lower, so the eye
-     reads them in order. */
-  .device-wrap-flow .device-stage {
-    display: flex;
-    align-items: flex-start;
-    gap: clamp(0.75rem, 2.5vw, 1.5rem);
-    inline-size: min(100%, 31rem);
-  }
-  .device-flow {
-    flex: 1 1 0;
-    min-inline-size: 0;
-    padding: 0.45rem;
-    border-radius: 2.2rem;
-  }
-  .device-flow + .device-flow {
-    margin-block-start: 10%;
-  }
   @media (width < 48rem) {
     .device-stage {
       inline-size: min(100%, 17rem);
@@ -198,13 +158,6 @@ const alts: Record<Screen, string> = {
     }
     :global([dir='rtl']) .device-front {
       rotate: 0deg;
-    }
-    .device-wrap-flow .device-stage {
-      inline-size: min(100%, 24rem);
-    }
-    .device-flow {
-      padding: 0.35rem;
-      border-radius: 1.6rem;
     }
   }
   @media (forced-colors: active) {

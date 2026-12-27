@@ -21,8 +21,7 @@ export const common = defineCopy({
     /** Sections of the homepage, linked by anchor from the footer. */
     homeSections: {
       howItWorks: 'How it works',
-      cashOut: 'Cash out',
-      network: 'The network',
+      cashOut: 'Add money and cash out',
       pricing: 'What it costs',
       faq: 'Questions',
     },
@@ -75,8 +74,6 @@ export const common = defineCopy({
         homeDark: 'The same home screen in dark mode.',
         menu: 'The side menu in dark mode: Profile & settings, History, Help & support, Legal & privacy, the language, and the switch between Light and Dark.',
         pay: 'The Shaheen Money app after a tap on the falcon button: three options, Get paid, Send and Scan to pay.',
-        withdraw: 'Withdraw in the Shaheen Money app: the way to choose is Cash pickup with MoneyGram®, in minutes.',
-        cashPickup: 'Cash pickup in the app: the amount, $200, and the button Continue to MoneyGram®.',
       },
       /* Rubber-stamp labels: the honesty layer as a designed object. */
       stamp: {
@@ -113,8 +110,7 @@ export const common = defineCopy({
     },
     homeSections: {
       howItWorks: 'كيف بيشتغل',
-      cashOut: 'السحب النقدي',
-      network: 'الشبكة',
+      cashOut: 'الإيداع والسحب',
       pricing: 'الكلفة',
       faq: 'أسئلة',
     },
@@ -161,8 +157,6 @@ export const common = defineCopy({
         homeDark: 'الشاشة الرئيسية بالعربي بالوضع الداكن.',
         menu: 'القائمة الجانبية بالعربي بالوضع الداكن: الملف الشخصي والإعدادات، والسجل، والمساعدة والدعم، والشؤون القانونية والخصوصية، واللغة، ومفتاح التبديل بين الفاتح والداكن.',
         pay: 'تطبيق شاهين موني بعد الضغط على زر الصقر: ثلاثة خيارات، الاستلام والإرسال والدفع بمسح الرمز.',
-        withdraw: 'السحب في تطبيق شاهين موني: الطريقة هي الاستلام النقدي من MoneyGram®\u200e، خلال دقائق.',
-        cashPickup: 'الاستلام النقدي في التطبيق: المبلغ 200 دولار، وزر المتابعة إلى MoneyGram®\u200e.',
       },
       stamp: {
         sourced: 'بمصدر موثّق',

@@ -21,9 +21,9 @@ import { localeStaticPaths, type Locale } from '../../../i18n/config';
  *
  *   1  Cover: the headline, the three lines, the two cities
  *   2  Who we are: the company, what we are building, the story, the founder
- *   3  What it does: four steps, cash-out with MoneyGram, partners, fees
+ *   3  What it does: four steps, the ways in and out, partners, fees
  *   4  Why it matters: two sourced figures, who it is for, custody
- *   5  Principles and contact
+ *   5  Values and contact
  *
  * Every sentence is the site's own copy or a sourced fact; the few lines
  * written for the PDF alone are in src/copy/docs.ts.
@@ -36,6 +36,7 @@ const h = home[locale];
 const cities = common[locale].footer.places.map((place) => place.city).join(' · ');
 const founder = facts.team[0];
 const fees = facts.pricing.schedule;
+const ways = facts.moneyWays;
 const figures = ['global-cost', 'sdg-target'].map((id) => problemStats.find((s) => s.id === id)).filter((s) => s !== undefined);
 const pages = 5;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -133,22 +134,22 @@ const coverLines = h.hero.title.map((line, i, all) => {
           ))
         }
       </ol>
-      <div class="p-pickup">
-        <h3 class="doc-sub p-sub"><Emph text={h.pickup.title} /></h3>
-        <p class="doc-lead p-text">{h.pickup.lead}</p>
-        <ol class="p-pickup-steps">
-          {
-            h.pickup.steps.map((s, i) => (
-              <li>
-                <span class="num">{pad(i + 1)}</span>
-                <span>
-                  <strong class="p-pickup-title">{s.title}</strong> {s.body}
-                </span>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
+      {
+        ways && (
+          <div class="p-ways">
+            <h3 class="doc-sub p-sub"><Emph text={h.ways.title} /></h3>
+            <ul class="p-ways-list" role="list">
+              {ways.value.map((way) => (
+                <li>
+                  <strong class="p-way-name">{way.name[locale]}</strong>
+                  <span><strong class="p-way-label">{h.ways.add}</strong> {way.add[locale]}</span>
+                  <span><strong class="p-way-label">{h.ways.out}</strong> {way.out[locale]}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
       <div class="p-partners">
         <p class="label p-partners-label" lang="en" dir="ltr">{h.partners.label}</p>
         <ul class="p-partners-row" role="list">
@@ -217,14 +218,14 @@ const coverLines = h.hero.title.map((line, i, all) => {
     <footer class="doc-foot label"><span>Shaheen Money · {d.profile.title}</span><span class="num">{foot(4)}</span></footer>
   </section>
 
-  <!-- 5. Principles and contact -->
+  <!-- 5. Values and contact -->
   <section class="sheet t-paper">
     <div class="sheet-inner">
-      <p class="label doc-chapter"><span class="num">04</span><span class="doc-chapter-label">{d.principlesContact}</span></p>
-      <h2 class="doc-title p-title">{a.principlesTitle}</h2>
-      <ol class="doc-rows p-principles">
+      <p class="label doc-chapter"><span class="num">04</span><span class="doc-chapter-label">{d.valuesContact}</span></p>
+      <h2 class="doc-title p-title"><Emph text={a.valuesTitle} /></h2>
+      <ol class="doc-rows p-values">
         {
-          a.principles.map((x, i) => (
+          a.values.map((x, i) => (
             <li class="doc-row">
               <span class="num">{pad(i + 1)}</span>
               <span class="doc-row-title">{x.title}</span>
@@ -351,21 +352,20 @@ const coverLines = h.hero.title.map((line, i, all) => {
     font-size: 17px;
   }
   .p-story,
-  .p-pickup-steps {
+  .p-ways-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
   }
   .p-story li,
-  .p-pickup-steps li {
+  .p-ways-list li {
     display: flex;
     flex-direction: column;
     gap: 6px;
     padding-block-start: 12px;
     border-block-start: 1px solid var(--line-strong);
   }
-  .p-story .num,
-  .p-pickup-steps .num {
+  .p-story .num {
     font-size: 11px;
     color: var(--accent);
   }
@@ -400,20 +400,21 @@ const coverLines = h.hero.title.map((line, i, all) => {
     column-gap: 32px;
     border-block-start: 1px solid var(--line);
   }
-  .p-pickup {
+  .p-ways {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  .p-pickup .p-text {
-    max-inline-size: 40em;
-  }
-  .p-pickup-steps li {
+  .p-ways-list li {
     font-size: 12.5px;
     line-height: 1.55;
     color: var(--fg-2);
   }
-  .p-pickup-title {
+  .p-way-name {
+    font-size: 15px;
+    color: var(--fg);
+  }
+  .p-way-label {
     font-weight: 600;
     color: var(--fg);
   }
@@ -491,7 +492,7 @@ const coverLines = h.hero.title.map((line, i, all) => {
   }
 
   /* Page 5 */
-  .p-principles .doc-row {
+  .p-values .doc-row {
     padding-block: 10px;
   }
   .p-dollar {

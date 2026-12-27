@@ -6,6 +6,31 @@ Every release of the website, newest first. Each one is a git tag
 Versions are `major.minor.patch`: a new site is a major version, new or
 changed content and design a minor one, and a correction a patch.
 
+## 1.4.0 (2026-12-27)
+
+### Added
+
+- The ways to add money and to cash out, in one table: cash with MoneyGram,
+  card or bank transfer, and USDC, with where each one works.
+- The founder's story and photograph on the About page.
+- Six values on the About page, one to each feather of the falcon. They take
+  the place of the principles, in the company profile as well.
+- The cash pickup partner's own fee, on the fee list and beside the $200
+  comparison.
+
+### Changed
+
+- The homepage says how Shaheen works once, in "Four steps, one app".
+- "Does it work in my country?" now covers cards, bank transfers and USDC.
+
+### Removed
+
+- The cash pickup panel, "From the app to cash in hand" and the network
+  section. The link to MoneyGram's list of countries stays, and old links to
+  those sections still land.
+- The line between Abu Dhabi and Washington, on the map, in the footer and on
+  the contact page.
+
 ## 1.3.0 (2026-12-27)
 
 ### Added

@@ -1,7 +1,7 @@
 /**
  * The places the hero sets at a point on the screen rather than on the map:
- * Toronto and New York (two of the falcon's routes) and five capitals, each
- * with a line from where the falcon lands. `x` and `y` are fractions of the hero's width and
+ * Toronto and New York (two of the falcon's routes) and five capitals, each but
+ * Washington with a line from where the falcon lands. `x` and `y` are fractions of the hero's width and
  * height: the middle of the place's dot and name. The browser puts each one
  * there, or as near as it is clear of the words, the header and the other
  * names (src/scripts/home/pins.ts); the server draws them for a 2:1 hero
@@ -15,7 +15,7 @@ export interface Pin {
   key: PinKey;
   /** One of the falcon's routes (else a capital, with a line from the hub). */
   route?: boolean;
-  /** The company's other city: its line and dot are as strong as a route's. */
+  /** The company's other city: a dot as strong as a route's, and no line. */
   base?: boolean;
   x: number;
   y: number;

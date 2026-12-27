@@ -1,0 +1,167 @@
+---
+import Chapter from '../ui/Chapter.astro';
+import Emph from '../ui/Emph.astro';
+import Gap from '../ui/Gap.astro';
+import PartnerLogo from '../ui/PartnerLogo.astro';
+import SourceNote from '../ui/SourceNote.astro';
+import TextLink from '../ui/TextLink.astro';
+import { common } from '../../copy/common';
+import { home } from '../../copy/home';
+import { partnerLinks } from '../../config/site';
+import { facts } from '../../data/facts';
+import type { Locale } from '../../i18n/config';
+
+/**
+ * 02 — In and out, on Paper: the ways to add money and to cash out.
+ *
+ * A table, because that is what it is: three ways, each with whose service it
+ * runs on, and beside each other where adding works and where cashing out
+ * works. The rows are facts (facts.moneyWays), dated by their source; the
+ * countries for cash are MoneyGram's own live list, linked beside the title.
+ *
+ * Keeps the ids of the two sections it replaced, "cash-out" and "network",
+ * so old links land.
+ */
+interface Props {
+  locale: Locale;
+  n: number;
+}
+const { locale, n } = Astro.props;
+const t = home[locale].ways;
+const ways = facts.moneyWays;
+/* The OwlPay lockup is two owls over a name: taller, to read at the same size. */
+const logoHeight = { moneygram: 22, owlpay: 40, stellar: 22 } as const;
+---
+
+<section id="cash-out" class="ways t-paper grain cv-auto" data-temp="paper" aria-labelledby="ways-title">
+  <div class="page rhythm ways-grid">
+    <header class="ways-head">
+      <Chapter n={n} label={t.label} />
+      <h2 id="ways-title" class="text-display-l font-display"><Emph text={t.title} /></h2>
+      <p class="lead">{t.lead}</p>
+      <p id="network" class="ways-countries">
+        <TextLink href={partnerLinks.moneygramCountries} external>
+          {t.countriesCta}<span class="sr-only"> {common[locale].ui.opensNewTab}</span>
+        </TextLink>
+      </p>
+    </header>
+
+    {
+      ways ? (
+        <div class="ways-main" data-reveal>
+          <table class="ways-table">
+            <caption class="sr-only">{t.title.replaceAll('*', '')}</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="label">{t.add}</th>
+                <th scope="col" class="label">{t.out}</th>
+              </tr>
+            </thead>
+            {ways.value.map((way) => (
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" colspan="2" class="ways-name">
+                    <span class="ways-name-row">
+                      <span class="font-display">{way.name[locale]}</span>
+                      <PartnerLogo name={way.partner} height={logoHeight[way.partner]} />
+                    </span>
+                  </th>
+                </tr>
+                <tr>
+                  <td>{way.add[locale]}</td>
+                  <td>{way.out[locale]}</td>
+                </tr>
+              </tbody>
+            ))}
+          </table>
+          <SourceNote source={ways.source} locale={locale} />
+        </div>
+      ) : (
+        <Gap need="The ways to add money and to cash out, and where each one works, with a date." />
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .ways {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+  .ways-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 3rem;
+    align-items: start;
+    padding-block: var(--section);
+  }
+  .ways-head {
+    grid-column: 1 / span 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .ways-head h2 {
+    max-inline-size: 11ch;
+  }
+  .ways-main {
+    grid-column: 7 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .ways-table {
+    inline-size: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: start;
+  }
+  .ways-table :is(th, td) {
+    padding: 0;
+    font-weight: 400;
+    text-align: start;
+    vertical-align: top;
+  }
+  .ways-table thead th {
+    padding-block-end: 0.75rem;
+    color: var(--fg-2);
+  }
+  .ways-table tbody {
+    border-block-start: 1px solid var(--line);
+  }
+  .ways-table tbody:last-child {
+    border-block-end: 1px solid var(--line);
+  }
+  .ways-table .ways-name {
+    padding-block: 1.25rem 0.5rem;
+  }
+  .ways-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    min-block-size: 2.5rem;
+    font-size: var(--text-h3);
+    line-height: var(--lh-h3);
+  }
+  :global(:lang(ar)) .ways-name-row {
+    font-weight: 500;
+  }
+  .ways-table td {
+    padding-block-end: 1.5rem;
+    color: var(--fg-2);
+  }
+  .ways-table :is(th, td):first-child:not([colspan]) {
+    padding-inline-end: 1.25rem;
+  }
+
+  @media (width < 64rem) {
+    .ways-head,
+    .ways-main {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -8,16 +8,16 @@ import { defineCopy } from './define';
  *     button that knows the device and takes them to the right store, all
  *     inside the first screen;
  *  2. the one who wants to understand first, in the order they ask: how it
- *     works (with the 10-second film and the MoneyGram cash pickup), where the
- *     cash comes from, what it costs, where it works, and the questions we are
- *     asked most.
+ *     works (with the 10-second film), how money goes in and comes out and
+ *     where, what it costs, and the questions people ask before they open an
+ *     account.
  *
  * Everything centres on one product: the digital dollar account. The three
  * things it does, in this order: receive from abroad instantly and for free,
  * cash out at a MoneyGram near you, pay or send anywhere, without borders, for
  * free. "Instantly", "for free" and "without borders" are written
- * plainly. Shaheen is an account, never called a bank. Cash-out is still never described as free:
- * src/data/facts.ts lists no fee for it. The promise is "without borders",
+ * plainly. Shaheen is an account, never called a bank. Cash-out is never described as free:
+ * the pickup partner charges its own fee, and the page says so. The promise is "without borders",
  * not "without limits": there is no "no limits" claim anywhere.
  *
  * One idea per section, a sentence or two each. Anything longer lives on
@@ -62,7 +62,7 @@ export const home = defineCopy({
         { title: 'Receive', body: 'Money comes from family, a client or an employer abroad, instantly and for free, and shows in your balance.' },
         { title: 'Hold in dollars', body: 'Your account is held in digital dollars, not in your local currency. You decide when to use it.' },
         { title: 'Pay or send', body: 'Pay or send anywhere, without borders and for free, straight from the app.' },
-        { title: 'Cash out', body: 'Ask for cash in the app and collect it at a MoneyGram® location near you.', partner: 'moneygram' as const },
+        { title: 'Cash out', body: 'Ask for cash in the app, then collect it at a MoneyGram® location near you with your withdrawal code and ID.', partner: 'moneygram' as const },
       ],
       dollarTitle: 'What is a digital dollar?',
     },
@@ -72,89 +72,37 @@ export const home = defineCopy({
       play: 'Play the film',
       pause: 'Pause the film',
     },
-    /**
-     * The Night MoneyGram flow inside "How it works": three
-     * steps beside a panel that walks one cash pickup from balance to
-     * counter. Each step reads as one sentence, title then body. The panel's
-     * amount, code and stage names are an example; the cash is never called
-     * free here.
-     */
-    pickup: {
-      badge: 'Cash pickup with MoneyGram®',
-      title: 'Your balance, *in cash.* Wherever you are.',
-      lead:
-        'Withdraw from your Shaheen account and collect the money in cash at a MoneyGram® near you. Start in the app, pick it up at the counter.',
-      steps: [
-        { title: 'Choose cash pickup', body: 'in the Shaheen app and enter the amount.' },
-        { title: 'Get your withdrawal code', body: 'the moment the transfer is sent.' },
-        { title: 'Collect at MoneyGram®', body: 'with your withdrawal code and ID.' },
-      ],
-      panel: {
-        label: 'How a cash pickup moves, step by step',
-        brand: 'Shaheen',
-        account: 'Account',
-        available: 'Available balance',
-        amount: '$200.00',
-        location: 'Cash pickup location',
-        codeLabel: 'Withdrawal code',
-        code: '482 719',
-        waiting: 'Waiting for transfer',
-        ready: 'Ready to collect',
-        stages: ['Balance', 'Withdraw', 'Transfer', 'MoneyGram®', 'Ready'],
-      },
-    },
     /* The "Powered by" strip's label: Stellar, MoneyGram, OwlPay. It stays
        in English on the Arabic pages too. */
     partners: {
       label: 'Powered by',
     },
-    /* was /cash-out. Cash is always collected at a MoneyGram location. */
-    cashOut: {
-      label: 'The last step',
-      title: 'From the app to *cash in hand.*',
-      lead: 'Request your cash directly in the Shaheen app, then collect it at a participating MoneyGram® location near you.',
-      /* The line that credits MoneyGram for the pickup. */
-      powered: 'Cash pickup powered by MoneyGram®',
-      /* The accessible name of the Shaheen and MoneyGram seal. */
-      handover: 'Shaheen and MoneyGram®',
-      steps: [
-        { title: 'Request your cash', body: 'Choose the amount you want to withdraw directly from your Shaheen app.' },
-        { title: 'Visit MoneyGram®', body: 'Find a participating MoneyGram® location near you.' },
-        { title: 'Collect your cash', body: 'Show your withdrawal code and collect your money.' },
-      ],
-      minimum: (amount: string) => `The smallest cash-out is ${amount}.`,
+    /* was /cash-out and /coverage. The ways themselves, and where each one
+       works, are facts (facts.moneyWays). */
+    ways: {
+      label: 'In and out',
+      title: 'Add money. Cash out. *Your way.*',
+      lead: 'Cash, a card, a bank transfer or USDC. Pick the one that suits you.',
+      add: 'Add money',
+      out: 'Cash out',
+      /* To MoneyGram's own live list, on its Ramps page (partnerLinks). */
+      countriesCta: 'See available countries on MoneyGram®',
     },
     /* was /pricing */
     cost: {
       label: 'What it costs',
       title: 'Send $200. *They get $200.*',
-      lead: 'Receiving, paying and sending on Shaheen cost nothing.',
+      lead: 'Receiving, sending and paying on Shaheen cost nothing. If you pick up cash, our pickup partner charges its own fee.',
       /* The two bars under the title: the same $200, sent both ways. The
          amounts are worked out from the sourced figures in Cost.astro. */
       average: 'World average cost',
       shaheen: 'Shaheen to Shaheen',
-      scheduleTitle: 'What we charge',
-      /* The list is three lines long and every line says nothing. Without
-         this sentence a reader could take it for the whole schedule; with
-         it, the page promises where the rest will appear. */
+      scheduleTitle: 'The fees',
+      /* The list is four lines long. With this sentence, the page promises
+         where anything new will appear. */
       scheduleNote: 'Any other charge will be listed here, with the date it applies from, before it reaches you.',
       item: 'Item',
       fee: 'Fee',
-    },
-    network: {
-      label: 'The network',
-      title: 'Money without *borders.*',
-      lead:
-        'One secure, global account connects the city where you earn to the town where your family lives. Money moves between them instantly and with no fees.',
-      points: [
-        { title: 'Send', body: 'Send dollars to anyone with Shaheen Money, instantly and with no fees.' },
-        { title: 'Receive', body: 'Money from abroad lands in your digital dollar account, free to receive.' },
-        { title: 'Cash in, cash out', body: 'MoneyGram® supports both: add cash or collect it at a participating location, where the service is available.' },
-      ],
-      /* To MoneyGram's own live list, on its Ramps page (partnerLinks). */
-      countriesCta: 'See available countries on MoneyGram®',
-      figures: (countries: string, month: string) => `As of ${month}, live in ${countries} countries.`,
-      globeLabel: 'Globe showing cities connected by Shaheen Money',
     },
     proof: {
       label: 'In their words',
@@ -182,7 +130,7 @@ export const home = defineCopy({
         },
         {
           q: 'Does it work in my country?',
-          a: 'Cash-in and cash-out run on MoneyGram®, so they depend on the country. MoneyGram® keeps a live list of the countries on its Ramps page, and marks the ones that offer both. For anything else about your country, contact us.',
+          a: 'Cash goes in and out through MoneyGram®, so it depends on the country: its Ramps page keeps a live list, and marks the countries that offer both. Adding money by card or bank transfer works in the United States only, for now. Cashing out to a card or a bank account works worldwide, and USDC works both ways. For anything else about your country, contact us.',
           link: 'countries' as const,
         },
         {
@@ -205,27 +153,6 @@ export const home = defineCopy({
           link: 'security' as const,
         },
       ],
-    },
-    /**
-     * The cash-pickup slip on the Cash out section: a withdrawal at a
-     * MoneyGram location. The screens follow the app's screenshots; the
-     * amount, the code, the stamp and the place in the toast are an example:
-     * it shows what the app does, never what anyone holds. Keep every value
-     * here an example.
-     */
-    app: {
-      collect: {
-        brand: 'Shaheen',
-        title: 'Cash withdrawal',
-        at: 'At a MoneyGram® near you',
-        amount: '$200.00',
-        codeLabel: 'Withdrawal code',
-        code: '482 719',
-        stamp: 'Collect your cash',
-        note: 'MoneyGram® checks your code and ID, then hands you the cash.',
-        toastTitle: 'Cash collected',
-        toastDetail: '$200.00 · Amman, Jordan',
-      },
     },
     final: {
       /* The chapter label above the title: the app is where the account lives. */
@@ -264,7 +191,7 @@ export const home = defineCopy({
         { title: 'استقبل', body: 'بتوصلك الأموال من أهلك أو عميل أو شغلك برّا، فوراً وبدون رسوم، وبتظهر برصيدك.' },
         { title: 'احتفظ بالدولار', body: 'حسابك بالدولار الرقمي، مش بعملتك المحلية، وإنت بتقرر إمتى تستخدمه.' },
         { title: 'ادفع أو ابعت', body: 'ادفع أو ابعت لأي مكان، بدون حدود وبدون رسوم، مباشرة من التطبيق.' },
-        { title: 'اسحب كاش', body: 'اطلب الكاش من التطبيق واستلمه من فرع MoneyGram®\u200e قريب منك.', partner: 'moneygram' as const },
+        { title: 'اسحب كاش', body: 'اطلب الكاش من التطبيق، واستلمه من فرع MoneyGram®\u200e قريب منك برمز السحب وهويتك.', partner: 'moneygram' as const },
       ],
       dollarTitle: 'شو يعني دولار رقمي؟',
     },
@@ -273,69 +200,27 @@ export const home = defineCopy({
       play: 'شغّل الفيديو',
       pause: 'أوقف الفيديو',
     },
-    pickup: {
-      badge: 'سحب كاش مع MoneyGram®\u200e',
-      title: 'رصيدك *كاش،* وين ما كنت.',
-      lead: 'اسحب من حسابك بشاهين واستلم الأموال كاش من MoneyGram®\u200e قريب منك. بتبلّش من التطبيق، وبتستلم من الكاونتر.',
-      steps: [
-        { title: 'اختار السحب النقدي', body: 'من تطبيق شاهين، وحطّ المبلغ.' },
-        { title: 'بيوصلك رمز السحب', body: 'أول ما تنبعت الحوالة.' },
-        { title: 'استلم من MoneyGram®\u200e', body: 'برمز السحب وهويتك.' },
-      ],
-      panel: {
-        label: 'كيف بيمشي السحب النقدي، خطوة بخطوة',
-        brand: 'شاهين',
-        account: 'حساب',
-        available: 'الرصيد المتاح',
-        amount: '$200.00',
-        location: 'نقطة استلام الكاش',
-        codeLabel: 'رمز السحب',
-        code: '482 719',
-        waiting: 'بانتظار الحوالة',
-        ready: 'جاهز للاستلام',
-        stages: ['الرصيد', 'السحب', 'التحويل', 'MoneyGram®\u200e', 'جاهز'],
-      },
-    },
     partners: {
       label: 'Powered by',
     },
-    cashOut: {
-      label: 'الخطوة الأخيرة',
-      title: 'من التطبيق *لكاش بإيدك.*',
-      lead: 'اطلب الكاش مباشرة من تطبيق شاهين، واستلمه من فرع MoneyGram®\u200e مشارك قريب منك.',
-      powered: 'السحب النقدي مدعوم من MoneyGram®\u200e',
-      handover: 'شاهين و MoneyGram®\u200e',
-      steps: [
-        { title: 'اطلب الكاش', body: 'اختار المبلغ اللي بدك تسحبه مباشرة من تطبيق شاهين.' },
-        { title: 'روح على MoneyGram®\u200e', body: 'لاقي فرع MoneyGram®\u200e مشارك قريب منك.' },
-        { title: 'استلم كاشك', body: 'ورّي رمز السحب واستلم أموالك.' },
-      ],
-      minimum: (amount: string) => `أقل مبلغ للسحب هو ${amount}.`,
+    ways: {
+      label: 'إيداع وسحب',
+      title: 'اشحن رصيدك واسحبه *على طريقتك.*',
+      lead: 'كاش، بطاقة، تحويل بنكي أو USDC. اختار الطريقة اللي بتناسبك.',
+      add: 'إيداع',
+      out: 'سحب',
+      countriesCta: 'الدول المتاحة على موقع MoneyGram®\u200e',
     },
     cost: {
       label: 'الكلفة',
       title: 'أرسل \u200e$200. *تصل \u200e$200.*',
-      lead: 'استقبال الأموال على شاهين والدفع من رصيدك وإرسالها دون أي رسوم.',
+      lead: 'استقبال الأموال على شاهين وإرسالها والدفع من رصيدك دون أي رسوم. وإذا استلمت المبلغ كاش، يتقاضى شريك السحب رسومه الخاصة.',
       average: 'متوسط الكلفة عالمياً',
       shaheen: 'من شاهين إلى شاهين',
-      scheduleTitle: 'ما نتقاضاه',
+      scheduleTitle: 'الرسوم',
       scheduleNote: 'أي رسوم أخرى سنكتبها هنا، مع تاريخ بدء العمل بها، قبل أن تصلك.',
       item: 'البند',
       fee: 'الرسوم',
-    },
-    network: {
-      label: 'الشبكة',
-      title: 'أموال بلا *حدود.*',
-      lead:
-        'حساب واحد آمن وعالمي يصل المدينة التي تعمل فيها بالمدينة التي تعيش فيها عائلتك، وتنتقل الأموال بينهما فوراً وبلا رسوم.',
-      points: [
-        { title: 'أرسل', body: 'أرسل الدولارات إلى أي شخص لديه شاهين موني، فوراً وبلا رسوم.' },
-        { title: 'استلم', body: 'تصل الأموال من الخارج إلى حسابك بالدولار الرقمي، واستلامها مجاني.' },
-        { title: 'أودع واسحب نقداً', body: 'تدعم MoneyGram®\u200e الاثنين: أودع النقد أو استلمه من فرع مشارك، حيث تتوفر الخدمة.' },
-      ],
-      countriesCta: 'الدول المتاحة على موقع MoneyGram®\u200e',
-      figures: (countries: string, month: string) => `حتى ${month}: متوفر في ${countries} دولة.`,
-      globeLabel: 'كرة أرضية عليها مدن يوصلها شاهين موني ببعض',
     },
     proof: {
       label: 'بكلماتهم',
@@ -362,7 +247,7 @@ export const home = defineCopy({
         },
         {
           q: 'بيشتغل ببلدي؟',
-          a: 'إيداع الكاش وسحبه بيتم عن طريق MoneyGram®\u200e، فالمتاح بيختلف من دولة لدولة. بصفحة Ramps عند MoneyGram®\u200e في قائمة مباشرة بالدول، وعليها علامة على الدول اللي فيها إيداع وسحب. وأي سؤال تاني عن بلدك، تواصل معنا.',
+          a: 'إيداع الكاش وسحبه بيتم عن طريق MoneyGram®\u200e، فالمتاح بيختلف من دولة لدولة: بصفحة Ramps عندهم في قائمة مباشرة بالدول، وعليها علامة على الدول اللي فيها إيداع وسحب. الإيداع بالبطاقة أو بتحويل بنكي شغّال حالياً بالولايات المتحدة بس. أما السحب على البطاقة أو على الحساب البنكي فشغّال بكل العالم، و USDC شغّال بالاتجاهين. وأي سؤال تاني عن بلدك، تواصل معنا.',
           link: 'countries' as const,
         },
         {
@@ -385,20 +270,6 @@ export const home = defineCopy({
           link: 'security' as const,
         },
       ],
-    },
-    app: {
-      collect: {
-        brand: 'شاهين',
-        title: 'سحب نقدي',
-        at: 'من MoneyGram®\u200e قريب منك',
-        amount: '$200.00',
-        codeLabel: 'رمز السحب',
-        code: '482 719',
-        stamp: 'استلم كاشك',
-        note: 'MoneyGram®\u200e بيتأكد من الرمز وهويتك، وبعدين بيسلّمك الكاش.',
-        toastTitle: 'تم استلام الكاش',
-        toastDetail: '$200.00 · عمّان، الأردن',
-      },
     },
     final: {
       label: 'التطبيق',

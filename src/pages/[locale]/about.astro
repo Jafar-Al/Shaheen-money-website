@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
-import Ledger from '../../components/ui/Ledger.astro';
-import IndexRow from '../../components/ui/IndexRow.astro';
+import Emph from '../../components/ui/Emph.astro';
 import TextLink from '../../components/ui/TextLink.astro';
 import Plate from '../../components/ui/Plate.astro';
 import Gap from '../../components/ui/Gap.astro';
@@ -12,13 +11,15 @@ import { facts } from '../../data/facts';
 import { documentsFor } from '../../data/media';
 import { showGaps } from '../../lib/gaps';
 import { href, localeStaticPaths, type Locale } from '../../i18n/config';
+import falcon from '../../assets/brand/falcon.svg?raw';
+import founderPhoto from '../../assets/people/founder.jpg';
 
 /**
- * About: the story as a timeline (Bankey → Empowch → Shaheen Money, the
- * present step marked), what we are building as numbered statements on
- * Night, what we hold to as a ledger, leadership as a typographic index
- * (photographs only when real and consented, through Plate), and the
- * company's details.
+ * About: the founder's story beside his photograph, in his own words and
+ * ending in his quote; the six values, one to each feather of the falcon, on
+ * Night; the company's timeline (Bankey → Empowch → Shaheen Money, the
+ * present step marked); what we are building as numbered statements on
+ * Night; and the company's details.
  */
 export const getStaticPaths = localeStaticPaths;
 const locale = Astro.params.locale as Locale;
@@ -31,10 +32,65 @@ const companyLines = [c.legalName, c.registrationNumber, c.registeredAddress?.[l
 const office = c.office?.value;
 const profile = documentsFor(locale).find((d) => d.id === 'company-profile');
 const last = t.chapters.length - 1;
+// The mark's six feathers, as FalconFlight.astro splits them: each value
+// lights one, over the whole mark drawn faint.
+const feathers = (falcon.match(/ d="([^"]+)"/)?.[1] ?? '').split(/(?=M)/).filter(Boolean);
+if (feathers.length !== t.values.length) throw new Error(`${t.values.length} values for ${feathers.length} feathers`);
 ---
 
 <BaseLayout locale={locale} path="/about" title={t.meta.title} description={t.meta.description}>
   <PageHero locale={locale} title={t.title} lead={t.lead} crumbs={[{ label: common[locale].nav.about }]} />
+
+  <section class="t-paper grain" data-temp="paper" aria-labelledby="founder-title">
+    <div class="page rhythm founder">
+      <Plate src={founderPhoto} alt={t.founder.photoAlt} width={480} sizes="(width < 48rem) 88vw, 30rem" class="founder-photo" />
+      <div class="founder-text">
+        <h2 id="founder-title" class="about-h2 font-display"><Emph text={t.founder.title} /></h2>
+        <div class="founder-story">
+          {t.founder.story.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <figure class="quote">
+          <blockquote class="quote-text font-display">
+            <p>{t.quote}</p>
+          </blockquote>
+          {
+            founder && (
+              <figcaption class="quote-by">
+                <span class="quote-name">{locale === 'ar' && founder.nameAr ? founder.nameAr : founder.name}</span>
+                <span>{founder.role[locale]}</span>
+              </figcaption>
+            )
+          }
+        </figure>
+        <Gap need="The Arabic spelling of the founder's name." />
+      </div>
+    </div>
+  </section>
+
+  <section class="t-night grain" data-temp="night" aria-labelledby="values-title">
+    <div class="page rhythm">
+      <header class="values-head">
+        <h2 id="values-title" class="about-h2 font-display"><Emph text={t.valuesTitle} /></h2>
+        <p class="lead">{t.valuesLead}</p>
+      </header>
+      <ul class="values" role="list" data-reveal>
+        {
+          t.values.map((value, i) => (
+            <li class="value" data-reveal-child>
+              <svg class="value-mark" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+                <use href="#falcon-mark" class="value-all" />
+                <path d={feathers[i]} class="value-one" />
+              </svg>
+              <div>
+                <h3 class="value-name font-display">{value.title}</h3>
+                <p class="value-body">{value.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
   <section class="t-paper about-story" data-temp="paper" aria-labelledby="story-title">
     <div class="page rhythm">
@@ -73,49 +129,6 @@ const last = t.chapters.length - 1;
           ))
         }
       </ol>
-    </div>
-  </section>
-
-  <section class="t-paper grain" data-temp="paper" aria-labelledby="principles-title">
-    <div class="page rhythm split">
-      <h2 id="principles-title" class="about-h2 font-display">{t.principlesTitle}</h2>
-      <Ledger items={t.principles.map((p) => ({ title: p.title, body: p.body }))} class="split-main" />
-    </div>
-  </section>
-
-  <section class="t-paper about-people" data-temp="paper" aria-labelledby="leadership-title">
-    <div class="page rhythm split">
-      <h2 id="leadership-title" class="about-h2 font-display">{t.leadershipTitle}</h2>
-      <div class="split-main">
-        <div class="people">
-          {
-            facts.team.map((person, i) => (
-              <div class="person">
-                <Plate src={person.photo} alt={person.name} width={200} ratio="portrait" class="person-photo" />
-                <IndexRow
-                  n={i + 1}
-                  title={locale === 'ar' && person.nameAr ? person.nameAr : person.name}
-                  meta={person.role[locale]}
-                  headingLevel="h3"
-                />
-              </div>
-            ))
-          }
-        </div>
-        {
-          founder && (
-            <figure class="quote">
-              <blockquote class="quote-text font-display">
-                <p>{t.quote}</p>
-              </blockquote>
-              <figcaption class="label quote-by">
-                {locale === 'ar' && founder.nameAr ? founder.nameAr : founder.name} · {founder.role[locale]}
-              </figcaption>
-            </figure>
-          )
-        }
-        <Gap need="The Arabic spelling of each name, and a confirmed founder quote." />
-      </div>
     </div>
   </section>
 
@@ -253,25 +266,93 @@ const last = t.chapters.length - 1;
     line-height: 1.6;
   }
 
-  .people {
+  /* The founder: the photograph, then the story in his words. */
+  .founder {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 3rem;
+    align-items: start;
+  }
+  .founder :global(.founder-photo) {
+    grid-column: 1 / span 5;
+    max-inline-size: 30rem;
+  }
+  .founder-text {
+    grid-column: 7 / -1;
     display: flex;
     flex-direction: column;
-    border-block-start: 1px solid var(--line);
+    gap: 2rem;
   }
-  .person {
+  .founder-story {
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-inline-size: 34em;
+    font-size: var(--text-body-l);
+    line-height: var(--lh-body-l);
+    color: var(--fg-2);
+  }
+
+  /* The values: the whole mark, faint, with one feather lit. */
+  .values-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .values-head h2 {
+    max-inline-size: none;
+  }
+  .values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.5rem var(--gutter);
+    margin: clamp(3rem, 6vw, 5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .value {
+    display: flex;
+    align-items: center;
     gap: 1.5rem;
   }
-  .person :global(.person-photo) {
-    inline-size: 9rem;
+  .value-mark {
     flex: none;
+    inline-size: clamp(5rem, 7.5vw, 6.75rem);
+    aspect-ratio: 1;
+    fill: var(--fg);
   }
-  .person :global(.index-row) {
-    flex: 1;
+  .value-all {
+    opacity: 0.16;
   }
+  .value-name {
+    font-size: var(--text-h3);
+    line-height: var(--lh-h3);
+  }
+  .value-body {
+    margin-block-start: 0.35rem;
+    max-inline-size: 26ch;
+    color: var(--fg-2);
+  }
+  /* The feather lights once its value has landed. */
+  .values:global([data-reveal-pending]) .value-one {
+    opacity: 0;
+  }
+  .values:global([data-revealed]) .value-one {
+    transition: opacity var(--motion-scene) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 70ms + 250ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .values .value-one {
+      opacity: 1 !important;
+      transition: none !important;
+    }
+  }
+
   .quote {
-    margin: 3rem 0 0;
+    margin: 0;
+    padding-block-start: 2rem;
+    border-block-start: 1px solid var(--line);
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
@@ -296,7 +377,13 @@ const last = t.chapters.length - 1;
     content: '»';
   }
   .quote-by {
+    display: flex;
+    flex-direction: column;
     color: var(--fg-2);
+  }
+  .quote-name {
+    font-weight: 600;
+    color: var(--fg);
   }
 
   .about-company {
@@ -322,12 +409,25 @@ const last = t.chapters.length - 1;
     .timeline {
       grid-template-columns: minmax(0, 1fr);
     }
+    .values {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .founder :global(.founder-photo),
+    .founder-text {
+      grid-column: 1 / -1;
+    }
     .mission-grid > h2,
     .split > h2,
     .mission,
     .split-main,
     .split :global(.split-main) {
       grid-column: 1 / -1;
+    }
+  }
+  @media (width < 48rem) {
+    .values {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 2.5rem;
     }
   }
 </style>

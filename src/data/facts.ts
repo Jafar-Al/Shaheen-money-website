@@ -19,6 +19,7 @@ import type {
   FeeRow,
   Licence,
   Localized,
+  MoneyWay,
   Person,
   PressItem,
   PricingComparison,
@@ -50,6 +51,8 @@ export interface Facts {
     countries: Sourced<number> | null;
   };
   coverage: Sourced<CoverageEntry[]> | null;
+  /** The ways money gets into an account and out of it, and where each works. */
+  moneyWays: Sourced<MoneyWay[]> | null;
   pricing: {
     minCashOutUsd: Sourced<number> | null;
     /** Only set if the app genuinely applies no FX margin. */
@@ -133,13 +136,46 @@ export const facts: Facts = {
   ratings: { ios: null, android: null },
   network: { countries: null },
   coverage: null,
+  moneyWays: {
+    value: [
+      {
+        name: { en: 'Cash', ar: 'كاش' },
+        partner: 'moneygram',
+        add: {
+          en: 'At a participating MoneyGram® location, where the service is available.',
+          ar: 'من فرع MoneyGram®\u200e مشارك، حيث تتوفر الخدمة.',
+        },
+        out: {
+          en: 'At a MoneyGram® location near you, with your withdrawal code and ID.',
+          ar: 'من فرع MoneyGram®\u200e قريب منك، برمز السحب وهويتك.',
+        },
+      },
+      {
+        name: { en: 'Card or bank transfer', ar: 'بطاقة أو تحويل بنكي' },
+        partner: 'owlpay',
+        add: { en: 'In the United States only, for now.', ar: 'داخل الولايات المتحدة فقط حالياً.' },
+        out: { en: 'To your card or bank account, worldwide.', ar: 'إلى بطاقتك أو حسابك البنكي، في كل العالم.' },
+      },
+      {
+        name: { en: 'USDC', ar: 'USDC' },
+        partner: 'stellar',
+        add: { en: 'Send it in on Stellar, from any wallet.', ar: 'على شبكة Stellar، من أي محفظة.' },
+        out: { en: 'Send it out on Stellar, from your balance.', ar: 'على شبكة Stellar، من رصيدك.' },
+      },
+    ],
+    source: {
+      name: { en: 'Shaheen Money', ar: 'شاهين موني' },
+      asOf: '2026-12-27',
+    },
+  },
   pricing: {
     minCashOutUsd: null,
     noFxMargin: null,
     /**
-     * Only what the company has confirmed. Cash-out is deliberately absent
-     * rather than guessed: a fee table that lists the free things and omits
-     * the one that might cost money would be worse than no table.
+     * Only what the company has confirmed. What the pickup partner charges
+     * for cash is its own fee: listed, without an amount, because a fee table
+     * that shows the free things and omits the one that costs money would be
+     * worse than no table.
      */
     schedule: {
       value: [
@@ -155,10 +191,15 @@ export const facts: Facts = {
           item: { en: 'Paying from your balance', ar: 'الدفع من رصيدك' },
           fee: { en: 'No fee', ar: 'بدون رسوم' },
         },
+        {
+          item: { en: 'Picking up cash', ar: 'استلام الكاش' },
+          fee: { en: 'Partner’s fee', ar: 'رسوم الشريك' },
+          partner: true,
+        },
       ],
       source: {
         name: { en: 'Shaheen Money', ar: 'شاهين موني' },
-        asOf: '2026-09-29',
+        asOf: '2026-12-27',
       },
     },
     comparison: null,

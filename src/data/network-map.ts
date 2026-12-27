@@ -1,9 +1,9 @@
 /**
- * Cities and corridors drawn on the homepage globe.
+ * Cities and corridors drawn on the network globe.
  *
  * These are EXAMPLE corridors that show what Shaheen connects: where people
  * earn and where their families live. The caption under the globe says so,
- * and points to /coverage for where the service is actually available.
+ * and points to MoneyGram's list for where the service is actually available.
  * Keep this list to corridors you serve or intend to serve; adding a city
  * (for example Baghdad) is a business and compliance decision, so it is left
  * out by default. (The hero's Arab capitals are in `capitals` below, apart
@@ -84,7 +84,8 @@ export const heroCorridors = ['toronto', 'newYork', 'london', 'paris', 'berlin']
  * purpose: the globe draws every entry of `cities`, and it stays as it is.
  * Coordinates are city centres (WGS84, 2 decimals). The hero draws them as
  * places on the map, with a line from Abu Dhabi, where the falcon lands, to
- * every one that is not within a few kilometres of it; it claims nothing about where the service works.
+ * every one but Washington that is not within a few kilometres of it; it
+ * claims nothing about where the service works.
  */
 export const capitals = {
   damascus: { name: { en: 'Damascus', ar: 'دمشق' }, lon: 36.29, lat: 33.51 },

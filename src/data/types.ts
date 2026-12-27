@@ -50,6 +50,17 @@ export interface FeeRow {
   item: Localized;
   fee: Localized;
   note?: Localized;
+  /** Charged by a partner, not by Shaheen Money. */
+  partner?: true;
+}
+
+/** One way to put money into an account, or to take it out. */
+export interface MoneyWay {
+  name: Localized;
+  /** Whose service it runs on (PartnerLogo). */
+  partner: 'moneygram' | 'owlpay' | 'stellar';
+  add: Localized;
+  out: Localized;
 }
 
 export interface ComparisonRow {

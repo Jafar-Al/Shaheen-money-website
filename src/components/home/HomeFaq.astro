@@ -9,7 +9,7 @@ import { partnerLinks } from '../../config/site';
 import { href, type Locale, type PageKey } from '../../i18n/config';
 
 /**
- * 05 — Before you open an account. Was /help.
+ * 04 — Before you open an account. Was /help.
  *
  * What someone wants to know before they sign up, in the order they ask:
  * who holds the money, what a digital dollar is, whether it works where they
@@ -42,7 +42,7 @@ const items = t.items.map((item) => ({
     !('link' in item) || !item.link
       ? undefined
       : item.link === 'countries'
-        ? { href: partnerLinks.moneygramCountries, label: home[locale].network.countriesCta, external: common[locale].ui.opensNewTab }
+        ? { href: partnerLinks.moneygramCountries, label: home[locale].ways.countriesCta, external: common[locale].ui.opensNewTab }
         : { href: href(locale, item.link as PageKey), label: labels[item.link] },
 }));
 ---

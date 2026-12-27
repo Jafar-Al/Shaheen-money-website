@@ -84,6 +84,16 @@ export const about = defineCopy({
     title: 'Shaheen Money is your global dollar *account.*',
     lead:
       'Built around one thing: a secure, global digital dollar account. Receive money from abroad instantly and for free. Cash it out at a MoneyGram® near you. Pay or send anywhere, without borders, for free.',
+    /* The founder's own story, in the first person. It ends in the quote. */
+    founder: {
+      title: 'It started with *a family of eight.*',
+      story: [
+        'I grew up in a family of eight, in a small village in Lebanon. Everyone had a phone. Almost no one had a bank account.',
+        'When I moved abroad, sending money home became a problem I lived every month: high fees, long delays, and no easy way for my family to receive it.',
+        'Then I spent seven years at the World Bank, working on financial inclusion. I learned that my family’s problem was the problem of whole communities.',
+      ],
+      photoAlt: 'Moataz Alobaid speaking to the camera in front of a building covered in Arabic calligraphy',
+    },
     storyTitle: 'How we got here',
     chapters: [
       { name: 'Bankey', body: 'Our first venture, built to make everyday finance simpler through a digital-first experience.' },
@@ -102,20 +112,20 @@ export const about = defineCopy({
       'We work in partnership with MoneyGram®, OwlPay and Stellar. We build on regulated partners and open payment rails, and the cash is collected at a MoneyGram® near you.',
       'We do not set out to replace existing financial institutions. We connect to them, between North America, Europe and the Middle East, so that moving money across a border is as ordinary as sending a message.',
     ],
-    principlesTitle: 'What we hold to',
-    principles: [
-      { title: 'People before technology', body: 'Technology is only worth it if it makes someone’s day easier.' },
-      { title: 'Access before exclusivity', body: 'A good service is one people can actually reach.' },
-      {
-        title: 'Interoperability before isolation',
-        body: 'We connect to financial institutions, wallets and payment networks instead of walling people in.',
-      },
-      { title: 'Empowerment before dependency', body: 'Your money stays yours, to use when and where you choose.' },
-      { title: 'Trust through transparency', body: 'Trust is earned by showing how things work and what they cost.' },
+    /* One value to each feather of the falcon, in the order the mark lists
+       its feathers (src/assets/brand/falcon.svg). */
+    valuesTitle: 'Six feathers. *Six values.*',
+    valuesLead: 'The falcon in our logo has six feathers. Each one stands for something we will not trade away.',
+    values: [
+      { title: 'Sovereignty', body: 'Your money is yours. We never hold it.' },
+      { title: 'Affordability', body: 'No fee to receive, send or pay on Shaheen.' },
+      { title: 'Accessibility', body: 'If you have a phone, you can start.' },
+      { title: 'Security', body: 'Your code and your ID protect every cash pickup.' },
+      { title: 'Speed', body: 'Sent now. Received now.' },
+      { title: 'Borderless', body: 'Distance should not decide what your money can do.' },
     ],
     quote:
       'I founded Shaheen Money because I believe where someone is born should never determine the opportunities available to them. Our mission is to build financial infrastructure that connects people, communities and economies, not just accounts and transactions.',
-    leadershipTitle: 'Leadership',
     companyTitle: 'Company details',
     profileCta: 'Company profile (PDF)',
     contactCta: 'Contact us',
@@ -129,6 +139,15 @@ export const about = defineCopy({
     title: 'شاهين موني حسابك العالمي *بالدولار.*',
     lead:
       'شاهين موني مبني حول شيء واحد: حساب آمن وعالمي بالدولار الرقمي. استقبل أموالك من الخارج فوراً وبدون رسوم. اسحبها نقداً من MoneyGram®\u200e قريب منك. ادفع أو أرسل لأي مكان، بدون حدود، وبدون رسوم.',
+    founder: {
+      title: 'بدأت القصة *بعائلة من ثمانية.*',
+      story: [
+        'كبرتُ في عائلة من ثمانية أفراد، في قرية صغيرة في لبنان. كان لدى الجميع هاتف، ولم يكن لدى أحد تقريباً حساب بنكي.',
+        'وعندما انتقلتُ إلى الخارج، صار إرسال الأموال إلى أهلي مشكلة أعيشها كل شهر: رسوم مرتفعة، وتأخير طويل، ولا طريقة سهلة تستلمها بها عائلتي.',
+        'ثم أمضيتُ سبع سنوات في البنك الدولي أعمل على الشمول المالي، وتعلّمت أن مشكلة عائلتي هي مشكلة مجتمعات بأكملها.',
+      ],
+      photoAlt: 'مؤسس شاهين موني يتحدث إلى الكاميرا أمام مبنى تغطّيه خطوط عربية',
+    },
     storyTitle: 'كيف وصلنا إلى هنا',
     chapters: [
       { name: 'Bankey', body: 'مشروعنا الأول، هدفه تبسيط الخدمات المالية اليومية عبر تجربة رقمية أولاً.' },
@@ -141,17 +160,18 @@ export const about = defineCopy({
       'نعمل بشراكة مع MoneyGram®\u200e و OwlPay و Stellar. نبني على شركاء مرخّصين وأنظمة دفع مفتوحة، ويُستلم المال نقداً من MoneyGram®\u200e قريب منك.',
       'لا نسعى إلى أن نحلّ محلّ المؤسسات المالية القائمة، بل نتصل بها، بين أمريكا الشمالية وأوروبا والشرق الأوسط، ليصبح انتقال المال عبر الحدود أمراً عادياً كإرسال رسالة.',
     ],
-    principlesTitle: 'ما نلتزم به',
-    principles: [
-      { title: 'الإنسان قبل التقنية', body: 'لا قيمة للتقنية إن لم تجعل يوم أحدهم أسهل.' },
-      { title: 'الوصول قبل الحصرية', body: 'الخدمة الجيدة هي التي يستطيع الناس الوصول إليها فعلاً.' },
-      { title: 'الترابط قبل العزلة', body: 'نتصل بالمؤسسات المالية والمحافظ وشبكات الدفع بدلاً من حبس الناس داخل نظام مغلق.' },
-      { title: 'التمكين قبل التبعية', body: 'أموالك تبقى ملكك، تستخدمها متى وأين تشاء.' },
-      { title: 'الثقة عبر الشفافية', body: 'تُكسب الثقة بشرح طريقة عمل الأشياء وكم تكلّف.' },
+    valuesTitle: 'ست ريشات. *ست قيم.*',
+    valuesLead: 'للصقر في شعارنا ست ريشات، وكل ريشة تمثّل قيمة لا نتنازل عنها.',
+    values: [
+      { title: 'السيادة', body: 'أموالك ملكك، ونحن لا نحتفظ بها أبداً.' },
+      { title: 'الكلفة العادلة', body: 'لا رسوم على الاستقبال أو الإرسال أو الدفع على شاهين.' },
+      { title: 'سهولة الوصول', body: 'إذا كان لديك هاتف، يمكنك أن تبدأ.' },
+      { title: 'الأمان', body: 'رمزك وهويتك يحميان كل سحب نقدي.' },
+      { title: 'السرعة', body: 'تُرسَل الآن، وتصل الآن.' },
+      { title: 'بلا حدود', body: 'لا ينبغي أن تقرّر المسافة ما تستطيع أموالك فعله.' },
     ],
     quote:
       'أسّست شاهين موني لأنني أؤمن بأن مكان ولادة الإنسان يجب ألّا يحدّد الفرص المتاحة له. رسالتنا أن نبني بنية مالية تربط الناس والمجتمعات والاقتصادات، لا مجرد حسابات ومعاملات.',
-    leadershipTitle: 'القيادة',
     companyTitle: 'بيانات الشركة',
     profileCta: 'الملف التعريفي للشركة (PDF)',
     contactCta: 'تواصل معنا',

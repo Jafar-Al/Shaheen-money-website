@@ -8,9 +8,9 @@
  * times are laid out relative to the moment the page loads, so "2 min ago"
  * stays true.
  *
- * Reuses the site's own seeded generator (src/lib/feather.ts).
+ * Reuses the site's own seeded generator (src/lib/rng.ts).
  */
-import { rng } from '../../lib/feather';
+import { rng } from '../../lib/rng';
 
 export const MIN = 60_000;
 export const HOUR = 60 * MIN;

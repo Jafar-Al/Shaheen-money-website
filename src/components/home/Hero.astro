@@ -59,9 +59,10 @@ if (facts.pricing.minCashOutUsd)
   evidence.push({ label: t.evidence.minCashOut(formatUsd(facts.pricing.minCashOutUsd.value, locale)), href: '#pricing' });
 if (facts.pricing.noFxMargin) evidence.push({ label: t.evidence.noFxMargin, href: '#pricing' });
 // "No fees to receive, send or pay" is the fee schedule in one line: it shows
-// only while src/data/facts.ts holds that schedule and every row says no fee.
+// only while src/data/facts.ts holds that schedule and every fee of ours in it
+// is "No fee" (a partner's own fee is listed there too).
 const schedule = facts.pricing.schedule;
-if (schedule && schedule.value.every((row) => row.fee.en === 'No fee')) evidence.unshift({ label: t.evidence.noFees, href: '#pricing' });
+if (schedule && schedule.value.every((row) => row.partner || row.fee.en === 'No fee')) evidence.unshift({ label: t.evidence.noFees, href: '#pricing' });
 
 /** "Money without borders." → ["Money without ", "borders."]: the last word is the emphasised one. */
 const split = (line: string) => {
