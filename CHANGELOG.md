@@ -6,6 +6,14 @@ Every release of the website, newest first. Each one is a git tag
 Versions are `major.minor.patch`: a new site is a major version, new or
 changed content and design a minor one, and a correction a patch.
 
+## 1.4.3 (2026-12-27)
+
+### Fixed
+
+- The cookie policy names only the form the website has: contact.
+- The answer about a transfer that goes wrong names the choice the contact form
+  really offers.
+
 ## 1.4.2 (2026-12-27)
 
 ### Fixed

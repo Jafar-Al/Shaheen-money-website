@@ -143,7 +143,7 @@ export const home = defineCopy({
         },
         {
           q: 'What if something goes wrong with a transfer?',
-          a: 'Contact us and choose “Help with my account or a transfer”. Include the transaction reference from the app. Never send your password or PIN.',
+          a: 'Contact us and choose “My account, the app or a cash-out”. Include the transaction reference from the app. Never send your password or PIN.',
           link: 'contact' as const,
         },
         {
@@ -259,7 +259,7 @@ export const home = defineCopy({
         },
         {
           q: 'شو لو صارت مشكلة بتحويل؟',
-          a: 'تواصل معنا واختار «مساعدة في حسابي أو في تحويل»، واذكر الرقم المرجعي للعملية من التطبيق. لا تبعت أبداً كلمة السر أو الرقم السري.',
+          a: 'تواصل معنا واختار «حسابي أو التطبيق أو سحب كاش»، واذكر الرقم المرجعي للعملية من التطبيق. لا تبعت أبداً كلمة السر أو الرقم السري.',
           link: 'contact' as const,
         },
         {

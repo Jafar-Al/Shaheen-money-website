@@ -19,7 +19,7 @@ If we measure how the website is used, we do it with a privacy-friendly analytic
 
 ## Spam protection on forms
 
-Our contact and Connector application forms may use a spam check when you send them. It is used only to tell people from automated abuse.
+Our contact form may use a spam check when you send it. It is used only to tell people from automated abuse.
 
 <!-- LEGAL REVIEW: if Cloudflare Turnstile is enabled, name it here and link to its privacy notice. -->
 
