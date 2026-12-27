@@ -16,15 +16,17 @@ interface AccLink {
 }
 interface Props {
   items: Array<{ q: string; a: string; link?: AccLink | undefined }>;
+  /** Start with the first answer open, so the list shows what it holds. */
+  openFirst?: boolean;
   class?: string;
 }
-const { items, class: className } = Astro.props;
+const { items, openFirst = false, class: className } = Astro.props;
 ---
 
 <div class:list={['accordion', className]} data-accordion>
   {
     items.map((item, i) => (
-      <details class="acc-item" data-acc-item>
+      <details class="acc-item" data-acc-item open={openFirst && i === 0}>
         <summary class="acc-summary">
           <span class="acc-n num" aria-hidden="true">
             {String(i + 1).padStart(2, '0')}

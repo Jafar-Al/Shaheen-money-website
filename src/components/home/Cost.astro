@@ -7,17 +7,20 @@ import SourceNote from '../ui/SourceNote.astro';
 import { home } from '../../copy/home';
 import { facts } from '../../data/facts';
 import { problemStats } from '../../data/stats';
-import { formatAsOf } from '../../lib/format';
+import { formatAsOf, formatUsd } from '../../lib/format';
+import { figureHTML } from '../../lib/figure';
 import type { Locale } from '../../i18n/config';
 
 /**
- * 03 — What it costs: zero commission.
+ * 03 — What it costs: send $200, they get $200.
  *
- * One claim, as a receipt: receiving, sending and paying each print as
- * "No fee", dated by their source. That is all the company charges today,
- * and the receipt says that any other charge would be listed here first.
- * For scale, one sourced figure: what sending money across a border costs
- * on average, worldwide. No calculator, no comparison table.
+ * The claim is about sending from one Shaheen account to another, and the
+ * two bars under it say so: what the same $200 costs on average, worldwide,
+ * beside what it costs here. The average is worked out from one sourced
+ * figure; ours shows only while the fee schedule says sending has no fee.
+ * Then the receipt: receiving, sending and paying each print as "No fee",
+ * dated by their source, with the promise that any other charge would be
+ * listed there first. No calculator, no comparison table.
  *
  * Renders only from src/data/facts.ts, with a source and a date. Id
  * "pricing" keeps old links working.
@@ -30,6 +33,11 @@ const { locale, n } = Astro.props;
 const t = home[locale].cost;
 const schedule = facts.pricing.schedule;
 const benchmark = problemStats.find((s) => s.id === 'global-cost');
+const free = schedule?.value.some((row) => row.item.en === 'Sending money' && row.fee.en === 'No fee');
+/* The amount in the title, and the one the World Bank measures with. */
+const SENT = 200;
+/* Money reads the same in both languages: "$12.72", as the app shows it. */
+const usd = (n: number) => figureHTML(formatUsd(n, 'en'));
 ---
 
 <section id="pricing" class="cost t-night grain cv-auto" data-temp="night" aria-labelledby="cost-title">
@@ -39,11 +47,18 @@ const benchmark = problemStats.find((s) => s.id === 'global-cost');
       <h2 id="cost-title" class="text-display-l font-display"><Emph text={t.title} /></h2>
       <p class="lead">{t.lead}</p>
       {
-        benchmark && (
-          <div class="cost-bench">
-            <p>
-              {t.benchmark} <span class="num cost-bench-figure">{benchmark.display}</span>.
-            </p>
+        benchmark && free && (
+          <div class="cost-compare" data-reveal>
+            <dl>
+              <div class="cost-row">
+                <dt>{t.average}</dt>
+                <dd class="num" dir="ltr" set:html={usd((SENT * benchmark.value) / 100)} />
+              </div>
+              <div class="cost-row cost-row-ours">
+                <dt>{t.shaheen}</dt>
+                <dd class="num" dir="ltr" set:html={usd(0)} />
+              </div>
+            </dl>
             <SourceNote source={benchmark.source} locale={locale} />
           </div>
         )
@@ -114,17 +129,67 @@ const benchmark = problemStats.find((s) => s.id === 'global-cost');
   .cost-head h2 {
     max-inline-size: 12ch;
   }
-  .cost-bench {
+  /* ── The same $200, sent both ways ───────────────────────────────── */
+  .cost-compare {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding-block-start: 1.25rem;
-    border-block-start: 1px solid var(--line);
-    color: var(--fg-2);
+    gap: 1.5rem;
+    margin-block-start: 1rem;
   }
-  .cost-bench-figure {
-    font-size: 1.25em;
-    color: var(--fg);
+  .cost-compare dl {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .cost-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.75rem 1rem;
+  }
+  .cost-row dt {
+    font-weight: 600;
+  }
+  .cost-row dd {
+    font-size: var(--text-h3);
+    line-height: 1;
+  }
+  .cost-row-ours dd {
+    font-size: var(--text-display-l);
+    color: var(--accent);
+  }
+  /* The bar: the whole width for the average, a dot for nothing. */
+  .cost-row::after {
+    content: '';
+    grid-column: 1 / -1;
+    block-size: 0.625rem;
+    border-radius: var(--radius-full);
+    background: var(--fg);
+    transform-origin: left;
+  }
+  :global([dir='rtl']) .cost-row::after {
+    transform-origin: right;
+  }
+  .cost-row-ours::after {
+    inline-size: 0.625rem;
+    background: var(--accent);
+  }
+  .cost-compare:global([data-reveal-pending]) .cost-row:first-child::after {
+    transform: scaleX(0);
+  }
+  .cost-compare:global([data-revealed]) .cost-row:first-child::after {
+    transition: transform var(--motion-scene) var(--ease-in-out);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cost-compare .cost-row::after {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+  @media (forced-colors: active) {
+    .cost-row::after {
+      background: CanvasText;
+    }
   }
 
   /* ── The receipt ─────────────────────────────────────────────────── */

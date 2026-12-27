@@ -89,7 +89,9 @@ const split = (line: string) => {
             })
           }
         </h1>
-        <p class="hero-sub">{t.points.join(' ')}</p>
+        <p class="hero-sub">
+          {t.points.join(' ').split(/\*(.+?)\*/).map((part, i) => (i % 2 === 1 ? <strong>{part}</strong> : part))}
+        </p>
       </div>
       <div class="hero-actions">
         <DownloadButton locale={locale} label={t.cta} />
@@ -368,6 +370,10 @@ const split = (line: string) => {
     line-height: var(--lh-body-l);
     color: var(--fg-2);
     animation: line-up 1s var(--ease-out) 0.24s both;
+  }
+  .hero-sub strong {
+    font-weight: 600;
+    color: var(--fg);
   }
   .hero-actions {
     display: flex;

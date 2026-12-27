@@ -96,9 +96,11 @@ const note = source.note?.[locale];
     margin-block-start: 0.25rem;
     color: var(--fg-3);
   }
-  /* Arabic words inside a mono line are set in Plex (the mono stack falls
-     through to it); keep them from inheriting mono metrics. */
+  /* An Arabic source line is set in Plex, which carries its Latin and its
+     digits too: the mono face has no Arabic, and its stack ends in the
+     system's own monospace before it reaches Plex. */
   :global(:lang(ar)) .source {
+    font-family: var(--font-plex-arabic), var(--font-mono);
     line-height: 1.8;
   }
 </style>

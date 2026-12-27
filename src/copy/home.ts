@@ -39,8 +39,8 @@ export const home = defineCopy({
       subtitle:
         'One secure, global account in digital dollars. Receive money from abroad instantly and for free, cash it out at a MoneyGram® near you, and pay or send anywhere for free.',
       /* What the account does, three sentences in this order, set as one
-         run of text under the headline. */
-      points: ['Receive global payments instantly.', 'Cash out locally with MoneyGram®.', 'Send money across borders for free.'],
+         run of text under the headline. The *marked* words are set brighter. */
+      points: ['Receive *global payments instantly.*', 'Cash out *locally with MoneyGram®.*', 'Send money *across borders for free.*'],
       /* The one call to action. The button still goes to the right
          store for the device; the account itself is opened in the app. */
       cta: 'Open your free account today',
@@ -127,9 +127,12 @@ export const home = defineCopy({
     /* was /pricing */
     cost: {
       label: 'What it costs',
-      title: 'Zero commission *on Shaheen.*',
-      lead: 'Receiving, paying and sending cost nothing.',
-      benchmark: 'For reference, the global average cost of sending money is',
+      title: 'Send $200. *They get $200.*',
+      lead: 'Receiving, paying and sending on Shaheen cost nothing.',
+      /* The two bars under the title: the same $200, sent both ways. The
+         amounts are worked out from the sourced figures in Cost.astro. */
+      average: 'World average cost',
+      shaheen: 'Shaheen to Shaheen',
       scheduleTitle: 'What we charge',
       /* The list is three lines long and every line says nothing. Without
          this sentence a reader could take it for the whole schedule; with
@@ -163,18 +166,28 @@ export const home = defineCopy({
     /* was /help */
     faq: {
       label: 'Questions',
-      title: 'The things people ask us *most.*',
+      title: 'Before you open an *account.*',
       stillTitle: 'Still need help?',
       stillCta: 'Contact us',
       items: [
         {
-          q: 'What is Shaheen Money?',
-          a: 'One secure, global digital dollar account, on your phone. Receive money from abroad instantly and for free, cash it out at a MoneyGram® near you, and pay or send anywhere for free.',
+          q: 'Who holds my money?',
+          a: 'You do. Your balance sits in your own account on your phone, under your own control. Shaheen Money never holds it.',
+          link: 'security' as const,
         },
         {
-          q: 'What are digital dollars?',
-          a: 'A balance held in US dollars in your Shaheen Money account, not in your local currency. It keeps its dollar value until you use it.',
+          q: 'What is a digital dollar?',
+          a: 'A digital version of the US dollar, designed to stay worth one dollar. Technically it is a stablecoin, issued by a third party and not by Shaheen Money. It is not a deposit and is not insured by the FDIC. Your balance stays in dollars, not in your local currency.',
           link: 'security' as const,
+        },
+        {
+          q: 'Does it work in my country?',
+          a: 'Cash-in and cash-out run on MoneyGram®, so they depend on the country. MoneyGram® keeps a live list of the countries on its Ramps page, and marks the ones that offer both. For anything else about your country, contact us.',
+          link: 'countries' as const,
+        },
+        {
+          q: 'What is Shaheen Money?',
+          a: 'One secure, global digital dollar account, on your phone. Receive money from abroad instantly and for free, cash it out at a MoneyGram® near you, and pay or send anywhere for free.',
         },
         {
           q: 'How do I open an account?',
@@ -182,12 +195,7 @@ export const home = defineCopy({
           link: 'getApp' as const,
         },
         {
-          q: 'Which countries does Shaheen Money work in?',
-          a: 'Cash-in and cash-out run on MoneyGram®, so they depend on the country. MoneyGram® keeps a live list of the countries on its Ramps page, and marks the ones that offer both. For anything else about your country, contact us.',
-          link: 'countries' as const,
-        },
-        {
-          q: 'Something went wrong with a transfer. What do I do?',
+          q: 'What if something goes wrong with a transfer?',
           a: 'Contact us and choose “Help with my account or a transfer”. Include the transaction reference from the app. Never send your password or PIN.',
           link: 'contact' as const,
         },
@@ -238,7 +246,7 @@ export const home = defineCopy({
       title: ['حساب بالدولار الرقمي،', 'بلا حدود.'],
       subtitle:
         'حساب واحد آمن وعالمي بالدولار الرقمي. استقبل أموالك من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram®\u200e قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
-      points: ['استقبل دفعات من كل العالم فوراً.', 'اسحب كاش محلياً مع MoneyGram®\u200e.', 'أرسل الأموال عبر الحدود بلا رسوم.'],
+      points: ['استقبل *دفعات من كل العالم فوراً.*', 'اسحب كاش *محلياً مع MoneyGram®\u200e.*', 'أرسل الأموال *عبر الحدود بلا رسوم.*'],
       cta: 'افتح حسابك المجاني اليوم',
       explore: 'كيف بيشتغل',
       evidence: {
@@ -306,9 +314,10 @@ export const home = defineCopy({
     },
     cost: {
       label: 'الكلفة',
-      title: 'صفر عمولة *على شاهين.*',
-      lead: 'استقبال الأموال والدفع من رصيدك وإرسالها دون أي رسوم.',
-      benchmark: 'للمقارنة، المتوسط العالمي لكلفة إرسال الأموال هو',
+      title: 'أرسل \u200e$200. *تصل \u200e$200.*',
+      lead: 'استقبال الأموال على شاهين والدفع من رصيدك وإرسالها دون أي رسوم.',
+      average: 'متوسط الكلفة عالمياً',
+      shaheen: 'من شاهين إلى شاهين',
       scheduleTitle: 'ما نتقاضاه',
       scheduleNote: 'أي رسوم أخرى سنكتبها هنا، مع تاريخ بدء العمل بها، قبل أن تصلك.',
       item: 'البند',
@@ -337,18 +346,28 @@ export const home = defineCopy({
     },
     faq: {
       label: 'أسئلة',
-      title: 'أكتر إشي *بيسألونا* عنه.',
+      title: 'قبل ما *تفتح حسابك.*',
       stillTitle: 'لسّا بتحتاج مساعدة؟',
       stillCta: 'تواصل معنا',
       items: [
         {
-          q: 'شو هو شاهين موني؟',
-          a: 'حساب واحد آمن وعالمي بالدولار الرقمي على موبايلك. استقبل الأموال من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram®\u200e قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
+          q: 'مين بيحتفظ بأموالي؟',
+          a: 'إنت. رصيدك بحسابك الخاص على موبايلك وتحت سيطرتك، وشاهين موني ما بتحتفظ فيه أبداً.',
+          link: 'security' as const,
         },
         {
           q: 'شو يعني دولار رقمي؟',
-          a: 'رصيد محفوظ بالدولار الأمريكي في حساب شاهين موني، مش بعملتك المحلية، وبيحافظ على قيمته بالدولار لحد ما تستخدمه.',
+          a: 'نسخة رقمية من الدولار الأمريكي، مصمّمة لتبقى قيمتها دولار واحد. تقنياً هو عملة رقمية مستقرة، بتصدرها جهة ثالثة مش شاهين موني. وهو مش وديعة، ومش مؤمَّن عليه من المؤسسة الأمريكية للتأمين على الودائع (FDIC). ورصيدك بيضل بالدولار، مش بعملتك المحلية.',
           link: 'security' as const,
+        },
+        {
+          q: 'بيشتغل ببلدي؟',
+          a: 'إيداع الكاش وسحبه بيتم عن طريق MoneyGram®\u200e، فالمتاح بيختلف من دولة لدولة. بصفحة Ramps عند MoneyGram®\u200e في قائمة مباشرة بالدول، وعليها علامة على الدول اللي فيها إيداع وسحب. وأي سؤال تاني عن بلدك، تواصل معنا.',
+          link: 'countries' as const,
+        },
+        {
+          q: 'شو هو شاهين موني؟',
+          a: 'حساب واحد آمن وعالمي بالدولار الرقمي على موبايلك. استقبل الأموال من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram®\u200e قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
         },
         {
           q: 'كيف بفتح حساب؟',
@@ -356,17 +375,12 @@ export const home = defineCopy({
           link: 'getApp' as const,
         },
         {
-          q: 'بأي دول بيشتغل شاهين موني؟',
-          a: 'إيداع الكاش وسحبه بيتم عن طريق MoneyGram®\u200e، فالمتاح بيختلف من دولة لدولة. بصفحة Ramps عند MoneyGram®\u200e في قائمة مباشرة بالدول، وعليها علامة على الدول اللي فيها إيداع وسحب. وأي سؤال تاني عن بلدك، تواصل معنا.',
-          link: 'countries' as const,
-        },
-        {
-          q: 'صارت مشكلة بتحويل. شو بعمل؟',
+          q: 'شو لو صارت مشكلة بتحويل؟',
           a: 'تواصل معنا واختار «مساعدة في حسابي أو في تحويل»، واذكر الرقم المرجعي للعملية من التطبيق. لا تبعت أبداً كلمة السر أو الرقم السري.',
           link: 'contact' as const,
         },
         {
-          q: 'كيف بلّغ عن مشكلة أمنية أو احتيال؟',
+          q: 'كيف ببلّغ عن مشكلة أمنية أو احتيال؟',
           a: 'بصفحة الأمان بتلاقي قنواتنا الرسمية وطريقة الإبلاغ عن ثغرة أو عن حدا منتحل صفتنا.',
           link: 'security' as const,
         },

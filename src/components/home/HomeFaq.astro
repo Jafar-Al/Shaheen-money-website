@@ -9,7 +9,11 @@ import { partnerLinks } from '../../config/site';
 import { href, type Locale, type PageKey } from '../../i18n/config';
 
 /**
- * 05 — The questions we are asked most. Was /help.
+ * 05 — Before you open an account. Was /help.
+ *
+ * What someone wants to know before they sign up, in the order they ask:
+ * who holds the money, what a digital dollar is, whether it works where they
+ * live. The title on one side, the answers beside it, the first one open.
  *
  * Native <details>: keyboard and screen-reader support without a line of
  * JavaScript, and the answers are in the HTML whether or not anyone opens
@@ -55,7 +59,7 @@ const items = t.items.map((item) => ({
     </header>
 
     <div class="faq-list">
-      <Accordion items={items} />
+      <Accordion items={items} openFirst />
     </div>
   </div>
 </section>

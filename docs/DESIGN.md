@@ -165,7 +165,8 @@ in Arabic, and only the legibility mask moves to the other side.
 | `ui/Slip`, `ui/Stamp` | the paper slip; the rubber stamp (Note, Sourced, Mock data) |
 | `ui/Figure`, `ui/SourceNote`, `ui/FootnoteRef` | a sourced statistic, counted up once, with its numbered, dated source |
 | `ui/Ledger`, `ui/IndexRow` | numbered rows between hairlines; index rows for documents |
-| `ui/Accordion` | native `details`/`summary`, animated with `::details-content` |
+| `ui/Accordion` | native `details`/`summary`, animated with `::details-content`; on the homepage the first answer starts open, beside the title |
+| `home/Cost` | the same $200 sent both ways, as two bars (the world average, a dot for Shaheen to Shaheen), and the fee receipt; every amount comes from a sourced figure |
 | `ui/Button`, `ui/TextLink` | pill buttons (solid is the temperature's inverse, never blue) and underlined text links |
 | `ui/Gap` | a dev-only marker for missing content (`?todo=1`); production renders nothing |
 | `site/Header`, `site/Footer`, `site/LocaleSwitch` | header that takes the temperature under it; footer with the plume and the official-links slip; the language menu: a pill with the current language, and every language of the site under it, in its own name |

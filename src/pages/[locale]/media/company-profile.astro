@@ -70,7 +70,7 @@ const coverLines = h.hero.title.map((line, i, all) => {
           }
         </h1>
         <ul class="cover-points">
-          {h.hero.points.map((point) => <li>{point}</li>)}
+          {h.hero.points.map((point) => <li>{point.replaceAll('*', '')}</li>)}
         </ul>
       </div>
       <footer class="cover-foot label">
