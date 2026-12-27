@@ -99,8 +99,8 @@ export const home = defineCopy({
       shaheen: 'Shaheen to Shaheen',
       scheduleTitle: 'The fees',
       /* The list is four lines long. With this sentence, the page promises
-         where anything new will appear. */
-      scheduleNote: 'Any other charge will be listed here, with the date it applies from, before it reaches you.',
+         where any new charge of ours will appear; partners set their own. */
+      scheduleNote: 'Any other Shaheen charge will be listed here, with the date it applies from, before it reaches you.',
       item: 'Item',
       fee: 'Fee',
     },
@@ -218,7 +218,7 @@ export const home = defineCopy({
       average: 'متوسط الكلفة عالمياً',
       shaheen: 'من شاهين إلى شاهين',
       scheduleTitle: 'الرسوم',
-      scheduleNote: 'أي رسوم أخرى سنكتبها هنا، مع تاريخ بدء العمل بها، قبل أن تصلك.',
+      scheduleNote: 'أي رسوم أخرى من شاهين سنكتبها هنا، مع تاريخ بدء العمل بها، قبل أن تصلك.',
       item: 'البند',
       fee: 'الرسوم',
     },
