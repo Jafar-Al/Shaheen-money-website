@@ -64,7 +64,6 @@ export const home = defineCopy({
         { title: 'Pay or send', body: 'Pay or send anywhere, without borders and for free, straight from the app.' },
         { title: 'Cash out', body: 'Ask for cash in the app, then collect it at a MoneyGram® location near you with your withdrawal code and ID.', partner: 'moneygram' as const },
       ],
-      dollarTitle: 'What is a digital dollar?',
     },
     /* The 10-second film beside the steps (public/media/shaheen-money-film.mp4). */
     film: {
@@ -193,7 +192,6 @@ export const home = defineCopy({
         { title: 'ادفع أو ابعت', body: 'ادفع أو ابعت لأي مكان، بدون حدود وبدون رسوم، مباشرة من التطبيق.' },
         { title: 'اسحب كاش', body: 'اطلب الكاش من التطبيق، واستلمه من فرع MoneyGram®\u200e قريب منك برمز السحب وهويتك.', partner: 'moneygram' as const },
       ],
-      dollarTitle: 'شو يعني دولار رقمي؟',
     },
     film: {
       alt: 'فيديو مدته عشر ثوانٍ: فلوسك كاش بإيدك. استقبل من برّا، احتفظ فيها بالدولار، ادفع أو ابعت، واسحبها كاش.',

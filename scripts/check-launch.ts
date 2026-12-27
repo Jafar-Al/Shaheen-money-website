@@ -28,7 +28,7 @@ const add = (level: Level, what: string, where = 'src/data/facts.ts') => items.p
 const c = facts.company;
 if (!c.legalName) add('BLOCKER', 'The company name behind Shaheen Money (footer on every page)');
 if (!facts.safeguarding) add('BLOCKER', 'How customer funds are held (trust strip + security page)');
-if (!facts.digitalDollar) add('BLOCKER', 'What a digital dollar is and what backs it (homepage "How it works" + /security)');
+if (!facts.digitalDollar) add('BLOCKER', 'What a digital dollar is and what backs it (/security + pitch deck)');
 
 // ── Homepage sections that are empty without data ──────────────────────
 if (!facts.pricing.schedule) add('BLOCKER', 'Fee schedule for the homepage "What it costs" section ("Low fees" must be substantiated)');

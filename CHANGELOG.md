@@ -6,6 +6,13 @@ Every release of the website, newest first. Each one is a git tag
 Versions are `major.minor.patch`: a new site is a major version, new or
 changed content and design a minor one, and a correction a patch.
 
+## 1.4.2 (2026-12-27)
+
+### Fixed
+
+- "What is a digital dollar?" is answered once on the homepage, with the other
+  questions, and no longer under the four steps as well.
+
 ## 1.4.1 (2026-12-27)
 
 ### Fixed

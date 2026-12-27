@@ -1,8 +1,9 @@
 /**
  * The places the hero sets at a point on the screen rather than on the map:
  * Toronto and New York (two of the falcon's routes) and five capitals, each but
- * Washington with a line from where the falcon lands. `x` and `y` are fractions of the hero's width and
- * height: the middle of the place's dot and name. The browser puts each one
+ * Washington with a line from where the falcon lands. `x` and `y` are
+ * fractions of the hero's width and height: the middle of the place's dot and
+ * name. The browser puts each one
  * there, or as near as it is clear of the words, the header and the other
  * names (src/scripts/home/pins.ts); the server draws them for a 2:1 hero
  * (src/lib/atlas.ts). No dependencies: the browser bundle imports this file.

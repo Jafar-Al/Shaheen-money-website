@@ -3,12 +3,8 @@
 import Chapter from '../ui/Chapter.astro';
 import Emph from '../ui/Emph.astro';
 import Ledger from '../ui/Ledger.astro';
-import SourceNote from '../ui/SourceNote.astro';
-import Gap from '../ui/Gap.astro';
 import Film from '../media/Film.astro';
 import { home } from '../../copy/home';
-import { common } from '../../copy/common';
-import { facts } from '../../data/facts';
 import type { Locale } from '../../i18n/config';
 
 /**
@@ -17,10 +13,8 @@ import type { Locale } from '../../i18n/config';
  * Two things, side by side: the four steps in words (the page's text
  * alternative to the film) and the ten-second brand film that plays them.
  * Nothing pins, nothing scrubs; the film plays by itself while it is on
- * screen. Below, what a digital dollar is, closed until asked for: the full
- * sourced paragraph (src/data/facts.ts) stays in the page for anyone who
- * wants it, without putting a wall of text in the way of everyone who does
- * not.
+ * screen. What a digital dollar is has one place on the page, the questions
+ * (HomeFaq.astro), with the full sourced paragraph on /security.
  */
 interface Props {
   locale: Locale;
@@ -29,8 +23,6 @@ interface Props {
 const { locale, n } = Astro.props;
 const t = home[locale].steps;
 const film = home[locale].film;
-const ui = common[locale].ui;
-const dollar = facts.digitalDollar;
 ---
 
 <section id="how" class="how t-night cv-auto" data-temp="night" aria-labelledby="how-title">
@@ -53,24 +45,6 @@ const dollar = facts.digitalDollar;
       play={film.play}
       pause={film.pause}
     />
-
-    {
-      dollar ? (
-        <details class="how-dollar">
-          <summary class="how-dollar-summary">
-            <span class="font-display">{t.dollarTitle}</span>
-            <span class="how-dollar-mark" aria-hidden="true"></span>
-          </summary>
-          <div class="how-dollar-body">
-            <p class="label how-dollar-kicker">{ui.note}</p>
-            <p class="how-dollar-text">{dollar.value[locale]}</p>
-            <SourceNote source={dollar.source} locale={locale} />
-          </div>
-        </details>
-      ) : (
-        <Gap need="What a digital dollar is and what backs it, in one paragraph, in both languages." />
-      )
-    }
   </div>
 </section>
 
@@ -107,67 +81,10 @@ const dollar = facts.digitalDollar;
     align-self: center;
   }
 
-  /* What a digital dollar is: a closed disclosure, one hairline. */
-  .how-dollar {
-    grid-column: 1 / span 8;
-    border-block: 1px solid var(--line);
-  }
-  .how-dollar-summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-block-size: 3.5rem;
-    padding-block: 0.75rem;
-    font-size: var(--text-h4);
-    line-height: var(--lh-h4);
-    cursor: pointer;
-    list-style: none;
-  }
-  .how-dollar-summary::-webkit-details-marker {
-    display: none;
-  }
-  /* A plus that turns into a minus: two hairlines. */
-  .how-dollar-mark {
-    position: relative;
-    flex: none;
-    inline-size: 1rem;
-    block-size: 1rem;
-  }
-  .how-dollar-mark::before,
-  .how-dollar-mark::after {
-    content: '';
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline: 0;
-    block-size: 1.5px;
-    background-color: currentColor;
-    transition: rotate var(--motion-standard) var(--ease-out);
-  }
-  .how-dollar-mark::after {
-    rotate: 90deg;
-  }
-  .how-dollar[open] .how-dollar-mark::after {
-    rotate: 0deg;
-  }
-  .how-dollar-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding-block: 0.5rem 1.5rem;
-  }
-  .how-dollar-kicker {
-    color: var(--accent);
-  }
-  .how-dollar-text {
-    max-inline-size: var(--measure);
-    color: var(--fg-2);
-  }
   @media (width < 64rem) {
     .how-head,
     .how-steps,
-    .how-grid :global(.how-film),
-    .how-dollar {
+    .how-grid :global(.how-film) {
       grid-column: 1 / -1;
       grid-row: auto;
     }
@@ -180,9 +97,6 @@ const dollar = facts.digitalDollar;
     }
     .how-steps {
       order: 2;
-    }
-    .how-dollar {
-      order: 3;
     }
   }
 </style>
