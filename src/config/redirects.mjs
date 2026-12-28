@@ -24,6 +24,9 @@ const legacyPostSlugs = [
   'trust-travels',
   'unleashing-mena',
   'value-pillars',
+  'global-money-local-access',
+  'started-in-washington',
+  'last-mile-is-already-built',
 ];
 
 /**
