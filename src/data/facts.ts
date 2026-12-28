@@ -115,13 +115,14 @@ export const facts: Facts = {
    * GENIUS Act, sections 4(a)(1)(A) (reserves at least 1 to 1, and which
    * assets count), 4(a)(1)(C) and 4(a)(3) (monthly published composition,
    * examined monthly by a registered public accounting firm) and 4(e)(1)
-   * (not government-backed, not deposit-insured). Checked against the
-   * statute's text on govinfo.gov on 1 October 2026.
+   * (not government-backed, not deposit-insured). Its effective date is the
+   * OCC's (Bulletin 2026-50). Checked against the statute's text on
+   * govinfo.gov on 28 December 2026.
    */
   digitalDollar: {
     value: {
-      en: 'A digital dollar in your Shaheen Money account is a stablecoin: a digital token designed to keep a value of one US dollar. In the United States, the GENIUS Act of July 2025 sets the rules for payment stablecoins: a permitted issuer must back them at least one to one with reserves such as US dollars, insured deposits and short-term Treasury bills, publish the make-up of those reserves every month, and have that report examined each month by a registered public accounting firm. A stablecoin is not a deposit, is not insured by the FDIC, and is not issued by Shaheen Money. Your balance keeps its dollar value until you use it, instead of following your local currency.',
-      ar: 'الدولار الرقمي في حساب شاهين موني عملةٌ مستقرة: رمزٌ رقمي مصمَّم ليحافظ على قيمة دولار أمريكي واحد. وفي الولايات المتحدة، ينظّم قانون GENIUS الصادر في تموز 2025 العملات المستقرة المخصّصة للدفع: إذ يُلزم المُصدِر المرخَّص بأن يغطّيها بنسبة واحد إلى واحد على الأقل باحتياطيات مثل الدولار الأمريكي والودائع المؤمَّنة وأذونات الخزانة قصيرة الأجل، وأن ينشر تركيبة هذه الاحتياطيات كل شهر، وأن تفحص شركة محاسبة عامة مسجَّلة هذا التقرير شهرياً. والعملة المستقرة ليست وديعة، ولا تؤمّنها المؤسسة الفيدرالية للتأمين على الودائع، ولا تُصدرها شاهين موني. ويحافظ رصيدك على قيمته بالدولار حتى تستخدمه، بدل أن يتبع عملتك المحلية.',
+      en: 'A digital dollar in your Shaheen Money account is a stablecoin: a digital token designed to keep a value of one US dollar. In the United States, the GENIUS Act, signed in July 2025 and in effect from 18 January 2027, sets the rules for payment stablecoins: a permitted issuer must back them at least one to one with reserves such as US dollars, deposits at insured banks and short-term Treasury bills, publish the make-up of those reserves every month, and have that report examined each month by a registered public accounting firm. A stablecoin is not a deposit, is not insured by the FDIC, and is not issued by Shaheen Money. Your balance keeps its dollar value until you use it, instead of following your local currency.',
+      ar: 'الدولار الرقمي في حساب شاهين موني عملةٌ مستقرة: رمزٌ رقمي مصمَّم ليحافظ على قيمة دولار أمريكي واحد. وفي الولايات المتحدة، ينظّم قانون GENIUS، الصادر في تموز 2025 والساري ابتداءً من 18 كانون الثاني 2027، العملات المستقرة المخصّصة للدفع: إذ يُلزم المُصدِر المرخَّص بأن يغطّيها بنسبة واحد إلى واحد على الأقل باحتياطيات مثل الدولار الأمريكي والودائع لدى بنوك مؤمَّنة وأذونات الخزانة قصيرة الأجل، وأن ينشر تركيبة هذه الاحتياطيات كل شهر، وأن تفحص شركة محاسبة عامة مسجَّلة هذا التقرير شهرياً. والعملة المستقرة ليست وديعة، ولا تؤمّنها المؤسسة الفيدرالية للتأمين على الودائع، ولا تُصدرها شاهين موني. ويحافظ رصيدك على قيمته بالدولار حتى تستخدمه، بدل أن يتبع عملتك المحلية.',
     },
     source: {
       name: {
@@ -142,7 +143,7 @@ export const facts: Facts = {
         partner: 'moneygram',
         add: {
           en: 'At a participating MoneyGram® location, where the service is available.',
-          ar: 'من فرع MoneyGram®\u200e مشارك، حيث تتوفر الخدمة.',
+          ar: 'من أحد فروع MoneyGram®\u200e المشاركة، حيث تتوفر الخدمة.',
         },
         out: {
           en: 'At a MoneyGram® location near you, with your withdrawal code and ID.',
