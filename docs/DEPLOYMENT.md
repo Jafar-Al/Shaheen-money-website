@@ -55,7 +55,7 @@ npm run build:cpanel   # builds, then writes release/cpanel/
   the site, plus a generated `.htaccess` (security headers, every page's
   content security policy, legacy redirects, `/download`, the 404 page, clean
   URLs, HTTPS and bare-domain redirects) and `api/forms/forms.php`, a PHP port
-  of `src/lib/forms/` that serves `/api/forms/contact` and `/api/forms/business`.
+  of `src/lib/forms/` that serves `/api/forms/contact`.
 - `shaheen-forms-config.example.php`: the forms' secrets template.
 
 To deploy:

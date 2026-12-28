@@ -9,7 +9,7 @@
  *   · Astro's per-page Content-Security-Policy (hashes of each page's inline
  *     scripts and styles);
  *   · every legacy redirect and the /download store redirect;
- *   · the two form endpoints, served by PHP (deploy/cpanel/forms.php);
+ *   · the contact form endpoint, served by PHP (deploy/cpanel/forms.php);
  *   · the site's own 404 page, no directory listings, no trailing slashes;
  *   · NOT the Operations Command Center (src/config/admin.ts): its API is
  *     Node-only, so on this host its pages are left out and answer 404.
@@ -104,10 +104,10 @@ out(
 
 // ── Forms (PHP) ────────────────────────────────────────────────────────────
 const formRoutes = routes.filter((r) => r.dest === '_render' && /\/api\/forms\//.test(r.src));
-if (formRoutes.length !== 2) fail(`expected 2 form endpoints, found ${formRoutes.length}`);
+if (formRoutes.length !== 1) fail(`expected 1 form endpoint, found ${formRoutes.length}`);
 out(
-  '# The two form endpoints run on PHP; the handler itself is not addressable.',
-  'RewriteRule ^api/forms/(contact|business)/?$ api/forms/forms.php?kind=$1 [L,QSA,END]',
+  '# The contact form runs on PHP; the handler itself is not addressable.',
+  'RewriteRule ^api/forms/(contact)/?$ api/forms/forms.php?kind=$1 [L,QSA,END]',
   'RewriteRule ^api/ - [R=404,L]',
   '# The admin console is not served from this host.',
   `RewriteRule ^${adminDir}(?:/|$) - [R=404,L]`,
