@@ -48,8 +48,14 @@ jobs:
           path: test-results/
           retention-days: 7
 
+      # A missed budget is named on the run's summary page, not only in the log.
       - name: Lighthouse budgets
-        run: npx --yes @lhci/cli@0.14 autorun
+        run: |
+          set -o pipefail
+          npx --yes @lhci/cli@0.18 autorun 2>&1 | tee lighthouse.log && exit 0
+          jq -r '.[] | "::\(if .level == "warn" then "warning" else "error" end) title=Lighthouse budget::\(.url) \(.auditProperty // [.auditId] | join(".")): \(.actual), budget \(.operator) \(.expected)"' .lighthouseci/assertion-results.json \
+            || echo "::error title=Lighthouse did not finish::$(grep -v '^ *at ' lighthouse.log | tail -n 1)"
+          exit 1
 
       - name: Dependency audit (production dependencies)
         run: npm audit --omit=dev --audit-level=critical
