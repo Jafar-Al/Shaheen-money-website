@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './font-fallbacks.css';
 
 /* The operations console styles itself from src/admin/styles/admin.css and
    uses no utilities: its sources stay out of the scan, so a word in its code

@@ -1,0 +1,61 @@
+/* What the Latin text is set in until the site's typefaces arrive: a typeface
+   the device already has, scaled to the same widths and line heights, so the
+   lines break in the same places and nothing moves at the swap. Windows and
+   Apple have Times New Roman and Arial, Linux has Liberation (the same
+   widths), Android has Noto Serif and Roboto. Each italic has figures of its
+   own: it is narrower than the upright.
+
+   size-adjust is the ratio of the average letter widths; the ascent and
+   descent are the typeface's own, divided by it. */
+@font-face {
+  font-family: 'Instrument Serif fallback';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 83.94%;
+  ascent-override: 117.94%;
+  descent-override: 36.93%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif fallback';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('Liberation Serif Italic');
+  size-adjust: 87.95%;
+  ascent-override: 112.57%;
+  descent-override: 35.25%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif fallback Android';
+  src: local('Noto Serif'), local('NotoSerif');
+  size-adjust: 70.83%;
+  ascent-override: 139.77%;
+  descent-override: 43.77%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif fallback Android';
+  font-style: italic;
+  src: local('Noto Serif Italic'), local('NotoSerif-Italic');
+  size-adjust: 76.51%;
+  ascent-override: 129.4%;
+  descent-override: 40.52%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Sans fallback';
+  font-weight: 400 700;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 102.74%;
+  ascent-override: 94.42%;
+  descent-override: 24.33%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Sans fallback Android';
+  font-weight: 400 700;
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 102.96%;
+  ascent-override: 94.21%;
+  descent-override: 24.28%;
+  line-gap-override: 0%;
+}

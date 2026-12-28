@@ -71,13 +71,16 @@ export default defineConfig({
     },
   },
 
+  // The Latin faces' fallbacks are measured by hand (src/styles/font-fallbacks.css):
+  // the generated ones cover neither Android nor Linux, nor the italic.
   fonts: [
     // Display (Latin): one italic word per headline, so both styles ship.
     {
       provider: fontProviders.local(),
       name: 'Instrument Serif',
       cssVariable: '--font-instrument-serif',
-      fallbacks: ['ui-serif', 'Georgia', 'serif'],
+      fallbacks: ['Instrument Serif fallback', 'Instrument Serif fallback Android', 'ui-serif', 'Georgia', 'serif'],
+      optimizedFallbacks: false,
       options: {
         variants: [
           { src: ['./src/assets/fonts/instrument-serif-400.woff2'], weight: 400, style: 'normal', unicodeRange: LATIN },
@@ -90,7 +93,8 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: 'Instrument Sans',
       cssVariable: '--font-instrument-sans',
-      fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+      fallbacks: ['Instrument Sans fallback', 'Instrument Sans fallback Android', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      optimizedFallbacks: false,
       options: {
         variants: [
           { src: ['./src/assets/fonts/instrument-sans-latin-wght.woff2'], weight: '400 700', style: 'normal', unicodeRange: LATIN },

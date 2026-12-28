@@ -10,7 +10,9 @@ changed content and design a minor one, and a correction a patch.
 
 ### Fixed
 
-- On a phone, the Arabic headline stays in place while the page loads.
+- On a phone, the homepage headline stays in place while the page loads, in
+  both languages. On Android the English one took a fourth line until its
+  typeface arrived.
 - The README and the deployment guide match the site as it is.
 
 ### Changed
