@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { allPaths, keyPaths } from './pages';
+import { allPaths, keyPaths, setCores } from './pages';
 
 // ── Layout: no horizontal overflow at any width ─────
 for (const width of [320, 390, 768, 1024, 1440]) {
@@ -24,7 +24,7 @@ for (const path of ['/en', '/ar']) {
   });
 }
 
-// ── Privacy (threat model A12): no third-party requests, no cookies ────
+// ── Privacy: no third-party requests, no cookies ────
 for (const path of allPaths) {
   test(`first-party only, no cookies: ${path}`, async ({ page, context }) => {
     const foreign: string[] = [];
@@ -380,7 +380,20 @@ test('the homepage is a short story: the hero and six sections at most', async (
 });
 
 // ── The film: silent, only while seen, stoppable ────────────────────────
+test('the film waits for a press on a low-power device', async ({ page }) => {
+  await setCores(page, 4);
+  await page.goto('/en');
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'lite');
+  const video = page.locator('[data-film] video');
+  await page.locator('[data-film]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(600);
+  await expect(video).toHaveJSProperty('paused', true);
+  await page.locator('[data-film-toggle]').click();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused), { timeout: 8000 }).toBe(true);
+});
+
 test('the film plays by itself while in view, is silent, and stays paused once paused', async ({ page }) => {
+  await setCores(page, 8);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en');
   const video = page.locator('[data-film] video');

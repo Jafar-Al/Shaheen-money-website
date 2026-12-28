@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { allPaths } from './pages';
+import { allPaths, setCores } from './pages';
 
 /**
  * axe-core on every route × both locales; zero violations blocks
@@ -26,6 +26,7 @@ for (const path of allPaths) {
  */
 for (const path of ['/en', '/ar']) {
   test(`axe with full motion, with the film playing: ${path}`, async ({ page }) => {
+    await setCores(page, 8);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
     await page.locator('[data-film]').scrollIntoViewIfNeeded();
