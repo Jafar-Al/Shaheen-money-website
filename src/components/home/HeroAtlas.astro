@@ -44,6 +44,8 @@ const intro = f.routes
 const routes = f.routes.map((r, i) => ({ ...r, i }));
 const pinRoutes = routes.filter((r) => r.pinned);
 const spokeCount = f.hub.spokes.length;
+// One line out for each route in.
+const onward = frame === 'tall' ? f.hub.spokes.filter((sp) => sp.far).slice(0, routes.length) : [];
 ---
 
 {
@@ -141,6 +143,15 @@ const spokeCount = f.hub.spokes.length;
             />
           ))
       }
+      {/* A phone: what arrives on a route goes on, out to somewhere else. */}
+      {onward.map((sp, i) => (
+        <path
+          class={`packet packet-onward packet-onward-${i} to-${sp.key}`}
+          d={sp.d}
+          pathLength="1000"
+          stroke-dasharray={`${((14 / sp.length) * 1000).toFixed(2)} 1000`}
+        />
+      ))}
     </g>
     <g class="atlas-cities">
       {
@@ -314,6 +325,30 @@ const spokeCount = f.hub.spokes.length;
       opacity: 0;
     }
   }
+  /* Each sets off as the packet of the route before it lands. */
+  .packet-onward {
+    animation-name: packet-onward;
+  }
+  .packet-onward-0 { animation-delay: 8.8s; }
+  .packet-onward-1 { animation-delay: 12.8s; }
+  .packet-onward-2 { animation-delay: 16.8s; }
+  .packet-onward-3 { animation-delay: 20.8s; }
+  .packet-onward-4 { animation-delay: 24.8s; }
+  @keyframes packet-onward {
+    0% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    8% {
+      stroke-dashoffset: -1000;
+      opacity: 1;
+    }
+    9%,
+    100% {
+      stroke-dashoffset: -1000;
+      opacity: 0;
+    }
+  }
   .packet-intro {
     fill: none;
     stroke: var(--color-signal);
@@ -484,13 +519,6 @@ const spokeCount = f.hub.spokes.length;
       display: none;
     }
   }
-  /* A short phone has no room for names: Cairo's stays. */
-  @media (width < 48rem) and (height < 44rem) {
-    .atlas-tall .capital:not(.capital-cairo) .capital-name,
-    .atlas-tall :is(.city-name, .exit-name) {
-      display: none;
-    }
-  }
   /* A phone on its side shows the map a few hundred pixels tall: names would
      be 4px high, and the headline takes the Atlantic. The routes to Europe
      alone are the picture there. */
@@ -500,6 +528,32 @@ const spokeCount = f.hub.spokes.length;
     .route-head,
     .city-name,
     .exit-name {
+      display: none;
+    }
+  }
+
+  /* A phone: no names, so the lines carry the picture. All of one strength,
+     a little heavier than on a wide map. */
+  .atlas-tall .route,
+  .atlas-tall .spoke {
+    stroke-opacity: 0.7;
+    stroke-width: 1.15;
+  }
+  /* On a short or a narrow one the words come up to the falcon, and the lines
+     to the south would run behind them. */
+  @media (width < 48rem) and (min-aspect-ratio: 1 / 2), (width < 23.4375rem) {
+    .atlas-tall :is(.to-khartoum, .to-ndjamena, .capital-khartoum, .capital-ndjamena) {
+      display: none;
+    }
+  }
+  @media (width < 23.4375rem) {
+    .atlas-tall :is(.to-riyadh, .capital-riyadh) {
+      display: none;
+    }
+  }
+  /* And on a short one the dots to the north would sit under the header. */
+  @media (width < 48rem) and (min-aspect-ratio: 1 / 2) {
+    .atlas-tall :is(.capital-moscow, .city) {
       display: none;
     }
   }

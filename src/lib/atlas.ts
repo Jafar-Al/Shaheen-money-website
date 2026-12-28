@@ -22,7 +22,8 @@
  *
  * Two frames, because a phone is not a small desktop: `wide` (1600×1000)
  * for tablets and up, `tall` (400×860) for phones, each with its own
- * framing and its own falcon box. The falcon is HTML (FalconFlight.astro,
+ * framing and its own falcon box. The tall one names no place: its lines,
+ * running in and out on every side, are the whole picture. The falcon is HTML (FalconFlight.astro,
  * untouched) laid over the SVG; its box is given here in round percentages
  * of the frame, and the hero's CSS uses the same numbers. The component
  * asserts they agree, so the feather tips and the routes cannot drift apart.
@@ -54,6 +55,8 @@ interface CapitalPlace {
   noName?: boolean;
   /** Beyond the Arab world: drawn a step quieter, so the map stays calm. */
   far?: boolean;
+  /** How far its arc bows, as a share of its length (a frame with `arcs`). */
+  bow?: number;
   /** Left out in these languages (where the headline sits over it). */
   skip?: readonly Locale[];
 }
@@ -74,7 +77,14 @@ interface FrameSpec {
   capitals: Partial<Record<CapitalKey, CapitalPlace>>;
   /** Draws the places of src/lib/pins.ts (set on the screen, not the map). */
   pins?: boolean;
+  /** Every line is one arc, bowed the same way, not a great circle: on a
+   *  small map a great circle is all but straight, and a route's turn out of
+   *  its feather reads as a kink. */
+  arcs?: boolean;
 }
+
+/** A place with its line and its dot, and no name. */
+const POINT = { dx: 0, dy: 0, anchor: 'middle', spoke: true, noName: true } as const satisfies CapitalPlace;
 
 export const FRAMES: Record<FrameId, FrameSpec> = {
   wide: {
@@ -123,19 +133,28 @@ export const FRAMES: Record<FrameId, FrameSpec> = {
     falcon: { x: 47.4, y: 20.4, w: 32 },
     centreLon: 30,
     scale: 380,
-    corridors: ['london', 'berlin', 'toronto'],
-    named: ['berlin'],
-    // A phone is 390px wide: one name for the Levant, and Doha's would land
-    // on Riyadh's (a dot without a name). Every name is on the wider frame,
-    // from a tablet up.
+    corridors: heroCorridors,
+    named: [],
+    // A phone names no place: the picture is the falcon with a line in from
+    // or out to every side. The ones near it end on the screen, at a dot;
+    // the others run on past its edges.
     capitals: {
-      amman: { dx: -6, dy: 0, anchor: 'end', spoke: true },
-      cairo: { dx: -6, dy: 6, anchor: 'end', spoke: true },
-      riyadh: { dx: 0, dy: 13, anchor: 'middle', spoke: true },
-      doha: { dx: 0, dy: 0, anchor: 'start', spoke: true, noName: true },
-      abuDhabi: { dx: 7, dy: 12, anchor: 'start', noDot: true },
-      dubai: { dx: 7, dy: -4, anchor: 'start' },
+      // Each bow keeps its line clear of the feathers' tips and of the next
+      // line, so no two of them cross.
+      cairo: { ...POINT, bow: -0.03 },
+      riyadh: POINT,
+      doha: POINT,
+      abuDhabi: { ...POINT, spoke: false, noDot: true },
+      dubai: { ...POINT, spoke: false },
+      moscow: { ...POINT, far: true, bow: 0.25 },
+      newDelhi: { ...POINT, far: true, bow: 0.08 },
+      tunis: { ...POINT, far: true, bow: 0.05 },
+      khartoum: { ...POINT, far: true },
+      beijing: { ...POINT, far: true, bow: 0.22 },
+      rabat: { ...POINT, far: true, bow: 0.09 },
+      ndjamena: { ...POINT, far: true },
     },
+    arcs: true,
   },
 };
 
@@ -193,6 +212,16 @@ function headPath(T: Pt, dir: Pt, J: Pt, g: Pt): string {
   return `M${r1(T[0])} ${r1(T[1])}C${r1(c1[0])} ${r1(c1[1])} ${r1(c2[0])} ${r1(c2[1])} ${r1(J[0])} ${r1(J[1])}`;
 }
 
+/** A route as one arc: out of the feather's tip T along its direction, over
+ *  to P without a second turn. */
+function arcFrom(T: Pt, dir: Pt, P: Pt): string {
+  const l = Math.hypot(P[0] - T[0], P[1] - T[1]);
+  const c: Pt = [T[0] + dir[0] * l * ARC_REACH, T[1] + dir[1] * l * ARC_REACH];
+  return `M${r1(T[0])} ${r1(T[1])}Q${r1(c[0])} ${r1(c[1])} ${r1(P[0])} ${r1(P[1])}`;
+}
+const ARC_REACH = 0.4;
+const ARC_BOW = 0.12;
+
 export interface HeroRoute {
   key: CityKey;
   name: string;
@@ -221,6 +250,8 @@ export interface HeroSpoke {
   key: CapitalKey;
   d: string;
   far: boolean;
+  /** Length in frame units, for a packet's dash. */
+  length: number;
 }
 
 export interface HeroPlace {
@@ -354,6 +385,12 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
         return { key, name: c.name[locale], d, length: Math.round(length), exit: undefined, pinned: true, head };
       }
 
+      if (spec.arcs) {
+        const P = project(c.lon, c.lat);
+        const length = Math.hypot(P[0] - T[0], P[1] - T[1]);
+        return { key, name: c.name[locale], d: arcFrom(T, feather.dir, P), length: Math.round(length), exit: undefined, pinned: false };
+      }
+
       const interpolate = geoInterpolate([HUB.lon, HUB.lat], [c.lon, c.lat]);
       const samples: Pt[] = Array.from({ length: 97 }, (_, k) => {
         const [lon, lat] = interpolate(k / 96);
@@ -457,9 +494,14 @@ export function heroFrame(id: FrameId, locale: Locale): HeroFrame {
       far: Boolean(place.far),
     });
     if (place.spoke) {
-      const samples = Array.from({ length: 25 }, (_, k) => project(...interpolate(k / 24)));
       // From the beak, not from the projected city centre: the falcon lands there.
-      hubSpokes.push({ key, far: Boolean(place.far), d: `M${r1(A[0])} ${r1(A[1])}` + samples.slice(1).map((p) => `L${r1(p[0])} ${r1(p[1])}`).join('') });
+      const samples = Array.from({ length: 25 }, (_, k) => project(...interpolate(k / 24)));
+      hubSpokes.push({
+        key,
+        far: Boolean(place.far),
+        d: spec.arcs ? spokePath(A, [px, py], place.bow ?? ARC_BOW) : `M${r1(A[0])} ${r1(A[1])}` + samples.slice(1).map((p) => `L${r1(p[0])} ${r1(p[1])}`).join(''),
+        length: Math.round(Math.hypot(px - A[0], py - A[1])),
+      });
     }
   }
 
