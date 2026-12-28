@@ -3,11 +3,11 @@ import { defineCopy } from './define';
 export const security = defineCopy({
   en: {
     meta: {
-      title: 'Security: how Shaheen Money protects your account and data',
+      title: 'Security: how your money and data are protected at Shaheen Money',
       description:
         'A secure digital dollar account. Licensing, how customer funds are held, what a digital dollar is, how to spot scams, and how to report a security issue.',
     },
-    title: 'How we protect your *account* and your data',
+    title: 'How your *money* and your data are protected',
     lead: 'Your digital dollar account is a secure account. Here is what we can tell you today, what to watch out for, and how to reach us about anything suspicious.',
     licensing: 'Licensing and regulation',
     funds: 'How customer funds are held',
@@ -39,11 +39,11 @@ export const security = defineCopy({
   },
   ar: {
     meta: {
-      title: 'الأمان: كيف تحمي شاهين موني حسابك وبياناتك',
+      title: 'الأمان: كيف أموالك وبياناتك محمية في شاهين موني',
       description:
         'حساب آمن بالدولار الرقمي. الترخيص، وكيفية حفظ أموال العملاء، وما هو الدولار الرقمي، وكيف تكتشف الاحتيال، وكيف تبلّغ عن مشكلة أمنية.',
     },
-    title: 'كيف نحمي *حسابك* وبياناتك',
+    title: 'كيف *أموالك* وبياناتك محمية',
     lead: 'حسابك بالدولار الرقمي حساب آمن. هذا ما يمكننا إخبارك به اليوم، وما يجب الانتباه إليه، وكيف تتواصل معنا بشأن أي أمر مريب.',
     licensing: 'الترخيص والتنظيم',
     funds: 'كيف تُحفظ أموال العملاء',

@@ -55,7 +55,7 @@ export const common = defineCopy({
          is what a phone keeps; TrustStrip splits it at the dash or the
          Arabic comma. The second phrase is the self-custody fact. */
       selfCustody: 'A secure account – we never hold your money',
-      protect: 'How we protect your account',
+      protect: 'How your money is protected',
       rating: 'rating',
       reviews: 'reviews',
     },
@@ -139,7 +139,7 @@ export const common = defineCopy({
       label: 'الترخيص وحماية الأموال',
       licensed: 'مرخّصة',
       selfCustody: 'حساب آمن، إحنا ما بنحتفظ بفلوسك',
-      protect: 'كيف نحمي حسابك',
+      protect: 'كيف أموالك محمية',
       rating: 'تقييم',
       reviews: 'مراجعة',
     },
