@@ -239,7 +239,7 @@ test.describe('actions: messages, money and refunds', () => {
     const unknown = await request.post('/api/admin/actions/refund', { headers: O, data: { transactionId: 'txn_NOPE', reason: 'Complaint', idempotencyKey: key(), confirm: true } });
     expect(unknown.status()).toBe(422);
     const t = (await (await request.get('/api/admin/transactions?status=completed&pageSize=1', { headers: H })).json()).items[0];
-    const tooMuch = await request.post('/api/admin/actions/refund', { headers: O, data: { transactionId: t.id, amount: String(Number(t.amount) + 1000), reason: 'Complaint', idempotencyKey: key(), confirm: true } });
+    const tooMuch = await request.post('/api/admin/actions/refund', { headers: O, data: { transactionId: t.id, amount: (Number(t.amount) + 1000).toFixed(2), reason: 'Complaint', idempotencyKey: key(), confirm: true } });
     expect(tooMuch.status()).toBe(422);
     const ok = await request.post('/api/admin/actions/refund', { headers: O, data: { transactionId: t.id, reason: 'Complaint #4411', idempotencyKey: key(), confirm: true } });
     expect(ok.status()).toBe(200);
