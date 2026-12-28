@@ -312,7 +312,7 @@ const split = (line: string) => {
   .hero-title {
     /* Capped, so an ultra-wide screen still sets each sentence on one line
        inside the page's measure. Sized for the longest line ("A digital
-       dollar account,", December 2026) so it stays clear of the capitals. */
+       dollar account,") so it stays clear of the capitals. */
     font-size: min(6.6vw, 12.4svh, 7.8rem);
     line-height: var(--lh-display-xl);
     letter-spacing: var(--ls-display-xl);
@@ -402,8 +402,6 @@ const split = (line: string) => {
   }
 
   /* ── Tablet and phone ──────────────────────────────────────────────── */
-  @media (width < 64rem) {
-  }
   @media (width < 48rem) {
     .hero {
       min-block-size: max(100svh, 40rem);
@@ -432,6 +430,14 @@ const split = (line: string) => {
     }
     .hero-sub {
       font-size: var(--text-body);
+    }
+    /* On these widths Arabic takes three lines, but two in a phone's own
+       typeface: the height is held from the first paint, so the headline
+       does not move when the site's typeface arrives. */
+    @media (width < 26rem) {
+      :global(:lang(ar)) .hero-sub {
+        min-block-size: 3lh;
+      }
     }
     .hero-actions {
       flex-direction: column;

@@ -170,15 +170,17 @@ const organization = {
 
     {/* Four files per locale. The display face is preloaded (it sets the
          headline, the largest paint on every page); in Arabic, so is the
-         body face's regular weight. */}
+         body face. */}
     {
       locale === 'ar' ? (
         <>
           <Font cssVariable="--font-naskh" preload />
-          {/* The body face too (400 only), not just the display face: Arabic
-               system fonts wrap differently from Plex even with
-               adjusted metrics, and a late swap measured CLS 0.10 on /ar/about. */}
-          <Font cssVariable="--font-plex-arabic" preload={[{ weight: 400 }]} />
+          {/* The body face too, not just the display face: Arabic system
+               fonts wrap differently from Plex even with adjusted metrics,
+               and a late swap measured CLS 0.10 on /ar/about. The homepage
+               also sets 600 in its first screen (the marked words under the
+               headline), where a late swap added a line on a phone. */}
+          <Font cssVariable="--font-plex-arabic" preload={path === '/' && !errorPage ? true : [{ weight: 400 }]} />
           <Font cssVariable="--font-geist-mono" />
         </>
       ) : (

@@ -6,6 +6,18 @@ Every release of the website, newest first. Each one is a git tag
 Versions are `major.minor.patch`: a new site is a major version, new or
 changed content and design a minor one, and a correction a patch.
 
+## 1.4.4 (2026-12-28)
+
+### Fixed
+
+- On a phone, the Arabic headline stays in place while the page loads.
+- The README and the deployment guide match the site as it is.
+
+### Changed
+
+- The guides are in `docs/`, and files no page uses are gone.
+- Vite and cross-spawn are updated to their patched versions.
+
 ## 1.4.3 (2026-12-27)
 
 ### Fixed
