@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { allPaths, keyPaths, setCores } from './pages';
+import { allPaths, keyPaths, postSlugs, setCores } from './pages';
 
 // ── Layout: no horizontal overflow at any width ─────
 for (const width of [320, 390, 768, 1024, 1440]) {
@@ -347,13 +347,91 @@ test('the main pages are linked from the footer; the home page is the logo', asy
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/en');
   const footer = page.locator('footer.site-footer');
-  for (const name of ['About', 'Contact']) {
+  for (const name of ['About', 'Blog', 'Contact']) {
     await expect(footer.getByRole('link', { name, exact: true })).toBeVisible();
   }
   await expect(page.locator('header a[href="/en"]').first()).toBeVisible();
   for (const path of ['/en/about', '/en/contact', '/en/media', '/ar/about', '/ar/contact', '/ar/media']) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
+  }
+});
+
+// ── The blog: in the footer, in both languages, with its sources ────────────
+test('the blog is linked from the footer only, and lists every post in both languages', async ({ page }) => {
+  for (const locale of ['en', 'ar']) {
+    await page.goto(`/${locale}`);
+    await expect(page.locator(`footer.site-footer a[href="/${locale}/blog"]`)).toHaveCount(1);
+    await expect(page.locator(`header.site-header a[href="/${locale}/blog"]`)).toHaveCount(0);
+    await page.goto(`/${locale}/blog`);
+    const links = await page.locator(`main a[href^="/${locale}/blog/"]`).evaluateAll((as) => as.map((a) => a.getAttribute('href')!.split('/').pop()!));
+    expect(links.sort(), locale).toEqual([...postSlugs].sort());
+  }
+});
+
+for (const slug of postSlugs) {
+  test(`the post has its sources, and its twin in the other language: ${slug}`, async ({ page }) => {
+    await page.goto(`/en/blog/${slug}`);
+    const sources = await page.locator('.post-sources a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(sources.length).toBeGreaterThan(0);
+    await page.locator('header.site-header [data-lang-menu] summary').click();
+    await page.locator('header.site-header a[hreflang="ar"]').click();
+    await expect(page).toHaveURL(new RegExp(`/ar/blog/${slug}$`));
+    const twin = await page.locator('.post-sources a').evaluateAll((as) => as.map((a) => a.getAttribute('href')?.replace('/ar/', '/en/')));
+    expect(twin).toEqual(sources);
+    // The number keeps to its own edge, clear of the name, in Arabic too.
+    const gap = await page.locator('.post-sources li').first().evaluate((li) => {
+      const box = (selector: string) => li.querySelector(selector)!.getBoundingClientRect();
+      return box('.post-source-n').left - box('a').right;
+    });
+    expect(gap).toBeGreaterThan(8);
+  });
+}
+
+test('a shared post links to the address the reader is on', async ({ page, baseURL }) => {
+  const path = `/ar/blog/${postSlugs[0]}`;
+  await page.goto(path);
+  const here = new URL(path, baseURL).href;
+  await expect(page.locator('[data-share-network]')).toHaveCount(3);
+  for (const href of await page.locator('[data-share-network]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href))) {
+    expect(decodeURIComponent(href)).toContain(here);
+  }
+});
+
+for (const [width, height] of [
+  [667, 375],
+  [844, 390],
+  [932, 430],
+] as const) {
+  for (const locale of ['en', 'ar'] as const) {
+    test(`a phone on its side: no names, and the headline clear of the falcon: ${locale} ${width}x${height}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width, height });
+      await page.goto(`/${locale}`);
+      const hero = await page.evaluate(() => {
+        const falcon = document.querySelector('.hero-falcon')!.getBoundingClientRect();
+        return {
+          names: [...document.querySelectorAll('.hero-art text, .hero-pins text')].filter((t) => t.getClientRects().length > 0).length,
+          over: [...document.querySelectorAll('#hero-title .hero-line-inner')].filter((line) =>
+            [...line.getClientRects()].some((r) => r.right > falcon.left && r.left < falcon.right && r.bottom > falcon.top && r.top < falcon.bottom),
+          ).length,
+        };
+      });
+      expect(hero).toEqual({ names: 0, over: 0 });
+    });
+  }
+}
+
+test("the old site's posts lead to the blog", async ({ request }) => {
+  for (const [from, to] of [
+    ['/blog', '/en/blog'],
+    ['/blog/value-pillars', '/en/blog'],
+    ['/en/blog/trust-travels', '/en/blog'],
+    ['/ar/blog/syria-rising', '/ar/blog'],
+  ] as const) {
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status(), from).toBe(301);
+    expect(response.headers()['location'], from).toBe(to);
   }
 });
 
@@ -549,6 +627,45 @@ for (const [width, height] of [
         }
         if (p.end) expect(Math.hypot(p.end.x - p.dot.x, p.end.y - p.dot.y), `${p.name}'s line ends at its dot`).toBeLessThan(2);
       }
+    });
+  }
+}
+
+// ── On a phone the map names no place, and its lines stay off the words ───────
+for (const [width, height] of [
+  [360, 640],
+  [360, 780],
+  [390, 664],
+  [390, 844],
+  [430, 932],
+  [600, 960],
+] as const) {
+  for (const locale of ['en', 'ar'] as const) {
+    test(`a phone's map has lines and no names, clear of the headline: ${locale} ${width}x${height}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width, height });
+      await page.goto(`/${locale}`);
+      const map = await page.evaluate(() => {
+        const shown = (el: Element) => el.getClientRects().length > 0;
+        const words = [...document.querySelectorAll('#hero-title .hero-line-inner')].flatMap((el) => [...el.getClientRects()]);
+        const svg = document.querySelector<SVGSVGElement>('.atlas-lines.atlas-tall svg')!;
+        const m = svg.getScreenCTM()!;
+        const lines = [...svg.querySelectorAll<SVGPathElement>('.route, .spoke')].filter(shown);
+        const behind = lines.filter((line) => {
+          const length = line.getTotalLength();
+          return Array.from({ length: 101 }, (_, i) => line.getPointAtLength((length * i) / 100).matrixTransform(m)).some((p) =>
+            words.some((r) => p.x > r.left && p.x < r.right && p.y > r.top && p.y < r.bottom),
+          );
+        });
+        return {
+          names: [...document.querySelectorAll('[data-hero] .hero-art text, [data-hero] .hero-pins text')].filter(shown).map((t) => t.textContent!.trim()),
+          lines: lines.length,
+          behind: behind.map((line) => line.getAttribute('class')),
+        };
+      });
+      expect(map.names).toEqual([]);
+      expect(map.lines).toBeGreaterThanOrEqual(10);
+      expect(map.behind).toEqual([]);
     });
   }
 }

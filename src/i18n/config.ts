@@ -23,7 +23,7 @@ export const otherLocale = (locale: Locale): Locale => (locale === 'en' ? 'ar' :
  * page cannot exist in one locale and 404 in the other.
  *
  * The site is three destinations in the main navigation - home, about,
- * contact - plus the media/press kit and the pages the
+ * contact - plus the blog, the media/press kit and the pages the
  * footer needs (download, security, legal, accessibility). Everything the
  * earlier tree split across /how-it-works, /cash-out, /coverage, /pricing
  * and /help now lives as a section of the homepage, and every old URL
@@ -32,6 +32,7 @@ export const otherLocale = (locale: Locale): Locale => (locale === 'en' ? 'ar' :
 export const pages = {
   home: '/',
   about: '/about',
+  blog: '/blog',
   media: '/media',
   contact: '/contact',
   getApp: '/get-the-app',

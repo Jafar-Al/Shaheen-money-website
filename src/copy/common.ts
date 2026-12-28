@@ -13,6 +13,7 @@ export const common = defineCopy({
     homeLabel: 'Shaheen Money home',
     nav: {
       about: 'About',
+      blog: 'Blog',
       contact: 'Contact',
       media: 'Media & brand',
       security: 'Security',
@@ -88,7 +89,6 @@ export const common = defineCopy({
       source: 'Source',
       asOf: 'As of',
       opensNewTab: '(opens in a new tab)',
-      minRead: 'min read',
       breadcrumbs: 'Breadcrumb',
       home: 'Home',
       contentNeeded: 'Content needed',
@@ -103,6 +103,7 @@ export const common = defineCopy({
     homeLabel: 'الصفحة الرئيسية لشاهين موني',
     nav: {
       about: 'من نحن',
+      blog: 'المدونة',
       contact: 'تواصل معنا',
       media: 'الإعلام والهوية',
       security: 'الأمان',
@@ -169,7 +170,6 @@ export const common = defineCopy({
       source: 'المصدر',
       asOf: 'حتى تاريخ',
       opensNewTab: '(يفتح في نافذة جديدة)',
-      minRead: 'دقائق قراءة',
       breadcrumbs: 'مسار التنقل',
       home: 'الرئيسية',
       contentNeeded: 'محتوى مطلوب',

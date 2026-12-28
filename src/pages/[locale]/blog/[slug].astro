@@ -1,0 +1,274 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import Emph from '../../../components/ui/Emph.astro';
+import IndexRow from '../../../components/ui/IndexRow.astro';
+import TextLink from '../../../components/ui/TextLink.astro';
+import DownloadButton from '../../../components/site/DownloadButton.astro';
+import PostFigure from '../../../components/blog/PostFigure.astro';
+import SharePost from '../../../components/blog/SharePost.astro';
+import { blog } from '../../../copy/blog';
+import { common } from '../../../copy/common';
+import { home } from '../../../copy/home';
+import { getPosts, plainTitle, postPath, postSlug, type Post } from '../../../lib/blog';
+import { formatDate, readingMinutes } from '../../../lib/format';
+import { absoluteUrl, href, localePath, locales, type Locale } from '../../../i18n/config';
+import { brand, SITE_URL } from '../../../config/site';
+
+export async function getStaticPaths() {
+  const byLocale = await Promise.all(locales.map(async (locale) => ({ locale, posts: await getPosts(locale) })));
+  return byLocale.flatMap(({ locale, posts }) =>
+    posts.map((post, i) => ({
+      params: { locale, slug: postSlug(post) },
+      // The two that follow it in the index, round to the first.
+      props: {
+        post,
+        next: [1, 2].map((k) => (i + k) % posts.length).map((at) => ({ n: at + 1, post: posts[at]! })),
+      },
+    })),
+  );
+}
+
+interface Props {
+  post: Post;
+  /** `n` is the post's number in the index. */
+  next: Array<{ n: number; post: Post }>;
+}
+
+/**
+ * A post, set for reading: the title beside its figure, one measure of text,
+ * then the pages every figure in it comes from.
+ */
+const { post, next } = Astro.props;
+const locale = Astro.params.locale as Locale;
+const t = blog[locale];
+const ui = common[locale].ui;
+const site = locale === 'ar' ? brand.nameAr : brand.name;
+const { Content } = await render(post);
+const path = postPath(post);
+const url = absoluteUrl(localePath(locale, path));
+const title = plainTitle(post);
+const { publishedAt, updatedAt, checkedAt } = post.data;
+const section = t.categories[post.data.category];
+const day = (d: Date) => d.toISOString().slice(0, 10);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description: post.data.description,
+    inLanguage: locale,
+    datePublished: publishedAt.toISOString(),
+    dateModified: (updatedAt ?? publishedAt).toISOString(),
+    author: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntityOfPage: url,
+    image: absoluteUrl(`/og/${locale}${path}.png`),
+    articleSection: section,
+    citation: post.data.sources.map((s) => (s.url.startsWith('/') ? absoluteUrl(s.url) : s.url)),
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  path={path}
+  title={`${title} | ${site}`}
+  description={post.data.description}
+  ogType="article"
+  article={{ publishedTime: publishedAt.toISOString(), modifiedTime: updatedAt?.toISOString(), section }}
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="post-head under-header t-paper grain" data-temp="paper">
+      <div class="page post-head-inner">
+        <Breadcrumbs locale={locale} items={[{ label: common[locale].nav.blog, href: href(locale, 'blog') }, { label: section }]} />
+        <div class="post-head-grid">
+          <div class="post-title-block">
+            <h1 class="text-display-m font-display"><Emph text={post.data.title} /></h1>
+            <p class="lead">{post.data.description}</p>
+            <p class="micro post-meta">
+              {t.by} {site}
+              <span aria-hidden="true"> · </span>
+              <time datetime={day(publishedAt)}>{formatDate(publishedAt, locale)}</time>
+              {
+                updatedAt && (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    {ui.updated} <time datetime={day(updatedAt)}>{formatDate(updatedAt, locale)}</time>
+                  </>
+                )
+              }
+              <span aria-hidden="true"> · </span>
+              {t.minutes(readingMinutes(post.body ?? '', locale))}
+            </p>
+          </div>
+          <PostFigure figure={post.data.figure} locale={locale} class="post-figure" />
+        </div>
+      </div>
+    </header>
+
+    <div class="t-paper post-body" data-temp="paper">
+      <div class="page rhythm post-body-inner">
+        <div class="prose prose-dropcap reading">
+          <Content />
+        </div>
+        <footer class="reading post-foot">
+          <section aria-labelledby="sources">
+            <h2 id="sources" class="post-sources-title font-display">{t.sources}</h2>
+            <p class="micro post-note">
+              {t.sourcesNote} <time datetime={day(checkedAt)}>{formatDate(checkedAt, locale)}</time>
+            </p>
+            <ol class="post-sources">
+              {
+                post.data.sources.map((s, i) => (
+                  <li>
+                    <span class="num post-source-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" class="ink-link">
+                      {s.name}
+                      <span class="sr-only">{ui.opensNewTab}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="micro post-note">{t.disclaimer}</p>
+          </section>
+          <SharePost locale={locale} url={url} title={title} />
+        </footer>
+      </div>
+    </div>
+  </article>
+
+  <section class="t-paper post-more" data-temp="paper">
+    <div class="page rhythm-dense">
+      <h2 class="post-more-title font-display">{t.more}</h2>
+      <ol class="post-more-list">
+        {
+          next.map(({ n, post: p }) => (
+            <li>
+              <IndexRow
+                n={n}
+                kicker={t.categories[p.data.category]}
+                title={plainTitle(p)}
+                meta={formatDate(p.data.publishedAt, locale)}
+                href={localePath(locale, postPath(p))}
+              />
+            </li>
+          ))
+        }
+      </ol>
+      <TextLink href={href(locale, 'blog')} size="lg">{t.all}</TextLink>
+    </div>
+  </section>
+
+  <aside class="t-night grain post-cta" data-temp="night">
+    <div class="page rhythm-dense post-cta-inner">
+      <h2 class="post-cta-title font-display"><Emph text={home[locale].final.title} /></h2>
+      <p class="lead">{home[locale].final.lead}</p>
+      <DownloadButton locale={locale} />
+    </div>
+  </aside>
+</BaseLayout>
+
+<style>
+  .post-head,
+  .post-body,
+  .post-more,
+  .post-cta {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+  .post-head {
+    border-block-end: 1px solid var(--line);
+  }
+  .post-head-inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 7vw, 5rem);
+    padding-block: calc(var(--header-h) + 1.5rem) clamp(3rem, 6vw, 5rem);
+  }
+  .post-head-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem var(--gutter);
+    align-items: end;
+  }
+  .post-title-block {
+    grid-column: 1 / span 7;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .post-head-grid :global(.post-figure) {
+    grid-column: 9 / -1;
+  }
+  .post-meta,
+  .post-note {
+    color: var(--fg-2);
+  }
+  .post-body-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(3rem, 6vw, 4.5rem);
+  }
+  .post-foot {
+    inline-size: 100%;
+  }
+  .post-sources-title,
+  .post-more-title {
+    font-size: var(--text-h3);
+    line-height: var(--lh-h3);
+  }
+  .post-sources-title {
+    margin-block-end: 0.5rem;
+  }
+  .post-sources {
+    margin-block: 1.25rem;
+    border-block-start: 1px solid var(--line-strong);
+  }
+  .post-sources li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: 0.75rem;
+    border-block-end: 1px solid var(--line);
+    font-size: var(--text-body-s);
+    line-height: var(--lh-body-s);
+  }
+  .post-sources a {
+    justify-self: start;
+    overflow-wrap: anywhere;
+  }
+  .post-source-n {
+    justify-self: start;
+    font-size: var(--text-label);
+    color: var(--accent);
+  }
+  .post-more {
+    border-block-start: 1px solid var(--line);
+  }
+  .post-more-list {
+    margin-block: 1rem 2rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .post-cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  .post-cta-title {
+    font-size: var(--text-display-m);
+    line-height: var(--lh-display-m);
+  }
+  @media (width < 64rem) {
+    .post-title-block,
+    .post-head-grid :global(.post-figure) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

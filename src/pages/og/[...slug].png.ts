@@ -1,6 +1,8 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { renderOg } from '../../lib/og';
 import { locales, pages, type Locale, type PageKey } from '../../i18n/config';
+import { getPosts, postPath } from '../../lib/blog';
+import { blog } from '../../copy/blog';
 import { common } from '../../copy/common';
 import { home } from '../../copy/home';
 import { security, about } from '../../copy/trust';
@@ -9,7 +11,7 @@ import { contactPage } from '../../copy/support';
 import { getApp, accessibility } from '../../copy/misc';
 
 /**
- * One 1200×630 image per page, per language, generated at build. Titles
+ * One 1200×630 image per page and per blog post, per language, generated at build. Titles
  * keep their *emphasis* markers: the image sets that word in italic.
  */
 function titleFor(key: PageKey, l: Locale): string {
@@ -17,6 +19,7 @@ function titleFor(key: PageKey, l: Locale): string {
     // The hero emphasises the last word of each line.
     home: home[l].hero.title.map((line) => line.replace(/(\S+)$/, '*$1*')).join('\n'),
     about: about[l].title,
+    blog: blog[l].title,
     media: media[l].title,
     contact: contactPage[l].title,
     getApp: getApp[l].title,
@@ -39,6 +42,9 @@ export const getStaticPaths = (async () => {
         params: { slug: `${locale}${path === '/' ? '/index' : path}` },
         props: { locale, title: titleFor(key, locale) },
       });
+    }
+    for (const post of await getPosts(locale)) {
+      paths.push({ params: { slug: `${locale}${postPath(post)}` }, props: { locale, title: post.data.title } });
     }
   }
   return paths;

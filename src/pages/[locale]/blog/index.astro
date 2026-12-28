@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/ui/PageHero.astro';
+import IndexRow from '../../../components/ui/IndexRow.astro';
+import Emph from '../../../components/ui/Emph.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import PostFigure from '../../../components/blog/PostFigure.astro';
+import { blog } from '../../../copy/blog';
+import { common } from '../../../copy/common';
+import { getPosts, plainTitle, postPath, type Post } from '../../../lib/blog';
+import { formatDate, readingMinutes } from '../../../lib/format';
+import { absoluteUrl, href, localePath, localeStaticPaths, type Locale } from '../../../i18n/config';
+import { SITE_URL } from '../../../config/site';
+
+/**
+ * The blog, as an editorial index: the newest post leads with its figure,
+ * the rest follow as numbered rows.
+ */
+export const getStaticPaths = localeStaticPaths;
+
+const locale = Astro.params.locale as Locale;
+const t = blog[locale];
+const [lead, ...rest] = (await getPosts(locale)) as [Post, ...Post[]];
+const link = (p: Post) => localePath(locale, postPath(p));
+const meta = (p: Post) => `${formatDate(p.data.publishedAt, locale)} · ${t.minutes(readingMinutes(p.body ?? '', locale))}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: t.meta.title,
+    url: absoluteUrl(href(locale, 'blog')),
+    inLanguage: locale,
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    blogPost: [lead, ...rest].map((p) => ({
+      '@type': 'BlogPosting',
+      headline: plainTitle(p),
+      url: absoluteUrl(link(p)),
+      datePublished: p.data.publishedAt.toISOString(),
+    })),
+  },
+];
+---
+
+<BaseLayout locale={locale} path="/blog" title={t.meta.title} description={t.meta.description} jsonLd={jsonLd}>
+  <PageHero locale={locale} title={t.title} lead={t.lead} crumbs={[{ label: common[locale].nav.blog }]} />
+
+  <section class="t-paper grain blog" data-temp="paper">
+    <div class="page rhythm">
+      <a href={link(lead)} class="lead-post">
+        <PostFigure figure={lead.data.figure} locale={locale} class="lead-figure" />
+        <span class="lead-text">
+          <span class="label lead-kicker">{t.categories[lead.data.category]}</span>
+          <h2 class="lead-title font-display"><Emph text={lead.data.title} /></h2>
+          <span class="lead-desc">{lead.data.description}</span>
+          <span class="micro lead-meta">{meta(lead)}</span>
+          <span class="lead-go" aria-hidden="true"><Icon name="arrow-right" size={22} directional /></span>
+        </span>
+      </a>
+      <ol data-reveal>
+        {
+          rest.map((post, i) => (
+            <li data-reveal-child>
+              <IndexRow
+                n={i + 2}
+                kicker={t.categories[post.data.category]}
+                title={plainTitle(post)}
+                text={post.data.description}
+                meta={meta(post)}
+                href={link(post)}
+                headingLevel="h2"
+              />
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+  .lead-post {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 2.5rem;
+    padding-block-end: clamp(3rem, 6vw, 5rem);
+    border-block-end: 1px solid var(--line);
+    color: var(--fg);
+  }
+  .lead-post :global(.lead-figure) {
+    grid-column: 1 / span 5;
+    align-self: start;
+  }
+  .lead-text {
+    grid-column: 7 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .lead-kicker,
+  .lead-desc,
+  .lead-meta {
+    color: var(--fg-2);
+  }
+  .lead-title {
+    font-size: var(--text-display-m);
+    line-height: var(--lh-display-m);
+  }
+  :global(:lang(ar)) .lead-title {
+    font-weight: 500;
+  }
+  .lead-desc {
+    max-inline-size: var(--measure);
+  }
+  .lead-go {
+    display: grid;
+    place-items: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-full);
+    transition:
+      background-color var(--motion-hover) var(--ease-hover),
+      color var(--motion-hover) var(--ease-hover);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lead-post:hover .lead-go {
+      background-color: var(--fg);
+      color: var(--bg);
+    }
+  }
+  @media (width < 64rem) {
+    .lead-post :global(.lead-figure),
+    .lead-text {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

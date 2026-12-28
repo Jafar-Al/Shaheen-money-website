@@ -30,6 +30,7 @@ operations console.
 | `src/copy/` | All visitor-facing text, English and Arabic side by side. A missing Arabic key is a type error. |
 | `src/data/` | Company facts, third-party figures, the map's cities and the media kit. Every number carries a source and a date; an empty fact removes its section. |
 | `src/content/legal/` | Terms, privacy and cookies, in Markdown. |
+| `src/content/blog/` | Blog posts in Markdown, the same slug in each language. Every post lists the sources of its figures and the day they were checked. |
 | `src/components/`, `src/layouts/`, `src/styles/` | The interface. |
 | `src/lib/`, `src/scripts/` | Build-time geometry and share images, motion, and the pages' behaviour. |
 | `src/lib/forms/`, `src/pages/api/forms/` | The contact form's server side: strict schema, rate limit, delivery. |
@@ -45,6 +46,7 @@ operations console.
 | --- | --- |
 | `/` | How it works, the ways to add money and cash out, what it costs, questions, and the app |
 | `/about` | The founder's story, the values and the company |
+| `/blog` | Posts on digital dollars, costs, cash pickup and staying safe; linked from the footer |
 | `/contact` | The contact form and every other way to reach the team |
 | `/media` | Logos, colours, type, screenshots, and the company documents as PDF |
 | `/security` | How money and accounts are protected, and how to report a vulnerability |
@@ -59,7 +61,8 @@ phones go to their store, everything else to `/get-the-app`.
 1. Add it to `locales` and `localeMeta` in `src/i18n/config.ts`. The language
    menu reads the same list.
 2. Add its copy beside the English in `src/copy/` and `src/data/`, and its
-   documents in `src/content/legal/<locale>/`.
+   documents and posts in `src/content/legal/<locale>/` and
+   `src/content/blog/<locale>/`.
 3. Run `npm run verify`.
 
 ## Checks

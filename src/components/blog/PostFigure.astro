@@ -1,0 +1,46 @@
+---
+import type { Locale } from '../../i18n/config';
+
+/**
+ * A post's one number, set large in the display face over what it
+ * measures. It stands where a cover image would: the post's own subject,
+ * and a figure its sources carry.
+ */
+interface Props {
+  figure: { value: string; label: string };
+  locale: Locale;
+  class?: string;
+}
+const { figure, class: className } = Astro.props;
+---
+
+<p class:list={['figure', className]}>
+  <bdi class="figure-value font-display" dir="auto">{figure.value}</bdi>
+  <span class="figure-label">{figure.label}</span>
+</p>
+
+<style>
+  .figure {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--line-strong);
+    color: var(--fg);
+  }
+  .figure-value {
+    font-family: var(--font-instrument-serif), var(--font-display);
+    font-size: clamp(4.5rem, 7vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-align: start;
+  }
+  :global([dir='rtl']) .figure-value {
+    letter-spacing: 0;
+    text-align: right;
+  }
+  .figure-label {
+    max-inline-size: 26rem;
+    color: var(--fg-2);
+  }
+</style>

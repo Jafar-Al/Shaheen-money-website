@@ -1,10 +1,11 @@
 import type { APIRoute } from 'astro';
 import { getEntry } from 'astro:content';
 import { absoluteUrl, alternates, localePath, locales, pages, type PageKey } from '../i18n/config';
+import { getPosts, postPath } from '../lib/blog';
 
 /**
- * Every indexable URL in both locales, each with its reciprocal hreflang
- * alternates and x-default. A legal page whose document is
+ * Every indexable URL in both locales, blog posts included, each with its
+ * reciprocal hreflang alternates and x-default. A legal page whose document is
  * missing renders noindex, and is left out.
  */
 export const GET: APIRoute = async () => {
@@ -23,6 +24,12 @@ export const GET: APIRoute = async () => {
   for (const [key, path] of Object.entries(pages) as Array<[PageKey, string]>) {
     if (skip.has(key)) continue;
     for (const locale of locales) urls.push(entry(path, locale, alternates(path)));
+  }
+  for (const locale of locales) {
+    for (const post of await getPosts(locale)) {
+      const path = postPath(post);
+      urls.push(entry(path, locale, alternates(path), post.data.updatedAt ?? post.data.publishedAt));
+    }
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -6,6 +6,28 @@ Every release of the website, newest first. Each one is a git tag
 Versions are `major.minor.patch`: a new site is a major version, new or
 changed content and design a minor one, and a correction a patch.
 
+## 1.5.0 (2026-12-28)
+
+### Added
+
+- The blog, in English and Arabic, linked from the footer: what a digital
+  dollar is, what sending $200 really costs, who holds your money, how to pick
+  up cash, how to spot a scam, and why we work with MoneyGram®. Each post lists
+  the sources of its figures and the day they were checked.
+
+### Changed
+
+- On a phone, the map behind the headline names no place. Its lines are a
+  little stronger, run to every side, and no longer cross each other.
+- Links to the old site's posts lead to the blog.
+
+### Fixed
+
+- The Security page gives the date the US law on digital dollars takes effect,
+  18 January 2027.
+- In Arabic, on a phone held sideways, the headline no longer runs over the
+  falcon.
+
 ## 1.4.4 (2026-12-28)
 
 ### Fixed

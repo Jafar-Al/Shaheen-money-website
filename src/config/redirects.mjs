@@ -27,14 +27,14 @@ const legacyPostSlugs = [
 ];
 
 /**
- * The site no longer has a blog: every post the old site published, and the
- * blog index in each language, lands on the homepage, so no link 404s.
+ * The old site's posts are gone; each of their URLs lands on the blog, in the
+ * language it was asked for in, so no link 404s.
  */
 const postRedirects = Object.fromEntries(
   legacyPostSlugs.flatMap((slug) => [
-    [`/blog/${slug}`, { status: 301, destination: '/en' }],
-    [`/en/blog/${slug}`, { status: 301, destination: '/en' }],
-    [`/ar/blog/${slug}`, { status: 301, destination: '/ar' }],
+    [`/blog/${slug}`, { status: 301, destination: '/en/blog' }],
+    [`/en/blog/${slug}`, { status: 301, destination: '/en/blog' }],
+    [`/ar/blog/${slug}`, { status: 301, destination: '/ar/blog' }],
   ]),
 );
 
@@ -58,7 +58,6 @@ const mergedPages = Object.fromEntries(
       `/${locale}${from}`,
       { status: 301, destination: `/${locale}${hash}` },
     ]),
-    [`/${locale}/blog`, { status: 301, destination: `/${locale}` }],
     ...['/connectors', '/connectors/apply', '/connectors/apply/received', '/business', '/business/apply', '/business/apply/received'].map(
       (from) => [`/${locale}${from}`, { status: 301, destination: `/${locale}` }],
     ),
@@ -70,7 +69,7 @@ export const legacyRedirects = {
   '/': { status: 302, destination: '/en' },
   '/home-arabic': { status: 301, destination: '/ar' },
   '/about': { status: 301, destination: '/en/about' },
-  '/blog': { status: 301, destination: '/en' },
+  '/blog': { status: 301, destination: '/en/blog' },
   ...postRedirects,
   '/contact': { status: 301, destination: '/en/contact' },
   '/privacy-policy': { status: 301, destination: '/en/legal/privacy' },
