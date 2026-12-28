@@ -1,6 +1,6 @@
 /**
  * Sitewide constants. Store and social URLs are configuration under code
- * review (threat model A6): scripts/check-dist.mjs fails the build if any
+ * review: scripts/check-dist.mjs fails the build if any
  * rendered store link differs from these.
  */
 export const SITE_URL = 'https://shaheen.money';
@@ -15,7 +15,7 @@ export const brand = {
 } as const;
 
 export const stores = {
-  // `ct` is the App Store campaign token carried over from the old site
+  // `ct` is the App Store campaign token
   // ("Empowch W Arabic"). Rename it in App Store Connect if you want website
   // installs attributed to a current campaign; `pt` is the provider token.
   ios: 'https://apps.apple.com/us/app/shaheen-money/id1601795189?ct=Empowch+W+Arabic&pt=121258621',

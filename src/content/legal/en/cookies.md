@@ -2,7 +2,6 @@
 title: Cookie policy
 version: '0.1'
 effectiveFrom: 2026-09-23
-status: draft
 ---
 
 This policy covers the website at shaheen.money. The Shaheen Money app is covered by our Privacy Policy.

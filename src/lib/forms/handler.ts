@@ -6,11 +6,10 @@ import { deliver } from './deliver';
 import { href, type Locale, type UtilityPageKey } from '../../i18n/config';
 
 /**
- * The one place untrusted input enters the system (threat model B3).
+ * The one place untrusted input enters the system.
  * Order: size → origin → rate limit → parse → bot checks → Turnstile →
- * strict validation → delivery. Responses are uniform (A8): a bot tripping
- * the honeypot gets the same success a person does, and nothing reveals
- * whether someone has applied before.
+ * strict validation → delivery. Responses are uniform: a bot tripping
+ * the honeypot gets the same success a person does.
  */
 const MAX_BODY_BYTES = 16 * 1024;
 const MIN_FILL_MS = 2500;

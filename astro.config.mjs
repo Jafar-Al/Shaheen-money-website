@@ -153,7 +153,7 @@ export default defineConfig({
       PUBLIC_ANALYTICS_SCRIPT_SRC: envField.string({ context: 'client', access: 'public', optional: true }),
       PUBLIC_ANALYTICS_DOMAIN: envField.string({ context: 'client', access: 'public', optional: true }),
 
-      // Cloudflare Turnstile — optional anti-automation on the two forms.
+      // Cloudflare Turnstile — optional anti-automation on the contact form.
       PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
       TURNSTILE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
 

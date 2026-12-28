@@ -1,6 +1,6 @@
 # Shaheen Money — The Feather Line
 
-The design system behind shaheen.money since the October 2026 redesign. It
+The design system behind shaheen.money. It
 says what the site is trying to feel like, the rules that make it so, and the
 decisions that are not obvious from the code. Values live in
 `design/tokens.json`; this file explains them.
@@ -22,8 +22,8 @@ round the corner, and every page you read. The homepage moves between them
 as its story moves from a transfer abroad to cash in your hand; the header
 takes the temperature of whatever is under it.
 
-**Honesty as an object.** What the site cannot yet prove is marked, and the
-marks are designed, not apologetic: a rubber stamp for a *Note*, numbered mono footnotes with a dated source
+**Sources as objects.** Every claim shows where it comes from, and the marks
+are designed: a rubber stamp for a *Note*, numbered mono footnotes with a dated source
 under every figure; the app shown as it is (the app's own screenshots, or
 screens rebuilt from them), never invented. A figure without a source cannot render
 (`src/data/facts.ts`, `Sourced<T>`).
@@ -155,13 +155,12 @@ in Arabic, and only the legibility mask moves to the other side.
 | `home/Ways` | Paper: the ways to add money and to cash out, a table of three rows (cash, card or bank transfer, USDC), each with whose service it runs on and where it works in each direction; the rows are facts (`facts.moneyWays`), and MoneyGram's live list of countries is linked beside the title |
 | `home/PoweredBy` | Stellar, MoneyGram and OwlPay on a paper slip in the hero's open corner (under the first screen on a phone); it lands at the end of the hero's entrance, the logos in turn, in CSS alone (static under reduced motion) |
 | `ui/PartnerLogo` | partners' logos, self-hosted and never recoloured (`src/assets/partners/`, see SOURCE.md there) |
-| `app/AppIcon` | the app icon |
 | `media/Film` | the ten-second brand film as a quiet inline player: silent, looping, playing only while on screen and never under reduced motion or Data Saver, with a pause button; nothing is fetched until it plays |
 | `app/Device` | real stills from the app's screen recording (`src/assets/app/`) in the site's handset: one phone, or a front-and-back pair; the Arabic pages show the Arabic dark screens |
 | `layouts/PrintLayout`, `pages/[locale]/media/company-profile`, `…/pitch-deck` | the company profile (A4, five pages) and the pitch deck (16:9, ten slides), made of the site's own components and copy and printed to PDF by `npm run docs` |
 | `ui/Chapter`, `ui/PageHero` | the homepage chapter frame; the inner-page hero: breadcrumb, headline, lead |
 | `ui/Slip`, `ui/Stamp` | the paper slip; the rubber stamp (Note, Sourced, Mock data) |
-| `ui/Figure`, `ui/SourceNote`, `ui/FootnoteRef` | a sourced statistic, counted up once, with its numbered, dated source |
+| `ui/SourceNote` | a figure's source: numbered, dated, directly under it |
 | `ui/Ledger`, `ui/IndexRow` | numbered rows between hairlines; index rows for documents |
 | `ui/Accordion` | native `details`/`summary`, animated with `::details-content`; on the homepage the first answer starts open, beside the title |
 | `home/Cost` | the same $200 sent both ways, as two bars (the world average, a dot for Shaheen to Shaheen), and the fee receipt, which also lists the pickup partner's own fee; every amount comes from a sourced figure |
@@ -182,9 +181,8 @@ Five verbs, each with one job, and the film:
 - **Temperature** — the page turns from Night to Paper at a plain edge, and
   the header takes the temperature of whatever is under it.
 
-The homepage no longer pins or scrubs anything: the first version was
-crowded, and the film now does what the pinned "How it works" scene
-did, with less. It is built on CSS and small modules in `src/lib/motion/`
+Nothing on the homepage pins or scrubs: the film carries "How it works".
+It is built on CSS and small modules in `src/lib/motion/`
 (level, reveal, scenes, count, pointer): a few KB of JavaScript on the
 homepage, gzipped. There is no GSAP. Scrolling is native.
 
@@ -207,37 +205,28 @@ homepage, gzipped. There is no GSAP. Scrolling is native.
 
 ## Decisions worth knowing
 
-- **The falcon and the logo are untouched.** The project rules keep both
-  exactly as they are, so the new hero is built *around* the falcon: the
-  atlas behind it is new, the falcon's own flight lands it on Abu Dhabi, and its
-  feathers become the routes. The globe keeps its geography, projection and
-  animation, on a night plate with its routes in signal; the homepage no
-  longer has a network chapter, so it is kept for later and no page draws it.
-  Redrawing the falcon would be a separate, deliberate change to those
-  rules.
+- **The falcon and the logo are untouched.** Both stay
+  exactly as they are, so the hero is built *around* the falcon: its own
+  flight lands it on Abu Dhabi, and its feathers become the routes. The globe
+  (`home/Globe`) keeps its geography, projection and animation, on a night
+  plate with its routes in signal; no page draws it at the moment.
 - **The app is shown, never mocked.** The phones (`app/Device`) show real
   stills from the team's screen recording of the app 3.0 (the home screen in
   light and dark, the side menu, the falcon button's menu), each
   the median of the still frames of its moment, never redrawn. The
   recording uses the app's sample account. The homepage's closing section
   shows the falcon button's menu.
-- **Simple on purpose.** The first redesign was crowded and hard to
-  follow. The homepage went from nine chapters and about 19,000 px (1440
-  wide) to five sections and about 7,700 px: how it works (with the film),
-  the ways in and out, what it costs, the questions, the download. Gone:
-  the cost ruler, the receipt example, the calculator and comparison table,
-  the three pinned or scrubbed scenes, the city list, the question filter,
-  the blog teaser, the audiences list, and the pickup panel, the storefront
-  and the network chapter, which told the four steps again. Each section says one thing in a
-  sentence or two; longer material has its own page. The download button
+- **Simple on purpose.** The homepage is five sections, about 7,700 px at
+  1440 wide: how it works (with the film), the ways in and out, what it costs, the questions, the download. Each
+  section says one thing in a sentence or two; longer material has its own
+  page. The download button
   goes straight to the right store on every device, so the visitor never
-  has to choose. On the homepage (hero and close) it says "Open your
-  account" (December 2026); elsewhere it says "Download the app".
-- **MoneyGram (December 2026).** Shaheen is a digital dollar account,
+  has to choose. It says "Open your free account today" everywhere.
+- **MoneyGram.** Shaheen is a digital dollar account,
   and cash is always collected at a MoneyGram. Partners' logos are never
   recoloured, and MoneyGram's appears a few times on the homepage, not in
   every section. The hero headline is
-  smaller than before because its lines are longer: Arabic's
+  sized for its longest line: Arabic's
   «حساب بالدولار الرقمي،» is capped at 5.5rem so it never reaches the
   Gulf's capitals (`tests/site.spec.ts` checks this).
 - **Every screen size.** Every page is checked for sideways scrolling at

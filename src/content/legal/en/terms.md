@@ -2,7 +2,6 @@
 title: 'Terms of Service'
 version: '2.0'
 effectiveFrom: 2026-08-01
-status: draft  # legal review: add the data controller and legal bases, then set approved
 ---
 Version 2.0
 

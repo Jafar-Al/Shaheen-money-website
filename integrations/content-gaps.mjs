@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
  * Lists every unresolved content item as build warnings, so a missing fact
  * is never silent: production pages simply leave its section out, and this
  * is where the omission is reported. The list comes from
- * scripts/check-launch.ts (the same report `npm run check:launch` prints and
- * CI enforces on main); here it warns and never fails the build.
+ * scripts/check-launch.ts (the same report `npm run check:launch`
+ * prints); here it warns and never fails the build.
  */
 export default function contentGaps() {
   return {

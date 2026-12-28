@@ -1,11 +1,4 @@
-# Deploying and finishing the site
-
-> **بالعربي باختصار:** هاد الملف للمبرمج اللي رح يرفع الموقع ويكمّله. الخطوات بالترتيب:
-> ١) شغّل الموقع على جهازك. ٢) ارفعه على Vercel واربط الدومين `shaheen.money`.
-> ٣) **الأهم:** شغّل استلام الفورمز (إيميل عن طريق Resend أو Webhook)، لأنه بدونها فورم التواصل وفورم الأعمال بيقولوا "غير متاح مؤقتاً" وما بيوصل إشي.
-> ٤) يُفضّل: Upstash للحد من الطلبات، وCloudflare Turnstile ضد البوتات، وإحصائيات بدون كوكيز.
-> ٥) عبّي المعلومات الناقصة من الشركة، وشغّل `npm run check:launch` لتشوف شو ضايل.
-> بعد أي تغيير بالمتغيرات على Vercel لازم تعمل **Redeploy** حتى يشتغل.
+# Deployment
 
 The steps below are in order. Steps 1 to 3 are required for launch; 4 to 6 are
 recommended. The checklist at the end is the short version.
@@ -45,10 +38,9 @@ pull request.
 
 ## 3. Make the forms deliver (the one launch blocker)
 
-The contact form and the business application post to `/api/forms/contact`
-and `/api/forms/business` (`src/pages/api/forms/`, `src/lib/forms/`). In
-production, until a delivery method is set, they answer "temporarily
-unavailable" so that no message is silently lost. Set **one or both** of the
+The contact form posts to `/api/forms/contact` (`src/pages/api/forms/`,
+`src/lib/forms/`). In production, until a delivery method is set, it answers
+"temporarily unavailable" so that no message is silently lost. Set **one or both** of the
 following in Vercel → Project → Settings → **Environment Variables**
 (Production), then **redeploy**.
 
@@ -67,8 +59,7 @@ following in Vercel → Project → Settings → **Environment Variables**
 | `FORMS_EMAIL_TO` | `hello@shaheen.money` | the team inbox that receives submissions |
 
 Each submission arrives as a plain-text email, subject
-`[shaheen.money] Contact form: …` or `[shaheen.money] New business application (…)`,
-with **Reply-To** set to the visitor's email so the team can answer directly.
+`[shaheen.money] Contact form: …`, with **Reply-To** set to the visitor's email so the team can answer directly.
 The recipient is fixed on the server; a visitor can never choose it.
 
 ### Option B: to a webhook (CRM, helpdesk, Slack, Make, Zapier)
@@ -84,7 +75,7 @@ The request body:
 { "kind": "contact", "submittedAt": "2026-10-18T09:30:00.000Z", "data": { "name": "…", "email": "…", "topic": "…", "message": "…" } }
 ```
 
-`kind` is `contact` or `business`. With a secret set, two headers let the
+With a secret set, two headers let the
 receiver check the request came from the site:
 
 - `X-Shaheen-Timestamp`: Unix seconds
@@ -105,8 +96,8 @@ submission counts as delivered when either one succeeds.
 
 ### Test it
 
-After the redeploy, send one message from the contact page and one business
-application, in English and in Arabic, and confirm all four arrive. Then run
+After the redeploy, send one message from the contact page in English and one
+in Arabic, and confirm both arrive. Then run
 `npm run check:launch` with the same variables set in your shell: the blocker should be
 gone.
 
@@ -115,7 +106,7 @@ gone.
 | Service | Variables | What it does |
 | --- | --- | --- |
 | **Upstash Redis** (free tier is enough) | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Shares the forms' rate limit across Vercel's serverless instances. Without it each instance counts on its own, which is weaker against floods. Create a Redis database at upstash.com and copy the **REST** URL and token. |
-| **Cloudflare Turnstile** | `PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Bot protection on both forms, without puzzles for real people. In Cloudflare → Turnstile, add a widget for `shaheen.money` (managed mode). The forms' CSP allows Turnstile automatically. |
+| **Cloudflare Turnstile** | `PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Bot protection on the contact form, without puzzles for real people. In Cloudflare → Turnstile, add a widget for `shaheen.money` (managed mode). The form's CSP allows Turnstile automatically. |
 | **Cookieless analytics** (e.g. Plausible) | `PUBLIC_ANALYTICS_SCRIPT_SRC`, `PUBLIC_ANALYTICS_DOMAIN` | Visit counts with no cookies, so no consent banner is needed. The script's origin is added to the CSP at build time. Proxying it through the site's own domain is better for privacy and ad blockers. |
 
 Variables starting with `PUBLIC_` are baked into the pages at build time:
@@ -135,7 +126,7 @@ Settings to confirm before launch:
 
 - a monitored `security@shaheen.money` mailbox for `/.well-known/security.txt`
   (`src/config/site.ts`);
-- the App Store link's old campaign token "Empowch W Arabic" (`src/config/site.ts`);
+- the App Store link's campaign token "Empowch W Arabic" (`src/config/site.ts`);
 - `HSTS_COVER_SUBDOMAINS` in `src/config/headers.mjs`: switch it on **only**
   after every subdomain serves HTTPS, because browsers remember it for two years;
 - the example corridors on the globe (`src/data/network-map.ts`);
@@ -153,7 +144,7 @@ Settings to confirm before launch:
   three build-time packages. After any dependency update, send a form on a
   preview deployment before merging.
 - The design rules (colours, type, motion, RTL) are in
-  [docs/DESIGN.md](docs/DESIGN.md); `npm run tokens` and `npm run lint:styles`
+  [DESIGN.md](DESIGN.md); `npm run tokens` and `npm run lint:styles`
   enforce them.
 
 ---
@@ -164,7 +155,7 @@ Settings to confirm before launch:
 - [ ] Project imported on Vercel, Node 22.x
 - [ ] `shaheen.money` and `www` connected; `www` redirects to the bare domain
 - [ ] Form delivery set (Resend and/or webhook), redeployed
-- [ ] Four test submissions received (contact and business, English and Arabic)
+- [ ] Two test messages received (English and Arabic)
 - [ ] Upstash Redis set (recommended)
 - [ ] Turnstile set (recommended)
 - [ ] Analytics set, if wanted

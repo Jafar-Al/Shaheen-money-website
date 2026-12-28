@@ -4,13 +4,12 @@
  *
  *  · every page: lang + dir, unique <title>, meta description
  *  · indexable pages: absolute canonical, og:image that exists,
- *    reciprocal hreflang with x-default (M.2 #4)
+ *    reciprocal hreflang with x-default
  *  · every <img>: alt, width, height
  *  · no inline event handlers, javascript: URLs or style="" attributes (CSP)
- *  · every internal link resolves to a page, file or redirect (C.3: the old
- *    site linked Arabic visitors to /about-ar, a 404)
- *  · store links only from the allow-list (threat model A6)
- *  · banned phrases (the fabricated "Live network activity" counter)
+ *  · every internal link resolves to a page, file or redirect
+ *  · store links only from the allow-list
+ *  · no retired phrases
  *  · budgets: images, CSS, JS, fonts per locale
  */
 import { readdir, readFile, stat } from 'node:fs/promises';

@@ -1,7 +1,6 @@
 /**
- * Launch readiness: everything the site needs from the company before it
- * replaces shaheen.money. The build never invents these; sections that
- * depend on them are simply omitted until they exist.
+ * Launch readiness: the facts and settings the site needs from the company.
+ * Sections that depend on a missing fact are omitted until it exists.
  *
  *   npm run check:launch
  *
@@ -21,9 +20,7 @@ const items: Array<{ level: Level; what: string; where: string }> = [];
 const add = (level: Level, what: string, where = 'src/data/facts.ts') => items.push({ level, what, where });
 
 // ── Trust layer ─────────────────────────────────────────────────────────
-// The site is a front end only: no licence, registration documents or
-// legal review are tracked here. The
-// company name, the no-custody statement and the digital-dollar paragraph
+// The company name, the no-custody statement and the digital-dollar paragraph
 // are what the pages need, and they are in src/data/facts.ts.
 const c = facts.company;
 if (!c.legalName) add('BLOCKER', 'The company name behind Shaheen Money (footer on every page)');
@@ -31,8 +28,8 @@ if (!facts.safeguarding) add('BLOCKER', 'How customer funds are held (trust stri
 if (!facts.digitalDollar) add('BLOCKER', 'What a digital dollar is and what backs it (/security + pitch deck)');
 
 // ── Homepage sections that are empty without data ──────────────────────
-if (!facts.pricing.schedule) add('BLOCKER', 'Fee schedule for the homepage "What it costs" section ("Low fees" must be substantiated)');
-if (!facts.coverage) add('SHOULD', 'Verified country list. The FAQ and the ways in and out link to MoneyGram\'s live list; our own is better');
+if (!facts.pricing.schedule) add('BLOCKER', 'Fee schedule for the homepage "What it costs" section');
+if (!facts.coverage) add('SHOULD', 'Verified country list. The FAQ and the ways in and out link to MoneyGram\'s live list until then');
 // Fees: receiving, sending and paying at zero commission, and the pickup
 // partner's own fee for cash. No comparison table, no further rows.
 if (!facts.pricing.minCashOutUsd) add('SHOULD', 'Minimum cash-out amount (hero evidence row)');
@@ -48,9 +45,6 @@ if (facts.press.length === 0)
   add('SHOULD', 'Press coverage: outlet, headline, URL and date for anything written about the company');
 
 // ── Brand and media (/media) ─────────────────────────────────────────────
-// The falcon is the only mark we hold as a vector, and it was traced from a
-// 239px PNG rather than drawn. Everything else a journalist or a partner
-// asks for is still missing.
 const tracedFalcon = existsSync(new URL('../brand-source/logo-VONDYK1c.png', import.meta.url));
 if (tracedFalcon)
   add(
@@ -63,7 +57,6 @@ if (tracedFalcon)
 for (const locale of ['en', 'ar']) {
   for (const doc of ['privacy', 'terms', 'cookies']) {
     const file = new URL(`../src/content/legal/${locale}/${doc}.md`, import.meta.url);
-    // Published as they are: no legal review is tracked here.
     const text = await readFile(file, 'utf8').catch(() => null);
     if (text === null) add('SHOULD', `Legal document missing: ${doc} (${locale})`, `src/content/legal/${locale}/${doc}.md`);
   }
@@ -79,7 +72,7 @@ if (!HSTS_COVER_SUBDOMAINS)
   add('NOTE', 'HSTS covers shaheen.money only. After confirming every subdomain serves HTTPS, flip HSTS_COVER_SUBDOMAINS and submit to hstspreload.org', 'src/config/headers.mjs');
 if (contact.securityEmail === contact.email)
   add('NOTE', `security.txt points to ${contact.email}; a monitored security@ mailbox is better`, 'src/config/site.ts');
-if (stores.ios.includes('Empowch')) add('NOTE', 'The App Store link still carries the old "Empowch W Arabic" campaign token', 'src/config/site.ts');
+if (stores.ios.includes('Empowch')) add('NOTE', 'The App Store link carries the "Empowch W Arabic" campaign token', 'src/config/site.ts');
 add('NOTE', 'Globe corridors are examples; confirm the city list reflects corridors you serve', 'src/data/network-map.ts');
 
 // ── Media and company documents (/media) ──────────────────────────────

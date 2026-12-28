@@ -12,7 +12,7 @@
  *
  * Nothing here may be estimated. If a figure cannot be sourced, leave it out.
  * Legal, licensing and pricing entries should be changed with two-person
- * review (threat model A11).
+ * review.
  */
 import type {
   CoverageEntry,
@@ -69,8 +69,7 @@ export const facts: Facts = {
   company: {
     /**
      * The company behind the trade name, as the company's own privacy
-     * policy names it ("Bankey LLC, doing business as Shaheen Money"). No licence is
-     * claimed anywhere on the site.
+     * policy names it ("Bankey LLC, doing business as Shaheen Money").
      */
     legalName: 'Bankey LLC',
     registrationNumber: null,

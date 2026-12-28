@@ -8,7 +8,7 @@ email masking per role, CSV exports and the audit log
 
 **One task remains, for the main developer: answer the console's questions
 from the Shaheen app's database**, in one file:
-[`src/server/admin/shaheen-source.ts`](src/server/admin/shaheen-source.ts).
+[`src/server/admin/shaheen-source.ts`](../src/server/admin/shaheen-source.ts).
 Each of its 17 functions returns one shape from
 `src/admin/types/admin.ts`; until a function is written, its screen says
 "Waiting for the Shaheen app's data" instead of showing figures. Nothing

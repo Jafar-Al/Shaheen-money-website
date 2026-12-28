@@ -12,7 +12,7 @@ import {
  *   · a webhook (CRM, ticketing, Slack/Make/Zapier), signed with HMAC-SHA256
  *     over "<timestamp>.<body>" so the receiver can verify it came from us;
  *   · an email via Resend to one fixed internal address. The recipient never
- *     comes from the form, so the form cannot be used as a mail relay (A2).
+ *     comes from the form, so the form cannot be used as a mail relay.
  * Submissions are never logged; only the outcome is.
  */
 export type DeliveryResult = 'ok' | 'failed' | 'unconfigured';

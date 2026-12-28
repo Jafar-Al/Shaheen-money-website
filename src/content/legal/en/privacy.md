@@ -2,7 +2,6 @@
 title: 'Privacy Policy'
 version: '3.0'
 effectiveFrom: 2026-12-18
-status: draft  # pending legal review before it is marked approved
 ---
 Version 3.0
 

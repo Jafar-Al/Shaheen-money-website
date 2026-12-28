@@ -2,7 +2,6 @@
 title: 'سياسة الخصوصية'
 version: '3.0'
 effectiveFrom: 2026-12-18
-status: draft  # pending legal review before it is marked approved
 ---
 الإصدار 3.0
 
