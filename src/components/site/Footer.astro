@@ -4,6 +4,7 @@ import StoreBadges from './StoreBadges.astro';
 import SocialLinks from './SocialLinks.astro';
 import LocaleSwitch from './LocaleSwitch.astro';
 import Places from './Places.astro';
+import FooterPlume from './FooterPlume.astro';
 import Slip from '../ui/Slip.astro';
 import Stamp from '../ui/Stamp.astro';
 import { brand } from '../../config/site';
@@ -13,7 +14,7 @@ import { href, type Locale, type PageKey } from '../../i18n/config';
 /**
  * Night. The lockup and both taglines, the official-links warning as a stamped paper slip,
  * four link groups, the two cities the company works from, the language
- * switch, the six channels.
+ * switch, the six channels. A plume is engraved in the corner.
  *
  * The product column links into the homepage by anchor: those sections used
  * to be pages.
@@ -78,6 +79,8 @@ const year = new Date().getUTCFullYear();
 ---
 
 <footer class="site-footer t-night grain" data-temp="night">
+  <FooterPlume />
+
   <div class="page footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
@@ -236,8 +239,19 @@ const year = new Date().getUTCFullYear();
     padding-block-start: 2rem;
     border-block-start: 1px solid var(--line);
   }
+  /* At the start of the row, away from the plume in the other corner. */
   .footer-copy {
     color: var(--fg-3);
-    margin-inline-start: auto;
+  }
+  @media (width < 80rem) {
+    .footer-copy {
+      flex-basis: 100%;
+    }
+  }
+  /* On a phone the plume has the last of the page to itself. */
+  @media (width < 48rem) {
+    .footer-inner {
+      padding-block-end: 38vw;
+    }
   }
 </style>

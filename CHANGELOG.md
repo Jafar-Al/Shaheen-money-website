@@ -6,6 +6,19 @@ Every release of the website, newest first. Each one is a git tag
 Versions are `major.minor.patch`: a new site is a major version, new or
 changed content and design a minor one, and a correction a patch.
 
+## 1.5.1 (2026-12-28)
+
+### Added
+
+- The engraved plume in the footer's corner, at the end of every page.
+
+### Changed
+
+- On About, Accessibility takes Speed's place among the six values and keeps
+  the feather with the falcon's head. The falcons are a little larger.
+- The founder's section is his photograph and his words, without the longer
+  story.
+
 ## 1.5.0 (2026-12-28)
 
 ### Added

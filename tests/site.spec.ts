@@ -422,6 +422,54 @@ for (const [width, height] of [
   }
 }
 
+test('every page ends on the plume, clear of the words, the links and the icons', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of [[1440, 900], [1024, 768], [820, 1180], [390, 844], [320, 640]] as const) {
+    await page.setViewportSize({ width, height });
+    for (const path of ['/en', '/ar', '/en/about', '/ar/blog/who-holds-your-money']) {
+      await page.goto(path);
+      const plume = page.locator('footer.site-footer .footer-plume');
+      await expect(plume, path).toHaveCount(1);
+      await expect(plume).toHaveAttribute('aria-hidden', 'true');
+      const under = await page.evaluate(() => {
+        const svg = document.querySelector<SVGSVGElement>('.footer-plume')!;
+        const m = svg.getScreenCTM()!;
+        // The ends of every barb, and points along the shaft.
+        const ends = [...svg.querySelector('.plume-barbs')!.getAttribute('d')!.matchAll(/M([-\d.]+) ([-\d.]+)Q[-\d.]+ [-\d.]+ ([-\d.]+) ([-\d.]+)/g)].flatMap(
+          (b) => [new DOMPoint(+b[1]!, +b[2]!), new DOMPoint(+b[3]!, +b[4]!)],
+        );
+        const points = ends.map((p) => p.matrixTransform(m));
+        return [...document.querySelectorAll('.footer-inner :is(a, p, h2, summary, button)')]
+          .filter((el) => {
+            const r = document.createRange();
+            r.selectNodeContents(el);
+            // An icon link is its circle; its name is only there for a screen reader.
+            return (el.matches('.social') ? [el.getBoundingClientRect()] : [...r.getClientRects()]).some((box) =>
+              points.some((p) => p.x > box.left && p.x < box.right && p.y > box.top && p.y < box.bottom),
+            );
+          })
+          .map((el) => (el.getAttribute('class') ?? el.tagName) + ' ' + el.textContent!.trim().slice(0, 30));
+      });
+      expect(under, `${path} at ${width}`).toEqual([]);
+    }
+  }
+});
+
+test('the feather with the falcon\'s head is lit for Accessibility', async ({ page }) => {
+  for (const [locale, name] of [['en', 'Accessibility'], ['ar', 'سهولة الوصول']] as const) {
+    await page.goto(`/${locale}/about`);
+    // The head is the feather that reaches lowest in the mark, to the beak.
+    const lit = await page.locator('.value').evaluateAll((items) =>
+      items.map((li) => {
+        const box = li.querySelector<SVGPathElement>('.value-one')!.getBBox();
+        return { name: li.querySelector('.value-name')!.textContent!.trim(), foot: box.y + box.height };
+      }),
+    );
+    expect(lit).toHaveLength(6);
+    expect(lit.sort((a, b) => b.foot - a.foot)[0]?.name).toBe(name);
+  }
+});
+
 test("the old site's posts lead to the blog", async ({ request }) => {
   for (const [from, to] of [
     ['/blog', '/en/blog'],

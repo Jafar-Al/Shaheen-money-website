@@ -13,8 +13,9 @@ cities named); the Shaheen falcon flies in and lands on the city, and
 each of its feathers runs out as a route to a city people send from. From
 there, thin lines run out to the capitals: the Arab capitals first, then,
 a step quieter, Africa's, Europe's, Asia's and the Americas'. Washington, the
-company's other city, has a dot and a name, and no line. The inner pages,
-the footer and the 404 carry no feather drawing: the falcon is the one mark.
+company's other city, has a dot and a name, and no line. Every page
+ends on one engraved plume in the footer's corner (`site/FooterPlume`); no
+other part of a page carries a feather drawing.
 
 **Two temperatures.** *Night* is the digital world: the wallet, the network,
 the app. *Paper* is the physical world: cash in a hand, a receipt, the shop
@@ -164,7 +165,7 @@ in Arabic, and only the legibility mask moves to the other side.
 | `ui/Ledger`, `ui/IndexRow` | numbered rows between hairlines; index rows for documents |
 | `ui/Accordion` | native `details`/`summary`, animated with `::details-content`; on the homepage the first answer starts open, beside the title |
 | `home/Cost` | the same $200 sent both ways, as two bars (the world average, a dot for Shaheen to Shaheen), and the fee receipt, which also lists the pickup partner's own fee; every amount comes from a sourced figure |
-| `pages/[locale]/about` | the founder's story beside his photograph, then the six values on Night: the mark drawn faint six times, with one of its feathers lit in each |
+| `pages/[locale]/about` | the founder's words beside his photograph, then the six values on Night: the mark drawn faint six times, with one of its feathers lit in each, the one with the falcon's head for Accessibility |
 | `pages/[locale]/blog`, `blog/PostFigure` | the blog: an editorial index whose newest post leads, and posts set to one measure; each opens on its one sourced number, set large, where a cover image would be, and closes on its list of sources |
 | `ui/Button`, `ui/TextLink` | pill buttons (solid is the temperature's inverse, never blue) and underlined text links |
 | `ui/Gap` | a dev-only marker for missing content (`?todo=1`); production renders nothing |

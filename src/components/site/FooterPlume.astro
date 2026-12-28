@@ -1,0 +1,75 @@
+---
+import { feather, rng } from '../../lib/feather';
+
+/**
+ * The plume at the end of every page: one engraved hairline feather, drawn at
+ * build time from a seed (src/lib/feather.ts) and cropped by the footer's
+ * corner. One of its barbs is in the accent colour, and strokes itself in
+ * when the footer comes into view.
+ *
+ * Decorative: aria-hidden, dropped in forced-colours mode ([data-art]).
+ */
+const r = rng('corner:footer');
+const vary = (base: number, spread: number) => base + (r() - 0.5) * 2 * spread;
+const plume = feather({
+  from: [vary(980, 30), vary(1010, 30)],
+  to: [vary(110, 40), vary(120, 60)],
+  bow: vary(0.07, 0.03),
+  width: [vary(250, 30), vary(150, 25)],
+  barbs: 150,
+  angle: vary(30, 3),
+  curl: 0.16,
+  seed: 'footer',
+});
+---
+
+<svg
+  class="footer-plume"
+  viewBox="0 0 900 900"
+  preserveAspectRatio="xMaxYMax slice"
+  aria-hidden="true"
+  focusable="false"
+  data-art
+  data-reveal
+>
+  <path class="plume-barbs" d={plume.barbs} />
+  <path class="plume-rachis" d={plume.rachis} />
+  <path class="plume-accent" d={plume.accent} pathLength="1" data-draw />
+</svg>
+
+<style>
+  .footer-plume {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: min(40vw, 38rem);
+    aspect-ratio: 1;
+    overflow: hidden;
+    color: var(--fg);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  path {
+    fill: none;
+  }
+  /* The barb that draws itself in (pathLength + dash) keeps normal scaling:
+     under non-scaling-stroke, Chromium measures dashes in screen pixels. */
+  path:not([data-draw]) {
+    vector-effect: non-scaling-stroke;
+  }
+  .plume-barbs {
+    stroke: currentColor;
+    stroke-width: 0.6;
+    stroke-opacity: 0.34;
+  }
+  .plume-rachis {
+    stroke: currentColor;
+    stroke-width: 1.1;
+    stroke-opacity: 0.6;
+  }
+  /* In drawing units: about 1.4px on screen. */
+  .plume-accent {
+    stroke: var(--accent);
+    stroke-width: 2.4;
+  }
+</style>
