@@ -45,7 +45,7 @@ operations console.
 | Path | Page |
 | --- | --- |
 | `/` | How it works, the ways to add money and cash out, what it costs, questions, and the app |
-| `/about` | The founder's story, the values and the company |
+| `/about` | The founder's words, the values and the company |
 | `/blog` | Posts on digital dollars, costs, cash pickup and staying safe; linked from the footer |
 | `/contact` | The contact form and every other way to reach the team |
 | `/media` | Logos, colours, type, screenshots, and the company documents as PDF |

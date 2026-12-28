@@ -15,8 +15,7 @@ import falcon from '../../assets/brand/falcon.svg?raw';
 import founderPhoto from '../../assets/people/founder.jpg';
 
 /**
- * About: the founder's story beside his photograph, in his own words and
- * ending in his quote; the six values, one to each feather of the falcon, on
+ * About: the founder's photograph and his words; the six values, one to each feather of the falcon, on
  * Night; the company's timeline (Bankey → Empowch → Shaheen Money, the
  * present step marked); what we are building as numbered statements on
  * Night; and the company's details.
@@ -33,9 +32,11 @@ const office = c.office?.value;
 const profile = documentsFor(locale).find((d) => d.id === 'company-profile');
 const last = t.chapters.length - 1;
 // The mark's six feathers, as FalconFlight.astro splits them: each value
-// lights one, over the whole mark drawn faint.
+// lights one, over the whole mark drawn faint. The third holds the falcon's
+// head, and is Accessibility's, the fifth value.
 const feathers = (falcon.match(/ d="([^"]+)"/)?.[1] ?? '').split(/(?=M)/).filter(Boolean);
 if (feathers.length !== t.values.length) throw new Error(`${t.values.length} values for ${feathers.length} feathers`);
+const lit = [0, 1, 4, 3, 2, 5].map((n) => feathers[n]);
 ---
 
 <BaseLayout locale={locale} path="/about" title={t.meta.title} description={t.meta.description}>
@@ -45,10 +46,7 @@ if (feathers.length !== t.values.length) throw new Error(`${t.values.length} val
     <div class="page rhythm founder">
       <Plate src={founderPhoto} alt={t.founder.photoAlt} width={480} sizes="(width < 48rem) 88vw, 30rem" class="founder-photo" />
       <div class="founder-text">
-        <h2 id="founder-title" class="about-h2 font-display"><Emph text={t.founder.title} /></h2>
-        <div class="founder-story">
-          {t.founder.story.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
+        <h2 id="founder-title" class="label founder-label">{t.founder.title}</h2>
         <figure class="quote">
           <blockquote class="quote-text font-display">
             <p>{t.quote}</p>
@@ -77,9 +75,9 @@ if (feathers.length !== t.values.length) throw new Error(`${t.values.length} val
         {
           t.values.map((value, i) => (
             <li class="value" data-reveal-child>
-              <svg class="value-mark" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-                <use href="#falcon-mark" class="value-all" />
-                <path d={feathers[i]} class="value-one" />
+              <svg class="value-mark" viewBox="7 8 200 220" aria-hidden="true" focusable="false">
+                <use href="#falcon-mark" width="240" height="240" class="value-all" />
+                <path d={lit[i]} class="value-one" />
               </svg>
               <div>
                 <h3 class="value-name font-display">{value.title}</h3>
@@ -266,13 +264,13 @@ if (feathers.length !== t.values.length) throw new Error(`${t.values.length} val
     line-height: 1.6;
   }
 
-  /* The founder: the photograph, then the story in his words. */
+  /* The founder: the photograph, and his words beside it. */
   .founder {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gutter);
     row-gap: 3rem;
-    align-items: start;
+    align-items: center;
   }
   .founder :global(.founder-photo) {
     grid-column: 1 / span 5;
@@ -282,15 +280,9 @@ if (feathers.length !== t.values.length) throw new Error(`${t.values.length} val
     grid-column: 7 / -1;
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
   }
-  .founder-story {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    max-inline-size: 34em;
-    font-size: var(--text-body-l);
-    line-height: var(--lh-body-l);
+  .founder-label {
     color: var(--fg-2);
   }
 
@@ -319,7 +311,7 @@ if (feathers.length !== t.values.length) throw new Error(`${t.values.length} val
   .value-mark {
     flex: none;
     inline-size: clamp(5rem, 7.5vw, 6.75rem);
-    aspect-ratio: 1;
+    aspect-ratio: 200 / 220;
     fill: var(--fg);
   }
   .value-all {
@@ -351,11 +343,9 @@ if (feathers.length !== t.values.length) throw new Error(`${t.values.length} val
 
   .quote {
     margin: 0;
-    padding-block-start: 2rem;
-    border-block-start: 1px solid var(--line);
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 2rem;
   }
   .quote-text {
     font-size: var(--text-h3);

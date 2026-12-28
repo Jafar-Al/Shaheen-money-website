@@ -84,14 +84,8 @@ export const about = defineCopy({
     title: 'Shaheen Money is your global dollar *account.*',
     lead:
       'Built around one thing: a secure, global digital dollar account. Receive money from abroad instantly and for free. Cash it out at a MoneyGram® near you. Pay or send anywhere, without borders, for free.',
-    /* The founder's own story, in the first person. It ends in the quote. */
     founder: {
-      title: 'It started with *a family of eight.*',
-      story: [
-        'I grew up in a family of eight, in a small village in Lebanon. Everyone had a phone. Almost no one had a bank account.',
-        'When I moved abroad, sending money home became a problem I lived every month: high fees, long delays, and no easy way for my family to receive it.',
-        'Then I spent seven years at the World Bank, working on financial inclusion. I learned that my family’s problem was the problem of whole communities.',
-      ],
+      title: 'From our founder',
       photoAlt: 'Moataz Alobaid speaking to the camera in front of a building covered in Arabic calligraphy',
     },
     storyTitle: 'How we got here',
@@ -112,16 +106,16 @@ export const about = defineCopy({
       'We work in partnership with MoneyGram®, OwlPay and Stellar. We build on regulated partners and open payment rails, and the cash is collected at a MoneyGram® near you.',
       'We do not set out to replace existing financial institutions. We connect to them, between North America, Europe and the Middle East, so that moving money across a border is as ordinary as sending a message.',
     ],
-    /* One value to each feather of the falcon, in the order the mark lists
-       its feathers (src/assets/brand/falcon.svg). */
+    /* One value to each feather of the falcon. Which feather each one lights
+       is set on the page (src/pages/[locale]/about.astro). */
     valuesTitle: 'Six feathers. *Six values.*',
     valuesLead: 'The falcon in our logo has six feathers. Each one stands for something we will not trade away.',
     values: [
       { title: 'Sovereignty', body: 'Your money is yours. We never hold it.' },
       { title: 'Affordability', body: 'No fee to receive, send or pay on Shaheen.' },
-      { title: 'Accessibility', body: 'If you have a phone, you can start.' },
-      { title: 'Security', body: 'Your code and your ID protect every cash pickup.' },
       { title: 'Speed', body: 'Sent now. Received now.' },
+      { title: 'Security', body: 'Your code and your ID protect every cash pickup.' },
+      { title: 'Accessibility', body: 'If you have a phone, you can start.' },
       { title: 'Borderless', body: 'Distance should not decide what your money can do.' },
     ],
     quote:
@@ -140,12 +134,7 @@ export const about = defineCopy({
     lead:
       'شاهين موني مبني حول شيء واحد: حساب آمن وعالمي بالدولار الرقمي. استقبل أموالك من الخارج فوراً وبدون رسوم. اسحبها نقداً من MoneyGram®\u200e قريب منك. ادفع أو أرسل لأي مكان، بدون حدود، وبدون رسوم.',
     founder: {
-      title: 'بدأت القصة *بعائلة من ثمانية.*',
-      story: [
-        'كبرتُ في عائلة من ثمانية أفراد، في قرية صغيرة في لبنان. كان لدى الجميع هاتف، ولم يكن لدى أحد تقريباً حساب بنكي.',
-        'وعندما انتقلتُ إلى الخارج، صار إرسال الأموال إلى أهلي مشكلة أعيشها كل شهر: رسوم مرتفعة، وتأخير طويل، ولا طريقة سهلة تستلمها بها عائلتي.',
-        'ثم أمضيتُ سبع سنوات في البنك الدولي أعمل على الشمول المالي، وتعلّمت أن مشكلة عائلتي هي مشكلة مجتمعات بأكملها.',
-      ],
+      title: 'كلمة المؤسس',
       photoAlt: 'مؤسس شاهين موني يتحدث إلى الكاميرا أمام مبنى تغطّيه خطوط عربية',
     },
     storyTitle: 'كيف وصلنا إلى هنا',
@@ -165,9 +154,9 @@ export const about = defineCopy({
     values: [
       { title: 'السيادة', body: 'أموالك ملكك، ونحن لا نحتفظ بها أبداً.' },
       { title: 'الكلفة العادلة', body: 'لا رسوم على الاستقبال أو الإرسال أو الدفع على شاهين.' },
-      { title: 'سهولة الوصول', body: 'إذا كان لديك هاتف، يمكنك أن تبدأ.' },
-      { title: 'الأمان', body: 'رمزك وهويتك يحميان كل سحب نقدي.' },
       { title: 'السرعة', body: 'تُرسَل الآن، وتصل الآن.' },
+      { title: 'الأمان', body: 'رمزك وهويتك يحميان كل سحب نقدي.' },
+      { title: 'سهولة الوصول', body: 'إذا كان لديك هاتف، يمكنك أن تبدأ.' },
       { title: 'بلا حدود', body: 'لا ينبغي أن تقرّر المسافة ما تستطيع أموالك فعله.' },
     ],
     quote:
