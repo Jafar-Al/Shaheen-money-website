@@ -512,12 +512,28 @@ const split = (line: string) => {
     :global(:lang(ar)) .hero-title {
       font-size: min(5vw, 10.5svh);
     }
+    /* Arabic keeps to the open half on the left here too, whatever the
+       width, and its headline has the whole of that column. */
+    :global([dir='rtl']) .hero-copy {
+      align-items: flex-end;
+    }
+    :global([dir='rtl']) .hero-words {
+      align-self: flex-end;
+      inline-size: fit-content;
+    }
+    :global([dir='rtl']) .hero-title {
+      max-inline-size: none;
+    }
     .hero-line {
       display: block;
     }
     .hero-sub {
       max-inline-size: 34em;
       font-size: var(--text-body-s);
+    }
+    :global([dir='rtl']) .hero-sub {
+      inline-size: 0;
+      min-inline-size: 52vw;
     }
     .hero-actions {
       flex-direction: row;
