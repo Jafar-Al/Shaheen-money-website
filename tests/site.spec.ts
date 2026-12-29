@@ -470,6 +470,23 @@ test('the feather with the falcon\'s head is lit for Accessibility', async ({ pa
   }
 });
 
+test('the founder\'s talk asks nothing of YouTube until it is played', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (r) => {
+    if (/youtube|ytimg|googlevideo/.test(new URL(r.url()).hostname)) asked.push(r.url());
+  });
+  await page.route(/youtube/, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>player</title>' }));
+  for (const locale of ['en', 'ar']) {
+    const response = await page.goto(`/${locale}/about`, { waitUntil: 'networkidle' });
+    expect(response?.headers()['content-security-policy']).toContain('frame-src https://www.youtube-nocookie.com');
+    expect(asked).toEqual([]);
+    await page.locator('[data-talk-play]').click();
+    await expect(page.locator('iframe.talk-frame')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/PdzH-MOF97Y\?/);
+    await expect.poll(() => asked.length).toBeGreaterThan(0);
+    asked.length = 0;
+  }
+});
+
 test("the old site's posts lead to the blog", async ({ request }) => {
   for (const [from, to] of [
     ['/blog', '/en/blog'],

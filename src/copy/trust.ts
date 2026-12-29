@@ -88,6 +88,24 @@ export const about = defineCopy({
       title: 'From our founder',
       photoAlt: 'Moataz Alobaid speaking to the camera in front of a building covered in Arabic calligraphy',
     },
+    /* The founder's talk. The title and the quotes are his words as spoken;
+       an ellipsis marks a cut. */
+    talk: {
+      title: 'Financial inclusion is a *right,* not a privilege.',
+      from: 'Moataz Alobaid presenting Empowch at QUBIC Labs Demo Day, Spring 2025',
+      quotes: [
+        'I started Empowch two years ago to solve a problem I live every month, sending money to my family members back in Lebanon.',
+        'My family members are all unbanked. I have five siblings. None of them have a bank account, only me.',
+        'Before Empowch I spent seven years at the World Bank working on financial inclusion…',
+        'Traditional remittances do not help empower recipients. They don’t help the unbanked to build financial identity, save, borrow, or even participate in the digital economy. It’s a one-way lifeline, not a bridge.',
+      ],
+      play: 'Play the talk',
+      source: 'Plays from YouTube',
+      videoTitle: 'Empowch at QUBIC Labs Demo Day, Spring 2025',
+      posterAlt: 'Moataz Alobaid on stage beside a slide that reads Empowch, Empowering people’s pockets',
+      closeAlt: 'Moataz Alobaid speaking into a microphone during the talk',
+      pointAlt: 'Moataz Alobaid holding the microphone, making a point during the talk',
+    },
     storyTitle: 'How we got here',
     chapters: [
       { name: 'Bankey', body: 'Our first venture, built to make everyday finance simpler through a digital-first experience.' },
@@ -136,6 +154,22 @@ export const about = defineCopy({
     founder: {
       title: 'كلمة المؤسس',
       photoAlt: 'مؤسس شاهين موني يتحدث إلى الكاميرا أمام مبنى تغطّيه خطوط عربية',
+    },
+    talk: {
+      title: 'الشمول المالي *حق،* وليس امتيازاً.',
+      from: 'من عرض المؤسس لشركة Empowch في QUBIC Labs Demo Day، ربيع 2025. الكلام مترجم عن الإنجليزية',
+      quotes: [
+        'أسّست Empowch قبل عامين لأحل مشكلة أعيشها كل شهر: إرسال الأموال إلى أفراد عائلتي في لبنان.',
+        'أفراد عائلتي كلهم بلا حسابات مصرفية. لديّ خمسة إخوة وأخوات، ولا أحد منهم يملك حساباً مصرفياً، أنا وحدي.',
+        'قبل Empowch أمضيت سبع سنوات في البنك الدولي أعمل على الشمول المالي…',
+        'الحوالات التقليدية لا تساعد على تمكين المستلمين. ولا تساعد من لا يملكون حسابات مصرفية على بناء هوية مالية، ولا على الادخار أو الاقتراض، ولا حتى على المشاركة في الاقتصاد الرقمي. إنها شريان حياة في اتجاه واحد، وليست جسراً.',
+      ],
+      play: 'شغّل العرض',
+      source: 'يُشغَّل من YouTube',
+      videoTitle: 'عرض Empowch في QUBIC Labs Demo Day، ربيع 2025',
+      posterAlt: 'مؤسس شاهين موني على المسرح بجانب شريحة عنوانها Empowch',
+      closeAlt: 'مؤسس شاهين موني يتحدث في الميكروفون خلال العرض',
+      pointAlt: 'مؤسس شاهين موني يمسك الميكروفون ويشرح نقطة خلال العرض',
     },
     storyTitle: 'كيف وصلنا إلى هنا',
     chapters: [

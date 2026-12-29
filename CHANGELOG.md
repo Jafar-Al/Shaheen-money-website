@@ -6,6 +6,24 @@ Every release of the website, newest first. Each one is a git tag
 Versions are `major.minor.patch`: a new site is a major version, new or
 changed content and design a minor one, and a correction a patch.
 
+## Shaheen Website 3.1 (3.1.0, 2026-12-29)
+
+It follows 1.5.1; corrections from here on are 3.1.1, 3.1.2 and so on.
+
+### Added
+
+- On About, the founder's talk at QUBIC Labs Demo Day, Spring 2025: the video,
+  his words from it in English and translated into Arabic, and stills from it.
+  Nothing is loaded from YouTube until the visitor presses play.
+
+### Fixed
+
+- On Arabic pages, the email address, the website and the phone number sit
+  beside their labels, and the WhatsApp channel has its Arabic name.
+- On the media page, the company's name and city are punctuated for each
+  language, and the website row is labelled as such.
+- Browser-tab titles use one separator, and the Arabic name in Arabic.
+
 ## 1.5.1 (2026-12-28)
 
 ### Added

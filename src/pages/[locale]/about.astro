@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
 import Emph from '../../components/ui/Emph.astro';
 import TextLink from '../../components/ui/TextLink.astro';
+import FounderTalk from '../../components/about/FounderTalk.astro';
 import Plate from '../../components/ui/Plate.astro';
 import Gap from '../../components/ui/Gap.astro';
 import { about } from '../../copy/trust';
@@ -15,7 +16,7 @@ import falcon from '../../assets/brand/falcon.svg?raw';
 import founderPhoto from '../../assets/people/founder.jpg';
 
 /**
- * About: the founder's photograph and his words; the six values, one to each feather of the falcon, on
+ * About: the founder's photograph and his words, then his talk; the six values, one to each feather of the falcon, on
  * Night; the company's timeline (Bankey → Empowch → Shaheen Money, the
  * present step marked); what we are building as numbered statements on
  * Night; and the company's details.
@@ -63,6 +64,7 @@ const lit = [0, 1, 4, 3, 2, 5].map((n) => feathers[n]);
         <Gap need="The Arabic spelling of the founder's name." />
       </div>
     </div>
+    <FounderTalk locale={locale} />
   </section>
 
   <section class="t-night grain" data-temp="night" aria-labelledby="values-title">
