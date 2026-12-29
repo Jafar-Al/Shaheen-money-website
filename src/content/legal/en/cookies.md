@@ -14,13 +14,9 @@ This website does not set cookies. It does not use advertising trackers, and not
 
 If we measure how the website is used, we do it with a privacy-friendly analytics tool that does not set cookies and does not follow you across other websites.
 
-<!-- LEGAL REVIEW: if analytics is switched on (PUBLIC_ANALYTICS_SCRIPT_SRC), name the tool, where it processes data, and what it records. -->
-
 ## Spam protection on forms
 
 Our contact form may use a spam check when you send it. It is used only to tell people from automated abuse.
-
-<!-- LEGAL REVIEW: if Cloudflare Turnstile is enabled, name it here and link to its privacy notice. -->
 
 ## Changes
 

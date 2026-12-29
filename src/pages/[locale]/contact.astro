@@ -78,7 +78,7 @@ const m = formMessages[locale];
       <aside class="contact-aside">
         <section class="contact-block">
           <h2 class="label contact-label">{t.emailTitle}</h2>
-          <a href={`mailto:${contact.email}`} class="contact-email font-display" dir="ltr">{contact.email}</a>
+          <a href={`mailto:${contact.email}`} class="contact-email font-display"><bdi dir="ltr">{contact.email}</bdi></a>
         </section>
         <section class="contact-block">
           <h2 class="label contact-label">{t.placesTitle}</h2>

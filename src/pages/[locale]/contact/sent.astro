@@ -11,7 +11,7 @@ const locale = Astro.params.locale as Locale;
 const t = contactPage[locale].success;
 ---
 
-<BaseLayout locale={locale} path="/contact/sent" title={`${t.title} — Shaheen Money`} description={t.body} noindex>
+<BaseLayout locale={locale} path="/contact/sent" title={`${t.title} | ${locale === 'ar' ? 'شاهين موني' : 'Shaheen Money'}`} description={t.body} noindex>
   <ResultPage title={t.title} body={t.body}>
     <TextLink href={href(locale, 'home')}>{t.next}</TextLink>
   </ResultPage>

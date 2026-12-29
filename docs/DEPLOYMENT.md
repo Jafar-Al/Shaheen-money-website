@@ -109,6 +109,9 @@ gone.
 | **Cloudflare Turnstile** | `PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Bot protection on the contact form, without puzzles for real people. In Cloudflare → Turnstile, add a widget for `shaheen.money` (managed mode). The form's CSP allows Turnstile automatically. |
 | **Cookieless analytics** (e.g. Plausible) | `PUBLIC_ANALYTICS_SCRIPT_SRC`, `PUBLIC_ANALYTICS_DOMAIN` | Visit counts with no cookies, so no consent banner is needed. The script's origin is added to the CSP at build time. Proxying it through the site's own domain is better for privacy and ad blockers. |
 
+When either of these is switched on, name it in the cookie policy
+(`src/content/legal/{en,ar}/cookies.md`).
+
 Variables starting with `PUBLIC_` are baked into the pages at build time:
 change them, then redeploy. All the others are read on the server, and Vercel
 also applies them only to new deployments, so **redeploy after any change**.

@@ -26,7 +26,7 @@ export const getApp = defineCopy({
 export const accessibility = defineCopy({
   en: {
     meta: {
-      title: 'Accessibility — Shaheen Money',
+      title: 'Accessibility | Shaheen Money',
       description: 'How we make shaheen.money usable for everyone, the standard we aim for, and how to tell us about a problem.',
     },
     title: 'Accessibility',

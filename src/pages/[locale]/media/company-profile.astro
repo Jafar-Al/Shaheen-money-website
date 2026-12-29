@@ -11,7 +11,7 @@ import { common } from '../../../copy/common';
 import { facts } from '../../../data/facts';
 import { problemStats } from '../../../data/stats';
 import { figureHTML } from '../../../lib/figure';
-import { contact, socials } from '../../../config/site';
+import { contact, socials, socialLabel } from '../../../config/site';
 import { localeStaticPaths, type Locale } from '../../../i18n/config';
 
 /**
@@ -50,7 +50,7 @@ const coverLines = h.hero.title.map((line, i, all) => {
 });
 ---
 
-<PrintLayout locale={locale} title={`${d.profile.title} — Shaheen Money`} description={d.profile.description} format="a4">
+<PrintLayout locale={locale} title={`${d.profile.title} | ${locale === 'ar' ? 'شاهين موني' : 'Shaheen Money'}`} description={d.profile.description} format="a4">
   <!-- 1. Cover -->
   <section class="sheet t-night cover">
     <div class="sheet-inner">
@@ -245,7 +245,7 @@ const coverLines = h.hero.title.map((line, i, all) => {
           <dt class="label">{d.reachLabels.cities}</dt>
           <dd>{cities}</dd>
           <dt class="label">{d.reachLabels.follow}</dt>
-          <dd><bdi dir="ltr">{socials.map((x) => x.label).join(' · ')}</bdi></dd>
+          <dd><bdi>{socials.map((x) => socialLabel(x, locale)).join(' · ')}</bdi></dd>
         </dl>
         <p class="label p-company">{d.company}</p>
       </div>

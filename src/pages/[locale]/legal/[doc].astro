@@ -46,7 +46,7 @@ const toc = (rendered?.headings ?? [])
 <BaseLayout
   locale={locale}
   path={`/legal/${doc}`}
-  title={`${title} — Shaheen Money`}
+  title={`${title} | ${locale === 'ar' ? 'شاهين موني' : 'Shaheen Money'}`}
   description={t.descriptions[doc]}
   noindex={!entry}
 >

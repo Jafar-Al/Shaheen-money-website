@@ -9,7 +9,7 @@ import BrandIcon from '../../components/ui/BrandIcon.astro';
 import SourceNote from '../../components/ui/SourceNote.astro';
 import { security } from '../../copy/trust';
 import { common } from '../../copy/common';
-import { contact, socials } from '../../config/site';
+import { contact, socials, socialLabel } from '../../config/site';
 import { facts } from '../../data/facts';
 import { href, localeStaticPaths, type Locale } from '../../i18n/config';
 
@@ -98,13 +98,13 @@ const ui = common[locale].ui;
             <a href={`mailto:${contact.email}`} class="channel">
               <span class="label channel-kind">{ui.email}</span>
               {/* On a 320px screen the address breaks after the @, never mid-word. */}
-              <span class="channel-name" dir="ltr">{contact.email.split('@')[0]}@<wbr />{contact.email.split('@')[1]}</span>
+              <span class="channel-name"><bdi dir="ltr">{contact.email.split('@')[0]}@<wbr />{contact.email.split('@')[1]}</bdi></span>
             </a>
           </li>
           <li>
             <span class="channel">
               <span class="label channel-kind">{ui.website}</span>
-              <span class="channel-name" dir="ltr">shaheen.money</span>
+              <span class="channel-name"><bdi dir="ltr">shaheen.money</bdi></span>
             </span>
           </li>
           {
@@ -114,7 +114,7 @@ const ui = common[locale].ui;
                   <span class="channel-kind">
                     <BrandIcon name={s.network} size={18} />
                   </span>
-                  <span class="channel-name">{s.label}</span>
+                  <span class="channel-name">{socialLabel(s, locale)}</span>
                   <span class="sr-only">{ui.opensNewTab}</span>
                 </a>
               </li>

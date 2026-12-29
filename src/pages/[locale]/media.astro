@@ -201,17 +201,14 @@ const founder = facts.team[0];
             <dd>{t.descriptionBody}</dd>
           </div>
           <div>
-            <dt class="label">{common[locale].nav.media}</dt>
+            <dt class="label">{common[locale].ui.website}</dt>
             <dd dir="ltr" lang="en">{brand.name} · shaheen.money</dd>
           </div>
           {
             facts.company.legalName && (
               <div>
                 <dt class="label">{t.company}</dt>
-                <dd>
-                  {facts.company.legalName}
-                  {facts.company.jurisdiction && `, ${facts.company.jurisdiction[locale]}`}
-                </dd>
+                <dd>{[facts.company.legalName, facts.company.jurisdiction?.[locale]].filter(Boolean).join(locale === 'ar' ? '، ' : ', ')}</dd>
               </div>
             )
           }
