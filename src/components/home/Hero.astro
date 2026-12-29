@@ -8,6 +8,7 @@ import Gap from '../ui/Gap.astro';
 import { home } from '../../copy/home';
 import { facts } from '../../data/facts';
 import { FRAMES } from '../../lib/atlas';
+import { splitHeadline } from '../../lib/headline';
 import { formatNumber, formatUsd } from '../../lib/format';
 import { href, type Locale } from '../../i18n/config';
 
@@ -64,11 +65,6 @@ if (facts.pricing.noFxMargin) evidence.push({ label: t.evidence.noFxMargin, href
 const schedule = facts.pricing.schedule;
 if (schedule && schedule.value.every((row) => row.partner || row.fee.en === 'No fee')) evidence.unshift({ label: t.evidence.noFees, href: '#pricing' });
 
-/** "Money without borders." → ["Money without ", "borders."]: the last word is the emphasised one. */
-const split = (line: string) => {
-  const i = line.lastIndexOf(' ');
-  return [line.slice(0, i + 1), line.slice(i + 1)] as const;
-};
 ---
 
 <section class="hero t-night under-header" data-temp="night" aria-labelledby="hero-title" data-hero>
@@ -78,12 +74,12 @@ const split = (line: string) => {
         <h1 id="hero-title" class="hero-title">
           {
             t.title.map((line, i) => {
-              const [lead, word] = split(line);
+              const [lead, word] = splitHeadline(line);
               return (
                 <span class={`hero-line hero-line-${i}`}>
                   <span class="hero-line-inner">
                     {lead}
-                    <em class="emph">{word}</em>
+                    {word && <em class="emph">{word}</em>}
                   </span>{' '}
                 </span>
               );
@@ -311,17 +307,16 @@ const split = (line: string) => {
   }
   .hero-title {
     /* Capped, so an ultra-wide screen still sets each sentence on one line
-       inside the page's measure. Sized for the longest line ("A digital
-       dollar account,") so it stays clear of the capitals. */
-    font-size: min(6.6vw, 12.4svh, 7.8rem);
+       inside the page's measure. The headline is set in three short
+       lines so it stays clear of the capitals. */
+    font-size: min(6.4vw, 11svh, 6.9rem);
     line-height: var(--lh-display-xl);
     letter-spacing: var(--ls-display-xl);
     color: var(--fg);
   }
   :global(:lang(ar)) .hero-title {
-    /* «حساب بالدولار الرقمي،» is a third longer than the line before it:
-       smaller, and set a little tighter, so on a short laptop it stays
-       under North Africa's names. */
+    /* Arabic sits taller: smaller, and set a little tighter, so on a short
+       laptop it stays under North Africa's names. */
     font-size: min(5.1vw, 8.6svh, 5.5rem);
     line-height: 1.15;
     font-weight: 500;
@@ -350,6 +345,9 @@ const split = (line: string) => {
   }
   .hero-line-1 .hero-line-inner {
     animation-delay: 0.12s;
+  }
+  .hero-line-2 .hero-line-inner {
+    animation-delay: 0.24s;
   }
   /* Visible from the first frame (the headline is the page's largest
      paint): the lines rise into place, they never appear from nothing. */

@@ -9,6 +9,7 @@ import { security, about } from '../../copy/trust';
 import { media } from '../../copy/media';
 import { contactPage } from '../../copy/support';
 import { getApp, accessibility } from '../../copy/misc';
+import { splitHeadline } from '../../lib/headline';
 
 /**
  * One 1200×630 image per page and per blog post, per language, generated at build. Titles
@@ -16,8 +17,13 @@ import { getApp, accessibility } from '../../copy/misc';
  */
 function titleFor(key: PageKey, l: Locale): string {
   const titles: Record<PageKey, string> = {
-    // The hero emphasises the last word of each line.
-    home: home[l].hero.title.map((line) => line.replace(/(\S+)$/, '*$1*')).join('\n'),
+    // The same word the hero sets in italic.
+    home: home[l].hero.title
+      .map((line) => {
+        const [lead, word] = splitHeadline(line);
+        return word ? `${lead}*${word}*` : lead;
+      })
+      .join('\n'),
     about: about[l].title,
     blog: blog[l].title,
     media: media[l].title,

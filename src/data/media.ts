@@ -132,8 +132,8 @@ export const documentSlots: DownloadSlot[] = [
     id: 'pitch-deck',
     title: { en: 'Pitch deck', ar: 'العرض التقديمي' },
     description: {
-      en: 'One digital dollar account, in ten slides: the problem, the app, cash-out with MoneyGram®, pricing, trust and the team.',
-      ar: 'حساب واحد بالدولار الرقمي، في عشر شرائح: المشكلة، والتطبيق، والسحب النقدي مع MoneyGram®\u200e، والأسعار، والثقة، والفريق.',
+      en: 'Shaheen Money in ten slides: the problem, the app, cash-out with MoneyGram®, pricing, trust and the team.',
+      ar: 'شاهين موني في عشر شرائح: المشكلة، والتطبيق، والسحب النقدي مع MoneyGram®\u200e، والأسعار، والثقة، والفريق.',
     },
     file: { en: '/media/shaheen-money-pitch-deck-en.pdf', ar: '/media/shaheen-money-pitch-deck-ar.pdf' },
   },
@@ -141,8 +141,8 @@ export const documentSlots: DownloadSlot[] = [
     id: 'company-profile',
     title: { en: 'Company profile', ar: 'الملف التعريفي للشركة' },
     description: {
-      en: 'One digital dollar account, in five pages: who we are, what it does, what it costs, and how to reach us.',
-      ar: 'حساب واحد بالدولار الرقمي، في خمس صفحات: من نحن، وماذا يقدّم، وكم يكلّف، وكيف تتواصل معنا.',
+      en: 'Shaheen Money in five pages: who we are, what it does, what it costs, and how to reach us.',
+      ar: 'شاهين موني في خمس صفحات: من نحن، وماذا يقدّم، وكم يكلّف، وكيف تتواصل معنا.',
     },
     file: { en: '/media/shaheen-money-company-profile-en.pdf', ar: '/media/shaheen-money-company-profile-ar.pdf' },
   },

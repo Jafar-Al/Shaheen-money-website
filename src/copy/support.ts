@@ -49,7 +49,7 @@ export const contactPage = defineCopy({
         'Contact Shaheen Money about your digital dollar account, a cash-out at MoneyGram®, a partnership, or press.',
     },
     title: 'Talk to *us*',
-    lead: 'One secure, global account, and a team behind it. Tell us what you need and we’ll pass it to the people who can help.',
+    lead: 'A global wallet, and a team behind it. Tell us what you need and we’ll pass it to the people who can help.',
     stepsTitle: 'Before you write',
     steps: [
       {
@@ -101,7 +101,7 @@ export const contactPage = defineCopy({
         'تواصل مع شاهين موني بخصوص حسابك بالدولار الرقمي، أو سحب كاش من MoneyGram®\u200e، أو شراكة، أو الإعلام.',
     },
     title: 'احكي *معنا*',
-    lead: 'حساب واحد آمن وعالمي، ووراه فريق حقيقي. احكيلنا شو بدك، ومنوصّل رسالتك للناس اللي بيقدروا يساعدوك.',
+    lead: 'محفظة عالمية، ووراها فريق حقيقي. احكيلنا شو بدك، ومنوصّل رسالتك للناس اللي بيقدروا يساعدوك.',
     stepsTitle: 'قبل ما تكتبلنا',
     steps: [
       {

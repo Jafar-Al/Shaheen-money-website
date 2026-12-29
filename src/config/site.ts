@@ -8,10 +8,10 @@ export const SITE_URL = 'https://shaheen.money';
 export const brand = {
   name: 'Shaheen Money',
   nameAr: 'شاهين موني',
-  /* Footer: the small line, then the large one: one digital dollar
-     account, without borders; then what kind of account it is. */
-  taglinePrimary: { en: 'A digital dollar account, without borders.', ar: 'حساب بالدولار الرقمي، بلا حدود.' },
-  taglineSecondary: { en: 'One secure, global account.', ar: 'حساب واحد آمن وعالمي.' },
+  /* Footer: the large line says what Shaheen Money is, the small one
+     under it where it works. */
+  taglinePrimary: { en: 'Without borders.', ar: 'بلا حدود.' },
+  taglineSecondary: { en: 'A global wallet and peer-to-peer payment network.', ar: 'محفظة عالمية وشبكة دفع بين الأشخاص.' },
 } as const;
 
 export const stores = {

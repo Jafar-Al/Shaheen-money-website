@@ -6,6 +6,16 @@ Every release of the website, newest first. Each one is a git tag
 Versions are `major.minor.patch`: a new site is a major version, new or
 changed content and design a minor one, and a correction a patch.
 
+## Shaheen Website 3.1 (3.1.2, 2026-12-29)
+
+### Changed
+
+- Shaheen Money is now described everywhere as a global wallet and peer-to-peer
+  payment network that offers a global dollar account (a wallet address on
+  Stellar, with USDC for payment), in English and Arabic: the homepage headline,
+  About, the footer, the FAQ, page descriptions, share images and the PDFs.
+- A new, sharper photograph of the founder on About.
+
 ## 3.1.1 (2026-12-29)
 
 ### Changed

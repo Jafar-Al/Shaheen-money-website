@@ -1,6 +1,6 @@
 # Shaheen Money website
 
-The website of Shaheen Money, a digital dollar account: receive money from
+The website of Shaheen Money, a global wallet and peer-to-peer payment network: receive money from
 abroad, hold it in dollars, send or pay, and cash out. English and Arabic,
 with full right-to-left layouts.
 

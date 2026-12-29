@@ -224,7 +224,8 @@ homepage, gzipped. There is no GSAP. Scrolling is native.
   page. The download button
   goes straight to the right store on every device, so the visitor never
   has to choose. It says "Open your free account today" everywhere.
-- **MoneyGram.** Shaheen is a digital dollar account,
+- **MoneyGram.** Shaheen is a global wallet and peer-to-peer payment
+  network that offers a global dollar account,
   and cash is always collected at a MoneyGram. Partners' logos are never
   recoloured, and MoneyGram's appears a few times on the homepage, not in
   every section. The hero headline is

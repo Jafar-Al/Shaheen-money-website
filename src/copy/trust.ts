@@ -77,16 +77,16 @@ export const security = defineCopy({
 export const about = defineCopy({
   en: {
     meta: {
-      title: 'About Shaheen Money: a global dollar account',
+      title: 'About Shaheen Money: a global wallet and payment network',
       description:
-        'Shaheen Money is one secure, global digital dollar account. Receive from abroad instantly and for free, cash out at a MoneyGram® near you, pay or send anywhere.',
+        'Shaheen Money is a global wallet and peer-to-peer payment network. It offers you a global dollar account: a wallet address on Stellar, with stablecoins (USDC) for payment.',
     },
-    title: 'Shaheen Money is your global dollar *account.*',
+    title: 'Shaheen Money is a global wallet and peer-to-peer payment *network.*',
     lead:
-      'Built around one thing: a secure, global digital dollar account. Receive money from abroad instantly and for free. Cash it out at a MoneyGram® near you. Pay or send anywhere, without borders, for free.',
+      'It offers you a global dollar account: a wallet address on Stellar, with stablecoins (USDC) for payment. Receive money from abroad instantly and for free. Cash it out at a MoneyGram® near you. Pay or send anywhere, without borders, for free.',
     founder: {
       title: 'From our founder',
-      photoAlt: 'Moataz Alobaid speaking to the camera in front of a building covered in Arabic calligraphy',
+      photoAlt: 'Moataz Alobaid in a Shaheen T-shirt, holding a bottle of water and talking',
     },
     /* The founder's talk. The title and the quotes are his words as spoken;
        an ellipsis marks a cut. */
@@ -115,12 +115,12 @@ export const about = defineCopy({
       },
       {
         name: 'Shaheen Money',
-        body: 'As stablecoins and open payment networks matured, we set out to turn them into an account people can use every day.',
+        body: 'As stablecoins and open payment networks matured, we set out to turn them into a global wallet people can use every day.',
       },
     ],
     missionTitle: 'What we are building',
     mission: [
-      'Not a wallet, and not another remittance app. One secure, global account in digital dollars, because everything in the world is priced in dollars. Everything we build revolves around it.',
+      'Not another remittance app. The account is in digital dollars because everything in the world is priced in dollars, and everything we build revolves around it.',
       'We work in partnership with MoneyGram®, OwlPay and Stellar. We build on regulated partners and open payment rails, and the cash is collected at a MoneyGram® near you.',
       'We do not set out to replace existing financial institutions. We connect to them, between North America, Europe and the Middle East, so that moving money across a border is as ordinary as sending a message.',
     ],
@@ -144,16 +144,16 @@ export const about = defineCopy({
   },
   ar: {
     meta: {
-      title: 'من نحن | شاهين موني، حساب عالمي بالدولار',
+      title: 'من نحن | شاهين موني، محفظة عالمية وشبكة دفع',
       description:
-        'شاهين موني حساب واحد آمن وعالمي بالدولار الرقمي. استقبل من الخارج فوراً وبدون رسوم، واسحب كاش من MoneyGram®\u200e قريب منك، وادفع أو أرسل لأي مكان.',
+        'شاهين موني محفظة عالمية وشبكة دفع بين الأشخاص. وهو يقدّم لك حساباً عالمياً بالدولار: عنوان محفظة على شبكة Stellar مع العملات المستقرة (USDC) للدفع.',
     },
-    title: 'شاهين موني حسابك العالمي *بالدولار.*',
+    title: 'شاهين موني محفظة عالمية وشبكة دفع بين *الأشخاص.*',
     lead:
-      'شاهين موني مبني حول شيء واحد: حساب آمن وعالمي بالدولار الرقمي. استقبل أموالك من الخارج فوراً وبدون رسوم. اسحبها نقداً من MoneyGram®\u200e قريب منك. ادفع أو أرسل لأي مكان، بدون حدود، وبدون رسوم.',
+      'وهو يقدّم لك حساباً عالمياً بالدولار: عنوان محفظة على شبكة Stellar مع العملات المستقرة (USDC) للدفع. استقبل أموالك من الخارج فوراً وبدون رسوم. اسحبها نقداً من MoneyGram®\u200e قريب منك. ادفع أو أرسل لأي مكان، بدون حدود، وبدون رسوم.',
     founder: {
       title: 'كلمة المؤسس',
-      photoAlt: 'مؤسس شاهين موني يتحدث إلى الكاميرا أمام مبنى تغطّيه خطوط عربية',
+      photoAlt: 'مؤسس شاهين موني بقميص شاهين، يحمل قنينة ماء ويتحدث',
     },
     talk: {
       title: 'الشمول المالي *حق،* وليس امتيازاً.',
@@ -175,11 +175,11 @@ export const about = defineCopy({
     chapters: [
       { name: 'Bankey', body: 'مشروعنا الأول، هدفه تبسيط الخدمات المالية اليومية عبر تجربة رقمية أولاً.' },
       { name: 'Empowch', body: 'شركة قامت على الشمول المالي: تزويد الأفراد والمجتمعات بالأدوات التي تمكّنهم من المشاركة في الاقتصاد العالمي.' },
-      { name: 'شاهين موني', body: 'مع نضوج العملات المستقرة وشبكات الدفع المفتوحة، انطلقنا لنحوّلها إلى حساب يستخدمه الناس كل يوم.' },
+      { name: 'شاهين موني', body: 'مع نضوج العملات المستقرة وشبكات الدفع المفتوحة، انطلقنا لنحوّلها إلى محفظة عالمية يستخدمها الناس كل يوم.' },
     ],
     missionTitle: 'ما الذي نبنيه',
     mission: [
-      'لسنا محفظة، ولسنا تطبيق حوالات آخر. حساب واحد آمن وعالمي بالدولار الرقمي، لأن كل شيء في العالم مسعّر بالدولار. وكل ما نبنيه يتمحور حوله.',
+      'لسنا تطبيق حوالات آخر. الحساب بالدولار الرقمي لأن كل شيء في العالم مسعّر بالدولار، وكل ما نبنيه يتمحور حوله.',
       'نعمل بشراكة مع MoneyGram®\u200e و OwlPay و Stellar. نبني على شركاء مرخّصين وأنظمة دفع مفتوحة، ويُستلم المال نقداً من MoneyGram®\u200e قريب منك.',
       'لا نسعى إلى أن نحلّ محلّ المؤسسات المالية القائمة، بل نتصل بها، بين أمريكا الشمالية وأوروبا والشرق الأوسط، ليصبح انتقال المال عبر الحدود أمراً عادياً كإرسال رسالة.',
     ],

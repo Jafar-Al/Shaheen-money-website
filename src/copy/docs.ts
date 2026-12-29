@@ -10,12 +10,12 @@ export const docs = defineCopy({
   en: {
     profile: {
       title: 'Company profile',
-      description: 'Shaheen Money, one digital dollar account: who we are, what it does, why it matters, and how to reach us.',
+      description: 'Shaheen Money, a global wallet and peer-to-peer payment network: who we are, what it does, why it matters, and how to reach us.',
     },
     deck: {
       title: 'Pitch deck',
       description:
-        'Shaheen Money, one digital dollar account, in ten slides: the problem, the app, cash-out with MoneyGram®, pricing, trust and the team.',
+        'Shaheen Money, a global wallet and peer-to-peer payment network, in ten slides: the problem, the app, cash-out with MoneyGram®, pricing, trust and the team.',
     },
     edition: 'December 2026',
     company: 'Bankey LLC, doing business as Shaheen Money',
@@ -34,7 +34,7 @@ export const docs = defineCopy({
     /* The app's own buttons (app 3.0): Add money and Withdraw on the home
        screen; Send, Get paid and Scan to pay under the falcon button. */
     appActions: ['Add money', 'Withdraw', 'Send', 'Get paid', 'Scan to pay'],
-    appLead: 'One secure, global digital dollar account, on iPhone and Android.',
+    appLead: 'A global wallet and peer-to-peer payment network, on iPhone and Android.',
     pricing: 'Pricing',
     problemTitle: 'People need a secure, global *account.*',
     problemLead:
@@ -54,12 +54,12 @@ export const docs = defineCopy({
   ar: {
     profile: {
       title: 'الملف التعريفي للشركة',
-      description: 'شاهين موني، حساب واحد بالدولار الرقمي: من نحن، وماذا يقدّم، ولماذا يهمّ، وكيف تتواصل معنا.',
+      description: 'شاهين موني، محفظة عالمية وشبكة دفع بين الأشخاص: من نحن، وماذا يقدّم، ولماذا يهمّ، وكيف تتواصل معنا.',
     },
     deck: {
       title: 'العرض التقديمي',
       description:
-        'شاهين موني، حساب واحد بالدولار الرقمي، في عشر شرائح: المشكلة، والتطبيق، والسحب النقدي مع MoneyGram®\u200e، والأسعار، والثقة، والفريق.',
+        'شاهين موني، محفظة عالمية وشبكة دفع بين الأشخاص، في عشر شرائح: المشكلة، والتطبيق، والسحب النقدي مع MoneyGram®\u200e، والأسعار، والثقة، والفريق.',
     },
     edition: 'كانون الأول 2026',
     company: 'Bankey LLC، وتعمل باسم شاهين موني',
@@ -76,7 +76,7 @@ export const docs = defineCopy({
     answer: 'حلّنا',
     app: 'التطبيق',
     appActions: ['إضافة أموال', 'سحب', 'إرسال', 'استلام', 'امسح وادفع'],
-    appLead: 'حساب واحد آمن وعالمي بالدولار الرقمي، على آيفون وأندرويد.',
+    appLead: 'محفظة عالمية وشبكة دفع بين الأشخاص، على آيفون وأندرويد.',
     pricing: 'الأسعار',
     problemTitle: 'الناس بدها حساب *آمن وعالمي.*',
     problemLead:

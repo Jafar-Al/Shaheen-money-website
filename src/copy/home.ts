@@ -12,11 +12,11 @@ import { defineCopy } from './define';
  *     where, what it costs, and the questions people ask before they open an
  *     account.
  *
- * Everything centres on one product: the digital dollar account. The three
- * things it does, in this order: receive from abroad instantly and for free,
+ * Shaheen Money is a global wallet and peer-to-peer payment network. It
+ * offers a global dollar account. The three things it does, in this order: receive from abroad instantly and for free,
  * cash out at a MoneyGram near you, pay or send anywhere, without borders, for
  * free. "Instantly", "for free" and "without borders" are written
- * plainly. Shaheen is an account, never called a bank. Cash-out is never described as free:
+ * plainly. Shaheen is never called a bank. Cash-out is never described as free:
  * the pickup partner charges its own fee, and the page says so. The promise is "without borders",
  * not "without limits": there is no "no limits" claim anywhere.
  *
@@ -29,15 +29,15 @@ import { defineCopy } from './define';
 export const home = defineCopy({
   en: {
     meta: {
-      title: 'Shaheen Money: a digital dollar account, without borders',
+      title: 'Shaheen Money: a global wallet and peer-to-peer payment network',
       description:
-        'One secure, global account in digital dollars. Receive money from abroad instantly and for free, cash it out at a MoneyGram® near you, and pay or send anywhere for free.',
+        'Shaheen Money is a global wallet and peer-to-peer payment network. Receive money from abroad instantly and for free, cash it out at a MoneyGram® near you, and pay or send anywhere for free.',
     },
     hero: {
-      title: ['A digital dollar account,', 'without borders.'],
+      title: ['A global wallet', 'and peer-to-peer', 'payment network.'],
       /* The one-paragraph summary, for the company profile and the pitch deck. */
       subtitle:
-        'One secure, global account in digital dollars. Receive money from abroad instantly and for free, cash it out at a MoneyGram® near you, and pay or send anywhere for free.',
+        'Shaheen Money offers you a global dollar account: a wallet address on Stellar, with stablecoins (USDC) for payment. Receive money from abroad instantly and for free, cash it out at a MoneyGram® near you, and pay or send anywhere for free.',
       /* What the account does, three sentences in this order, set as one
          run of text under the headline. The *marked* words are set brighter. */
       points: ['Receive *global payments instantly.*', 'Cash out *locally with MoneyGram®.*', 'Send money *across borders for free.*'],
@@ -134,7 +134,7 @@ export const home = defineCopy({
         },
         {
           q: 'What is Shaheen Money?',
-          a: 'One secure, global digital dollar account, on your phone. Receive money from abroad instantly and for free, cash it out at a MoneyGram® near you, and pay or send anywhere for free.',
+          a: 'A global wallet and peer-to-peer payment network, on your phone. It offers you a global dollar account: a wallet address on Stellar, with stablecoins (USDC) for payment. Receive money from abroad instantly and for free, cash it out at a MoneyGram® near you, and pay or send anywhere for free.',
         },
         {
           q: 'How do I open an account?',
@@ -164,14 +164,14 @@ export const home = defineCopy({
   },
   ar: {
     meta: {
-      title: 'شاهين موني | حساب بالدولار الرقمي، بلا حدود',
+      title: 'شاهين موني | محفظة عالمية وشبكة دفع بين الأشخاص',
       description:
-        'حساب واحد آمن وعالمي بالدولار الرقمي. استقبل أموالك من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram®\u200e قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
+        'شاهين موني محفظة عالمية وشبكة دفع بين الأشخاص. استقبل أموالك من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram®\u200e قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
     },
     hero: {
-      title: ['حساب بالدولار الرقمي،', 'بلا حدود.'],
+      title: ['محفظة عالمية', 'وشبكة دفع', 'بين الأشخاص.'],
       subtitle:
-        'حساب واحد آمن وعالمي بالدولار الرقمي. استقبل أموالك من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram®\u200e قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
+        'شاهين موني بيقدّملك حساب عالمي بالدولار: عنوان محفظة على شبكة Stellar مع العملات المستقرة (USDC) للدفع. استقبل أموالك من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram®\u200e قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
       points: ['استقبل *دفعات من كل العالم فوراً.*', 'اسحب كاش *محلياً مع MoneyGram®\u200e.*', 'أرسل الأموال *عبر الحدود بلا رسوم.*'],
       cta: 'افتح حسابك المجاني اليوم',
       explore: 'كيف بيشتغل',
@@ -250,7 +250,7 @@ export const home = defineCopy({
         },
         {
           q: 'شو هو شاهين موني؟',
-          a: 'حساب واحد آمن وعالمي بالدولار الرقمي على موبايلك. استقبل الأموال من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram®\u200e قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
+          a: 'محفظة عالمية وشبكة دفع بين الأشخاص، على موبايلك. بيقدّملك حساب عالمي بالدولار: عنوان محفظة على شبكة Stellar مع العملات المستقرة (USDC) للدفع. استقبل الأموال من برّا فوراً وبدون رسوم، اسحبها كاش من MoneyGram®\u200e قريب منك، وادفع أو ابعت لأي مكان بدون رسوم.',
         },
         {
           q: 'كيف بفتح حساب؟',

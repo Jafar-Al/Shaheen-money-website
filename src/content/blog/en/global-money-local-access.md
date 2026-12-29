@@ -31,7 +31,7 @@ MoneyGram® puts the figures at more than 170 countries and territories for taki
 
 ## Who does what
 
-Shaheen is the account. Your dollars stay in it, under your control, until you ask for cash. We never hold them.
+Shaheen offers you the account. Your dollars stay in it, under your control, until you ask for cash. We never hold them.
 
 MoneyGram® handles the cash. It checks the customer's identity, takes care of compliance and settlement, and pays out. For that it charges its own fee. Receiving, sending and paying on Shaheen are free.
 
