@@ -9,14 +9,18 @@ import close from '../../assets/people/talk-close.jpg';
 import point from '../../assets/people/talk-point.jpg';
 
 /**
- * The founder's talk: the video, what he says in it, and two stills from it.
- * Nothing is asked of YouTube until the visitor presses play: until then the
- * poster is a still served from here, and a plain link to the video.
+ * The founder's talk: the part of the video that tells his story, what he
+ * says in it, and two stills from it. Nothing is asked of YouTube until the
+ * visitor presses play: until then the picture is a still served from here.
+ * The player stops where the story ends and the still comes back.
  */
 const { locale } = Astro.props as { locale: Locale };
 const t = about[locale].talk;
 const video = 'PdzH-MOF97Y';
-const embed = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&hl=${locale}`;
+// The story ends at "not a bridge", in the pause before the next sentence
+// (seconds). YouTube's own `end` takes whole seconds, so it is the backstop.
+const storyEnds = 96.3;
+const embed = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&hl=${locale}&end=${Math.ceil(storyEnds)}&enablejsapi=1`;
 Astro.csp?.insertDirective('frame-src https://www.youtube-nocookie.com');
 ---
 
@@ -27,10 +31,12 @@ Astro.csp?.insertDirective('frame-src https://www.youtube-nocookie.com');
   </header>
 
   <figure class="talk-video">
-    <a class="talk-play" href={`https://www.youtube.com/watch?v=${video}`} data-talk-play data-embed={embed} data-title={t.videoTitle}>
+    <div class="talk-screen" data-talk data-embed={embed} data-title={t.videoTitle} data-ends={storyEnds}>
       <Photo src={opening} alt={t.posterAlt} width={960} sizes="min(100vw, 90rem)" class="talk-poster" />
-      <span class="talk-button"><Icon name="play" size={16} />{t.play}</span>
-    </a>
+      <button type="button" class="talk-cover" data-talk-play hidden>
+        <span class="talk-button"><Icon name="play" size={16} />{t.play}</span>
+      </button>
+    </div>
     <figcaption class="talk-source">{t.source}</figcaption>
   </figure>
 
@@ -53,21 +59,42 @@ Astro.csp?.insertDirective('frame-src https://www.youtube-nocookie.com');
 </div>
 
 <script>
-  const link = document.querySelector<HTMLAnchorElement>('[data-talk-play]');
-  link?.addEventListener('click', (event) => {
-    // A modified click still opens the video on YouTube.
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const frame = document.createElement('iframe');
-    frame.className = 'talk-frame';
-    frame.title = link.dataset.title ?? '';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = link.dataset.embed ?? '';
-    link.replaceWith(frame);
-    frame.focus();
-  });
+  const screen = document.querySelector<HTMLElement>('[data-talk]');
+  const play = screen?.querySelector<HTMLButtonElement>('[data-talk-play]');
+  const player = 'https://www.youtube-nocookie.com';
+
+  if (screen && play) {
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.className = 'talk-frame';
+      frame.title = screen.dataset.title ?? '';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.src = `${screen.dataset.embed}&origin=${encodeURIComponent(location.origin)}`;
+
+      // The player reports where it is once it is asked to; it is asked until
+      // it answers.
+      const ask = window.setInterval(() => frame.contentWindow?.postMessage('{"event":"listening"}', player), 250);
+      const hear = (event: MessageEvent) => {
+        if (event.origin !== player || event.source !== frame.contentWindow || typeof event.data !== 'string') return;
+        window.clearInterval(ask);
+        const { info } = JSON.parse(event.data) as { info?: { currentTime?: number; playerState?: number } };
+        if ((info?.currentTime ?? 0) < Number(screen.dataset.ends) && info?.playerState !== 0) return;
+        window.removeEventListener('message', hear);
+        const focused = document.activeElement === frame;
+        frame.remove();
+        play.hidden = false;
+        if (focused) play.focus();
+      };
+      window.addEventListener('message', hear);
+
+      play.hidden = true;
+      screen.append(frame);
+      frame.focus();
+    });
+  }
 </script>
 
 <style>
@@ -100,23 +127,39 @@ Astro.csp?.insertDirective('frame-src https://www.youtube-nocookie.com');
     grid-column: 1 / -1;
     margin: 0;
   }
-  .talk-play,
-  .talk-video :global(.talk-frame) {
-    display: block;
+  .talk-screen {
     position: relative;
-    inline-size: 100%;
     aspect-ratio: 16 / 9;
     overflow: clip;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     background-color: var(--color-navy-800);
   }
-  .talk-play :global(picture),
-  .talk-play :global(.talk-poster) {
+  .talk-screen :global(picture),
+  .talk-screen :global(.talk-poster) {
     display: block;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+  }
+  .talk-screen :global(.talk-frame) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+  /* The whole picture is the button; the pill shows what it does. */
+  .talk-cover {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+  }
+  .talk-cover[hidden] {
+    display: none;
+  }
+  .talk-cover:focus-visible {
+    outline-offset: -4px;
   }
   .talk-button {
     position: absolute;
@@ -133,7 +176,7 @@ Astro.csp?.insertDirective('frame-src https://www.youtube-nocookie.com');
     font-weight: 600;
     transition: scale var(--motion-hover) var(--ease-hover);
   }
-  .talk-play:hover .talk-button {
+  .talk-cover:hover .talk-button {
     scale: 1.04;
   }
   .talk-source {

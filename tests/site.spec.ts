@@ -470,19 +470,29 @@ test('the feather with the falcon\'s head is lit for Accessibility', async ({ pa
   }
 });
 
-test('the founder\'s talk asks nothing of YouTube until it is played', async ({ page }) => {
+test('the founder\'s talk asks nothing of YouTube until it is played, and stops where his story ends', async ({ page }) => {
   const asked: string[] = [];
   page.on('request', (r) => {
     if (/youtube|ytimg|googlevideo/.test(new URL(r.url()).hostname)) asked.push(r.url());
   });
-  await page.route(/youtube/, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>player</title>' }));
+  // A stand-in for the player: it says where it is when asked, as YouTube's does.
+  const stub = `<script>window.say = (currentTime) => parent.postMessage(JSON.stringify({ info: { currentTime } }), '*');
+    addEventListener('message', () => say(10), { once: true });</script>`;
+  await page.route(/youtube/, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: stub }));
   for (const locale of ['en', 'ar']) {
     const response = await page.goto(`/${locale}/about`, { waitUntil: 'networkidle' });
     expect(response?.headers()['content-security-policy']).toContain('frame-src https://www.youtube-nocookie.com');
     expect(asked).toEqual([]);
-    await page.locator('[data-talk-play]').click();
-    await expect(page.locator('iframe.talk-frame')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/PdzH-MOF97Y\?/);
+    const play = page.locator('[data-talk-play]');
+    const frame = page.locator('iframe.talk-frame');
+    await play.click();
+    await expect(frame).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/PdzH-MOF97Y\?.*&end=97&/);
     await expect.poll(() => asked.length).toBeGreaterThan(0);
+    await expect(play).toBeHidden();
+    const inside = await (await frame.elementHandle())!.contentFrame();
+    await inside!.evaluate(() => (window as unknown as { say: (t: number) => void }).say(96.4));
+    await expect(frame).toHaveCount(0);
+    await expect(play).toBeVisible();
     asked.length = 0;
   }
 });

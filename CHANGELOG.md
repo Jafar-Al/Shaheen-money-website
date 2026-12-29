@@ -6,6 +6,13 @@ Every release of the website, newest first. Each one is a git tag
 Versions are `major.minor.patch`: a new site is a major version, new or
 changed content and design a minor one, and a correction a patch.
 
+## 3.1.1 (2026-12-29)
+
+### Changed
+
+- On About, the talk plays the founder's story only: the player stops where
+  the story ends and the still comes back.
+
 ## Shaheen Website 3.1 (3.1.0, 2026-12-29)
 
 It follows 1.5.1; corrections from here on are 3.1.1, 3.1.2 and so on.
